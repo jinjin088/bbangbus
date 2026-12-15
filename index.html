@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빵버스</title>
+<meta name="claude:search" content="제주에서 버스로 다니는 사람을 위한 동네 빵집 안내 웹사이트 시안입니다. 지역별 노선 세 개에 제주 동네 빵집 30곳을 표시한 빵 노선도에서 빵집을 눌러 정보를 보고, 지금 출발하면 언제 도착하는지 계산하고, 6문항 빵 테스트와 빵 캐릭터 도감을 볼 수 있습니다. 초콜릿색 배경에 버스 노선도와 귤색 버스카드로 꾸민 사이트이며, 첫 화면 문구는 뚜벅이의 빵지순례입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff6e8;--panel:#ffffff;--ink:#2a1606;--soft:#7a5a44;--line:#efdcc2;--hi:#e8780e;--acc:#ff8a1f;--w:#2a1606}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='1.4' fill='%23e2cba9'/%3E%3C/svg%3E");color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.navin{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px max(16px,4vw)}
+.logo{font:27px/1 "Jua","Do Hyeon",sans-serif;color:var(--w);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none;letter-spacing:.5px}
+.logo svg{width:38px;height:38px;flex:none}
+.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.scroll a{flex:none;color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+.scroll a[aria-current=page]{background:#ffe4c2;color:var(--w);font-weight:700}
+main{max-width:960px;margin:0 auto;padding:20px max(16px,4vw) 28px}
+section[hidden]{display:none}
+.panel{background:var(--panel);border-radius:22px;padding:clamp(18px,4.5vw,32px);box-shadow:0 6px 0 #f0d9b8;border:1px solid var(--line);margin-bottom:18px}
+h1{font:clamp(36px,7vw,52px)/1.05 "Do Hyeon",sans-serif;margin:0 0 10px}
+h2{font:clamp(26px,5vw,36px)/1.15 "Do Hyeon",sans-serif;margin:0 0 14px}
+h3{font:22px/1.2 "Do Hyeon",sans-serif;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch}
+a{color:var(--hi)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border:0;border-radius:16px;background:var(--acc);color:#2a1606;font:22px "Do Hyeon",sans-serif;text-decoration:none}
+.go.wide{display:flex;width:100%}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:700;color:var(--ink);text-decoration:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,32px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.map{display:block;width:100%;height:auto}
+.mapwrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.mapwrap .map{min-width:560px}
+.hero .mapwrap{overflow:visible}.hero .mapwrap .map{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ways a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;font-size:15px;font-weight:700;text-decoration:none;color:#2a1606;background:#ffe14d;border:2px solid #f0c800}
+.ways a.nv{background:#e5f8ea;border-color:#7fd69a}
+.ways a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.nrow .ways{margin-top:8px}.nrow .ways a{min-height:36px;padding:0 12px;font-size:13px}
+.chips button{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:transparent;font-size:14px;font-weight:700}
+.chips button small{font-weight:400;color:var(--soft);margin-left:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:8px;background:var(--line);color:var(--soft);margin-left:6px;vertical-align:middle}
+.others{display:grid;gap:8px;margin-top:8px}
+.others button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:transparent}
+.others button span{color:var(--soft);font-size:14px}
+.map text{font-family:"Noto Sans KR",sans-serif}
+.map .st{cursor:pointer}
+.map .st:focus-visible circle{stroke:var(--acc)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{background:var(--panel);border-radius:18px;padding:18px;color:var(--ink);text-decoration:none;display:block;box-shadow:0 5px 0 #f0d9b8;border:1px solid var(--line)}
+.tile b{display:block;font:22px "Do Hyeon",sans-serif;margin-bottom:4px}
+.tile span{color:var(--soft);font-size:15px}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pick button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:transparent;font-weight:700}
+.pick button[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#2a1606}
+.detail{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:18px;align-items:start;border-top:2px solid var(--line);padding-top:18px;margin-top:8px}
+@media(max-width:480px){.detail{grid-template-columns:minmax(0,1fr)}.detail .face{width:120px}}
+.face{background:#fff1dc;border-radius:50%;aspect-ratio:1;display:grid;place-items:center}
+.face svg{width:92%;height:auto}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.times span{padding:6px 12px;border-radius:10px;background:var(--line);font-weight:700;font-size:15px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+dt{color:var(--soft);font-size:15px}
+dd{margin:0;font-weight:700}
+dd span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.clock{font:clamp(40px,9vw,64px)/1 "Do Hyeon",sans-serif;color:var(--hi);margin:4px 0 14px}
+.now{display:grid;gap:12px}
+.nrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border:2px solid var(--line);border-radius:16px}
+.nrow .face{width:64px}
+.nrow .big{font:28px/1 "Do Hyeon",sans-serif;color:var(--acc);text-align:right}
+.nrow .big small{display:block;font:13px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:4px}
+@media(max-width:480px){.nrow{grid-template-columns:52px minmax(0,1fr)}.nrow .face{width:52px}.nrow .big{grid-column:1/-1;text-align:left}}
+.opt{display:block;width:100%;min-height:58px;margin:0 0 10px;padding:12px 16px;text-align:left;font-size:17px;font-weight:700;background:transparent;border:2px solid var(--line);border-radius:16px}
+.opt small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.opt:hover{border-color:var(--acc)}
+.back{border:0;background:none;color:var(--soft);min-height:44px;padding:0;font-size:15px}
+.route{display:flex;align-items:center;margin:2px 0 6px}
+.route span{flex:1;height:6px;background:var(--line)}
+.route span.on{background:var(--hi)}
+.route b{flex:none;width:16px;height:16px;border-radius:50%;border:3px solid var(--line);background:var(--panel)}
+.route b.on{border-color:var(--hi);background:var(--hi)}
+.route b.now{width:30px;height:30px;border:0;background:var(--acc);display:grid;place-items:center}
+.route b.now svg{width:18px;height:18px}
+.step{font-size:14px;color:var(--soft)}
+.quiz{max-width:640px;margin:0 auto}
+.card{position:relative;border-radius:22px;padding:20px;color:#2a1606;background:linear-gradient(135deg,#ff9532,#ffc46e);display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;align-items:center;overflow:hidden}
+.card::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.18)}
+.cardtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:6px}
+.chip{width:34px;height:24px;border-radius:5px;background:linear-gradient(135deg,#f6d27a,#d9a640);border:1px solid rgba(0,0,0,.2)}
+.card h1{font-size:clamp(28px,6vw,40px);margin:0 0 6px}
+.card p{margin:0;font-size:15px}
+@media(max-width:420px){.card{grid-template-columns:minmax(0,1fr)}.card .face{width:120px}}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.status{min-height:20px;font-size:14px;color:var(--soft);margin-top:8px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.dex button{border:2px solid var(--line);background:transparent;border-radius:18px;padding:16px;text-align:left}
+.dex .face{width:110px;margin:0 auto 10px}
+.dex b{display:block;font:21px "Do Hyeon",sans-serif}
+.dex span{display:block;font-size:14px;color:var(--soft)}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px "Noto Sans KR",sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tips{display:grid;gap:10px;margin-top:18px}
+.tip{border:2px solid var(--line);border-radius:16px;padding:14px}
+.tip .k{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:10px;background:var(--acc);color:#2a1606;margin-right:6px}
+.tip .k.r{background:var(--hi);color:#2a1606}
+.tip .m{font-size:13px;color:var(--soft);margin-top:6px}
+.tip p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
+.steps3 div{border-top:4px solid var(--acc);padding-top:12px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+footer{max-width:960px;margin:0 auto;padding:8px max(16px,4vw) 36px;color:var(--soft);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="navin"><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="logoClip"><rect width="40" height="40" rx="10"/></clipPath></defs><g clip-path="url(#logoClip)"><rect width="40" height="40" fill="#e8f3ff"/><g fill="#8ec5ff" opacity=".75"><rect x="0" width="6" height="40"/><rect x="12" width="6" height="40"/><rect x="24" width="6" height="40"/><rect x="36" width="6" height="40"/><rect y="0" width="40" height="6"/><rect y="12" width="40" height="6"/><rect y="24" width="40" height="6"/><rect y="36" width="40" height="6"/></g></g><ellipse cx="20" cy="25" rx="13" ry="10" fill="#eaa95a"/><path d="M7 25 Q20 37 33 25 Q31 34 20 35 Q9 34 7 25Z" fill="#c47528"/><path d="M11 17 Q12 8 20 8 Q28 8 29 17Z" fill="#1a44c2"/><rect x="9" y="16" width="22" height="3" rx="1.5" fill="#10204f"/><circle cx="20" cy="12" r="1.6" fill="#ff8a1f"/><circle cx="16" cy="25" r="1.6" fill="#3a210c"/><circle cx="24" cy="25" r="1.6" fill="#3a210c"/><path d="M17.5 28.5 Q20 30.5 22.5 28.5" stroke="#3a210c" stroke-width="1.4" fill="none"/></svg>빵버스</a><div class="scroll" id="menu">
+<a href="#home">홈</a><a href="#map">빵 노선도</a><a href="#now">지금 출발하면?</a><a href="#test">빵 테스트</a><a href="#dex">캐릭터 도감</a><a href="#about">소개</a><a href="#guide">이용 안내</a>
+</div></div></nav>
+<main>
+<section id="v-home">
+<div class="panel hero">
+<div><h1>뚜벅이의<br>빵지순례</h1><p class="lead">버스 한 번으로 가는 제주 동네 빵집 안내예요. 내 노선 위 빵집과, 문 여는 시간에 맞춘 출발 시간을 알려 드려요. 쉬는 날 헛걸음도 막아 드려요.</p><div class="btns"><a class="go" href="#test">빵 테스트 시작</a><a class="ghost" href="#now">지금 출발하면?</a></div></div>
+<div id="homeMap"></div>
+</div>
+<div class="grid3">
+<a class="tile" href="#map"><b>빵 노선도</b><span>노선 3개 위 동네 빵집 30곳을 눌러 정보를 확인해요.</span></a>
+<a class="tile" href="#dex"><b>캐릭터 도감</b><span>정류장 이름을 단 빵 캐릭터 여섯을 만나요.</span></a>
+<a class="tile" href="#now"><b>지금 출발하면?</b><span>지금 열려 있는지, 오늘 쉬는지, 언제 출발하면 되는지 알려 드려요.</span></a>
+</div>
+</section>
+
+<section id="v-map" hidden><div class="panel">
+<h2>빵 노선도</h2><p class="lead">지역마다 빵집 10곳, 모두 30곳이에요. 빵집(정류장)을 누르면 아래에 자세한 정보가 나와요.</p>
+<div id="bigMap"></div>
+<div id="detail"></div>
+</div></section>
+
+<section id="v-now" hidden><div class="panel">
+<h2>지금 출발하면?</h2><p class="lead">지금 시각과 요일을 기준으로, 빵집이 열려 있는지와 언제 출발하면 되는지 알려 드려요.</p>
+<div class="clock" id="clock"></div>
+<div class="pick" id="nowPick"></div>
+<div class="now" id="nowList"></div>
+<p class="note">지역별 대표 빵집 2곳을 보여 줘요. 문 닫기 30분 전까지 도착할 수 있으면 "지금 출발"로 안내하고, 정류장에서 빵집까지 걸어서 5분으로 잡았어요. 영업시간, 쉬는 날, 버스 시간은 아직 예시예요.</p>
+</div></section>
+
+<section id="v-test" hidden><div class="panel quiz" id="app" aria-live="polite"></div></section>
+
+<section id="v-dex" hidden><div class="panel">
+<h2>빵 캐릭터 도감</h2><p class="lead">빵 테스트 결과로 만날 수 있는 캐릭터 여섯이에요. 누르면 빵 노선도에서 그 빵집 정보를 볼 수 있어요.</p>
+<div class="dex" id="dexList"></div>
+</div></section>
+
+<section id="v-about" hidden><div class="panel">
+<h2>빵버스를 만든 이유</h2>
+<p class="lead">제주 빵집 정보는 대부분 관광객과 자동차 이동을 기준으로 만들어져 있어요. 하지만 학생, 차 없는 직장인, 막 이주한 사람처럼 버스로 다니는 제주 사람에게는 "어디가 맛있나"보다 "버스로 갈 수 있나, 언제 출발해야 하나"가 먼저예요.</p>
+<div class="steps3">
+<div><h3>버스 노선으로 찾기</h3><p>지역과 노선을 기준으로 버스 한 번에 갈 수 있는 동네 빵집을 묶었어요.</p></div>
+<div><h3>문 여는 시간에 맞추기</h3><p>제주 버스는 배차 간격이 길어서, 빵이 가장 많은 오픈 시간에 맞춘 출발 시간과 쉬는 날을 알려 줘요.</p></div>
+<div><h3>동네 빵집 알리기</h3><p>관광지 밖 작은 빵집을 캐릭터와 함께 소개해요.</p></div>
+</div>
+<p class="note">제주 콘텐츠 AI 부트캠프 과제로 만든 시안입니다.</p>
+</div></section>
+
+<section id="v-guide" hidden><div class="panel">
+<h2>이용 안내</h2>
+<ul>
+<li>빵집 30곳은 직접 조사와 웹 검색으로 모은 정보이고, 영업 여부와 위치는 아직 확인하는 중이에요.</li>
+<li>대표 빵집 6곳의 영업시간과 쉬는 날, 빵 가격, 버스 시간, 버스비는 예시예요. 지도 앱에 공개된 영업 정보로 바꿀 예정이에요.</li>
+<li>문 열 때 빵 종류가 가장 많아서 오픈 시간 도착을 추천해요. 갓 나온 빵 시간을 공개하는 빵집은 따로 표시해요.</li>
+<li>버스 노선과 시간표는 바뀔 수 있어요. 출발 전에 제주 버스 정보 사이트나 앱에서 꼭 확인해 주세요.</li>
+<li>영업시간과 쉬는 날은 빵집 사정에 따라 바뀔 수 있고, 인기 빵은 일찍 품절될 수 있어요.</li>
+<li>정류장에서 빵집까지 걸을 때는 인도로 다니고, 차도를 건널 때는 횡단보도를 이용해 주세요. 늦은 시간에는 밝은 길로 다녀 주세요.</li>
+</ul>
+</div></section>
+</main>
+<footer>빵버스 · 시안입니다. 빵집 정보는 확인 중이고, 영업시간·가격·버스 정보는 예시예요.</footer>
+<script>
+{
+/* 빵집 30곳: 조사표(기본 30곳)에서 옮김. a=지역(0 서부, 1 동부·구도심, 2 서귀포), f=맛(0 짭짤·고소, 1 달콤·촉촉, null 여러 종류) */
+const SH=[
+{a:0,f:0,n:"RNR",b:"바게트류, 감귤 잠봉뵈르",w:""},
+{a:0,f:0,n:"여러분제과점",b:"사라다 샌드위치",w:""},
+{a:0,f:0,n:"수애기 베이커리",b:"",w:""},
+{a:0,f:null,n:"제주당",b:"",w:""},
+{a:0,f:1,n:"베이커리 온유",b:"",w:""},
+{a:0,f:0,n:"준콜라시코",b:"치아바타 (밀가루·버터 없이)",w:"노형동"},
+{a:0,f:0,n:"프랩베이커리",b:"소금치아바타",w:"노형동",h:{o:"08:00",c:"19:00",off:[1],x:1}},
+{a:0,f:1,n:"행복밀",b:"인절미 맘모스, 말차 크림빵",w:"노형동",h:{o:"08:30",c:"20:00",off:[0],x:1}},
+{a:0,f:1,n:"베이커블",b:"에그타르트",w:"노형동",h:{o:"09:00",c:"18:00",off:null}},
+{a:0,f:1,n:"제주쌀빵",b:"블루베리 크림치즈빵",w:"노형동"},
+{a:1,f:0,n:"동글베이커리",b:"베이글샌드, 쫀득빵",w:"중앙로",h:{o:"09:00",c:"18:00",off:[2],x:1}},
+{a:1,f:0,n:"빵귿",b:"소금빵",w:"구남동"},
+{a:1,f:0,n:"픽업 카페",b:"명란 소금빵, 대파 소금빵",w:"삼도이동"},
+{a:1,f:0,n:"베이커리 우빵",b:"제주 지슬 치아바타",w:"이도이동"},
+{a:1,f:0,n:"카카듀",b:"잡곡 사워도우, 치아바타",w:"이도이동"},
+{a:1,f:1,n:"아우어 베이커리",b:"더티초코",w:"이도이동"},
+{a:1,f:1,n:"진진제과",b:"진진맘모스, 모찌빵",w:"신설로",h:{o:"08:00",c:"21:00",off:[],x:1}},
+{a:1,f:1,n:"포부",b:"꿀 호박 포카치아",w:"신설로"},
+{a:1,f:1,n:"아베베 베이커리",b:"크림빵",w:"동문시장",h:{o:"10:00",c:"21:00",off:[]}},
+{a:1,f:1,n:"솔브레",b:"",w:"동문시장"},
+{a:2,f:0,n:"빵사계",b:"초코 크랜베리 사워도우, 쑥치아바타",w:"안덕면"},
+{a:2,f:0,n:"보룡제과",b:"마늘 바게트, 대파빵",w:"서귀포",h:{o:"07:30",c:"20:00",off:[0],x:1}},
+{a:2,f:0,n:"아왜낭목제빵소",b:"바게트, 소금빵",w:"월평동",h:{o:"07:00",c:"18:00",off:[3]}},
+{a:2,f:0,n:"소소림",b:"쌀 소금빵",w:"서홍동",h:{o:"11:00",c:"19:00",off:null}},
+{a:2,f:0,n:"남양당",b:"보리빵, 쌀쑥찐빵",w:"효돈"},
+{a:2,f:1,n:"라룬블루",b:"딸기 머랭롤, 붕어소금빵",w:"서귀포"},
+{a:2,f:1,n:"봉주르마담",b:"뺑오 쇼콜라",w:""},
+{a:2,f:1,n:"시스터 필드",b:"크루아상, 브라우니",w:"",h:{o:"09:00",c:"18:00",off:[1,2],x:1}},
+{a:2,f:1,n:"도도베이커리",b:"밤식빵, 현무암빵",w:"서귀동"},
+{a:2,f:1,n:"구름빵",b:"밤식빵",w:""}];
+const TASTE=["짭짤·고소","달콤·촉촉"];
+/* h = 영업시간 {o 문 여는 시간, c 문 닫는 시간, off 쉬는 요일(0 일~6 토, [] 연중무휴, null 확인 중), x:1 이면 예시 값}. bk = 갓 나온 빵 시간(알려진 곳만, 보너스) */
+/* 결과 6개. s=임시 대표 빵집(SH 번호). price·ride는 심화 조사 전 예시 */
+const R=[
+{k:"salt",name:"노형 소금치아바타",type:"서부 짭짤파",desc:"겉은 바삭, 속은 쫄깃. 담백한 빵을 오래 씹는 걸 좋아하는 타입.",s:6,bread:"소금치아바타",price:3500,ride:15},
+{k:"cream",name:"노형 크림빵",type:"서부 달콤파",desc:"하루 끝엔 달달한 크림이 필요하다는 걸 아는 타입.",s:7,bread:"말차 크림빵",price:3500,ride:15},
+{k:"bagel",name:"구도심 베이글",type:"구도심 짭짤파",desc:"쫄깃한 식감에 진심이고, 샌드위치까지 챙기는 타입.",s:10,bread:"베이글샌드",price:5000,ride:15},
+{k:"redbean",name:"구도심 맘모스",type:"구도심 달콤파",desc:"크고 꽉 찬 빵 하나면 하루가 든든해지는 타입.",s:16,bread:"진진맘모스",price:4000,ride:15},
+{k:"baguette",name:"서귀포 마늘바게트",type:"서귀포 짭짤파",desc:"마늘 향 가득한 바게트를 뜯으며 걷는 여유파.",s:21,bread:"마늘 바게트",price:4500,ride:15},
+{k:"twist",name:"서귀포 크루아상",type:"서귀포 달콤파",desc:"버터 향 나는 결을 한 겹씩 떼어 먹는 섬세한 타입.",s:27,bread:"크루아상",price:4000,ride:15}];
+const AREAS=[["제주시 서부","#5b85ff"],["제주시 동부·구도심","#ff8a1f"],["서귀포","#139c98"]];
+const DAY="일월화수목금토",COMMUTE="18:30";
+const offText=h=>!h||h.off==null?"확인 중":h.off.length?h.off.map(d=>DAY[d]+"요일").join(", "):"연중무휴";
+const srcTag=h=>h?(h.x?'<span class="tag">예시</span>':'<span class="tag">검색 정보 · 확인 전</span>'):'';
+const isOff=(h,day)=>!!(h&&h.off&&h.off.includes(day));
+function nextOpenDay(h,day){for(let k=1;k<=7;k++){const d=(day+k)%7;if(!isOff(h,d))return[k,d]}return[1,(day+1)%7]}
+const dayWord=(k,d)=>k===1?"내일":DAY[d]+"요일";
+/* 길찾기: 지도 앱 검색으로 연결. 열린 화면에서 '길찾기 → 대중교통'을 누르면 버스 번호와 남은 시간이 나와요 */
+const q=s=>encodeURIComponent("제주 "+s.n);
+const ways=s=>`<div class="ways"><a href="https://map.kakao.com/link/search/${q(s)}" target="_blank" rel="noopener">카카오맵 버스 길찾기</a><a class="nv" href="https://map.naver.com/p/search/${q(s)}" target="_blank" rel="noopener">네이버 지도</a></div>`;
+const Q=[
+{q:"어디서 출발해?",o:[["제주시 서부","노형·연동"],["제주시 동부·구도심","중앙로·이도동·동문시장"],["서귀포","서귀포 시내·안덕·효돈"]]},
+{q:"자주 타는 버스는?",o:[["간선버스","파란 버스, 큰길을 따라 달려요"],["지선버스","초록 버스, 동네 안쪽까지 가요"],["급행버스","빨간 버스, 멀리 빠르게 가요"]]},
+{q:"언제 갈 거야?",o:[["출근·등교 전 아침"],["퇴근·하교길"],["주말"]]},
+{q:"오늘 쓸 수 있는 돈은?",o:[["5천 원 이하"],["1만 원 이하"],["1만 5천 원 이하"]]},
+{q:"끌리는 맛은?",o:[["짭짤·고소","소금빵, 치아바타, 바게트, 베이글 쪽"],["달콤·촉촉","크림빵, 맘모스, 크루아상, 밤식빵 쪽"]]},
+{q:"누구랑 가?",o:[["혼자"],["친구랑"],["가족이랑"]]}];
+const FARE=1200,BUDGET=[5000,10000,15000];
+const WITH=["혼자 가면 버스 창가 자리에서 바로 한 입.","친구랑 가면 두 가지 맛을 사서 나눠 먹기 좋아요.","가족이랑 가면 넉넉히 사서 집에 가져가요."];
+const busIcon='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="15" rx="3" fill="#2a1606"/><rect x="5" y="6" width="14" height="6" rx="1" fill="#fff"/><circle cx="7.5" cy="20" r="2" fill="#2a1606"/><circle cx="16.5" cy="20" r="2" fill="#2a1606"/></svg>';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const won=n=>n.toLocaleString('ko-KR')+"원";
+const mins=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+const hhmm=v=>{v=((v%1440)+1440)%1440;return String(Math.floor(v/60)).padStart(2,'0')+":"+String(v%60).padStart(2,'0')};
+
+function bread(k){
+const B="#eaa95a",C="#c47528",L="#f6cf8f";let body="",top=30,fy=68;
+if(k==="salt"){top=40;body=`<path d="M14 78 Q20 42 60 40 Q100 42 106 78 Q60 96 14 78Z" fill="${B}"/><path d="M14 78 Q60 96 106 78 Q100 90 60 94 Q20 90 14 78Z" fill="${C}"/><path d="M38 50 Q40 70 36 84 M60 44 Q62 66 60 90 M82 50 Q80 70 84 84" stroke="${C}" stroke-width="3" fill="none" opacity=".55"/><g fill="#fff"><circle cx="46" cy="50" r="2"/><circle cx="70" cy="48" r="2"/><circle cx="56" cy="56" r="1.6"/><circle cx="78" cy="58" r="1.6"/></g>`}
+if(k==="cream"){body=`<circle cx="60" cy="66" r="36" fill="${B}"/><path d="M24 70 A36 36 0 0 0 96 70 Q60 84 24 70Z" fill="${C}"/><ellipse cx="60" cy="40" rx="20" ry="9" fill="#fff6e2"/><ellipse cx="54" cy="37" rx="7" ry="3" fill="#fff"/>`}
+if(k==="baguette"){top=36;fy=70;body=`<path d="M10 86 Q8 66 30 58 L92 40 Q114 36 112 56 Q110 70 92 76 L30 94 Q12 98 10 86Z" fill="${B}"/><path d="M10 86 Q12 98 30 94 L92 76 Q110 70 112 56 Q108 76 90 82 L30 100 Q12 100 10 86Z" fill="${C}"/><path d="M30 64 l12 10 M52 57 l12 10 M74 50 l12 10" stroke="${L}" stroke-width="4" stroke-linecap="round"/>`}
+if(k==="twist"){top=34;body=`<ellipse cx="44" cy="66" rx="30" ry="22" transform="rotate(-25 44 66)" fill="${B}"/><ellipse cx="76" cy="66" rx="30" ry="22" transform="rotate(25 76 66)" fill="${C}"/><ellipse cx="60" cy="66" rx="16" ry="24" fill="${B}"/><g fill="#fff"><circle cx="30" cy="60" r="1.8"/><circle cx="90" cy="58" r="1.8"/><circle cx="84" cy="76" r="1.6"/><circle cx="36" cy="78" r="1.6"/><circle cx="60" cy="46" r="1.6"/></g>`}
+if(k==="bagel"){top=26;fy=52;body=`<circle cx="60" cy="66" r="40" fill="${B}"/><path d="M20 70 A40 40 0 0 0 100 70 Q60 92 20 70Z" fill="${C}"/><circle cx="60" cy="76" r="11" fill="#fff8ee"/>`}
+if(k==="redbean"){body=`<circle cx="60" cy="66" r="36" fill="${C}"/><circle cx="60" cy="62" r="33" fill="${B}"/><g fill="#fff6e2"><ellipse cx="56" cy="40" rx="2" ry="1.2"/><ellipse cx="62" cy="38" rx="2" ry="1.2"/><ellipse cx="66" cy="42" rx="2" ry="1.2"/><ellipse cx="58" cy="44" rx="2" ry="1.2"/></g>`}
+const cap=`<g transform="translate(0 ${top-34})"><path d="M40 34 Q42 16 60 16 Q78 16 80 34Z" fill="#1a44c2"/><rect x="36" y="31" width="48" height="6" rx="3" fill="#10204f"/><circle cx="60" cy="24" r="3" fill="#ff8a1f"/></g>`;
+const face=`<circle cx="50" cy="${fy}" r="3.4" fill="#3a210c"/><circle cx="70" cy="${fy}" r="3.4" fill="#3a210c"/><circle cx="43" cy="${fy+8}" r="4" fill="#ff9c8a" opacity=".7"/><circle cx="77" cy="${fy+8}" r="4" fill="#ff9c8a" opacity=".7"/><path d="M54 ${fy+7} Q60 ${fy+12} 66 ${fy+7}" stroke="#3a210c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="106" rx="38" ry="6" fill="#000" opacity=".12"/>${body}${face}${cap}</svg>`}
+
+const DOT=f=>f===0?"#ffd98a":f===1?"#ffb3c9":"#ffffff";
+function map(click,sel){
+const H=3*120+44;
+return `<div class="mapwrap"><svg class="map" viewBox="0 0 560 ${H}" role="img" aria-label="빵 노선도: 지역 세 곳, 지역마다 빵집 10곳">${AREAS.map(([n,c],r)=>{const y=74+r*120,list=SH.map((d,i)=>[d,i]).filter(([d])=>d.a===r);return `<text x="20" y="${y-46}" font-size="15" font-weight="700" fill="currentColor">${n}</text><line x1="20" y1="${y}" x2="540" y2="${y}" stroke="${c}" stroke-width="10" stroke-linecap="round"/><g transform="translate(16 ${y-14})"><rect width="30" height="28" rx="8" fill="${c}"/><rect x="5" y="5" width="20" height="9" rx="2" fill="#fff"/></g>${list.map(([d,i],j)=>{const x=70+j*48,on=sel===i,ly=j%2?y-20:y+30;return `<g class="st" data-i="${i}"${click?` role="button" tabindex="0" aria-label="${esc(d.n)} 정보 보기"`:''}><circle cx="${x}" cy="${y}" r="${on?13:9}" fill="${on?'#ff8a1f':DOT(d.f)}" stroke="${c}" stroke-width="4"/><text x="${x}" y="${ly}" font-size="11" font-weight="${on?700:400}" text-anchor="middle" fill="currentColor">${esc(d.n)}</text></g>`}).join('')}`}).join('')}<g transform="translate(20 ${H-14})" font-size="12" fill="currentColor"><circle cx="6" cy="-4" r="6" fill="#ffd98a"/><text x="18" y="0">짭짤·고소</text><circle cx="106" cy="-4" r="6" fill="#ffb3c9"/><text x="118" y="0">달콤·촉촉</text><circle cx="206" cy="-4" r="6" fill="#fff"/><text x="218" y="0">여러 종류</text></g></svg></div>`}
+
+/* routing */
+const VIEWS=["home","map","now","test","dex","about","guide"];
+let sel=0,area=0,timer=null;
+function route(){
+let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
+VIEWS.forEach(n=>$("v-"+n).hidden=n!==v);
+document.querySelectorAll('#menu a').forEach(a=>{if(a.getAttribute('href')==="#"+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+const cur=document.querySelector('#menu a[aria-current]');if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
+clearInterval(timer);
+if(v==="map")drawMap();
+if(v==="now"){drawNow();timer=setInterval(drawNow,30000)}
+if(v==="test")renderTest();
+if(v==="dex")drawDex();
+window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* map */
+function drawMap(){
+$("bigMap").innerHTML=map(true,sel);
+$("bigMap").querySelectorAll('.st').forEach(g=>{const f=()=>{sel=+g.dataset.i;drawMap();$("detail").scrollIntoView({block:"nearest"})};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+const d=SH[sel],ri=R.findIndex(r=>r.s===sel),r=R[ri];
+const taste=d.f===null?"여러 종류":TASTE[d.f];
+const h=d.h;
+const times=h?`<div class="times"><span>문 여는 시간 ${h.o}</span><span>문 닫는 시간 ${h.c}</span><span>쉬는 날 ${offText(h)}</span>${d.bk?`<span>갓 나온 빵 ${esc(d.bk)}</span>`:''}${srcTag(h)}</div>`:'';
+const info=`${times}<dl><dt>대표 빵</dt><dd>${esc(d.b||"조사 중")}${r?`<span>${esc(r.bread)} ${won(r.price)} (예시 가격)</span>`:''}</dd><dt>동네</dt><dd>${esc(d.w||"확인 중")}</dd><dt>내릴 정류장</dt><dd>조사 중</dd>${r?`<dt>버스 시간</dt><dd>${AREAS[d.a][0]} 중심가에서 약 ${r.ride}분 (예시)</dd>`:''}</dl>${ways(d)}<p class="note">지도에서 빵집을 고르고 '길찾기 → 대중교통'을 누르면 몇 번 버스를 타는지, 버스가 몇 분 남았는지 볼 수 있어요.</p>${h?'<p class="note">문 열 때 빵 종류가 가장 많아요. 인기 빵은 오전에 품절될 수 있어요.</p>':'<p class="note">문 여는 시간과 쉬는 날은 조사 중이에요.</p>'}`;
+const same=SH.map((x,i)=>[x,i]).filter(([x,i])=>x.a===d.a&&i!==sel);
+$("detail").innerHTML=`<div class="detail"><div class="face">${bread(r?r.k:(d.f===1?"cream":"salt"))}</div><div><h3>${esc(d.n)}${r?`<span class="tag">${esc(r.type)} 대표</span>`:''}</h3><p class="lead" style="margin-bottom:8px">${AREAS[d.a][0]} · ${taste}</p>${info}
+<h3 style="margin-top:16px;font-size:18px">같은 노선의 다른 빵집</h3><div class="chips">${same.map(([x,i])=>`<button type="button" data-i="${i}">${esc(x.n)}<small>${x.f===null?"여러 종류":TASTE[x.f]}</small></button>`).join('')}</div></div></div>`;
+$("detail").querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;drawMap()})}
+
+/* now */
+function drawNow(){
+const n=new Date(),cur=n.getHours()*60+n.getMinutes(),day=n.getDay();
+$("clock").textContent=`지금 ${DAY[day]}요일 ${hhmm(cur)}`;
+$("nowPick").innerHTML=AREAS.map(([a],i)=>`<button type="button" aria-pressed="${i===area}" data-a="${i}">${a}</button>`).join('');
+$("nowPick").querySelectorAll('button').forEach(b=>b.onclick=()=>{area=+b.dataset.a;drawNow()});
+$("nowList").innerHTML=[0,1].map(j=>{const d=R[area*2+j],s=SH[d.s],h=s.h,lead=d.ride+5,o=mins(h.o),c=mins(h.c),arr=cur+lead;
+const later=why=>{const [k,nd]=nextOpenDay(h,day);return `${dayWord(k,nd)} ${hhmm(o-lead)}<small>${why} · ${hhmm(o-lead)} 출발 → ${h.o} 오픈</small>`};
+let big;
+if(isOff(h,day))big=later("오늘은 쉬는 날이에요");
+else if(arr<o){const dep=o-lead,wait=dep-cur;big=wait<=0?`지금 출발<small>${h.o} 오픈에 딱 맞춰 도착</small>`:`${wait}분 뒤<small>${hhmm(dep)} 출발 → ${h.o} 오픈 도착</small>`}
+else if(arr<=c-30)big=`지금 출발<small>${hhmm(arr)} 도착 · ${h.c}까지 영업</small>`;
+else big=later("오늘은 문 닫기 전에 도착하기 어려워요");
+return `<div class="nrow"><div class="face">${bread(d.k)}</div><div><b>${esc(s.n)}</b><div class="step">영업 ${h.o}~${h.c} · 쉬는 날 ${offText(h)} (예시) · 버스 약 ${d.ride}분</div>${ways(s)}</div><div class="big">${big}</div></div>`}).join('')}
+
+/* dex */
+function drawDex(){
+$("dexList").innerHTML=R.map((d,i)=>`<button type="button" data-i="${i}"><div class="face">${bread(d.k)}</div><b>${d.name}</b><span>${d.type} · ${esc(SH[d.s].n)}</span><span>${d.desc}</span></button>`).join('');
+$("dexList").querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=R[+b.dataset.i].s;location.hash="map"})}
+
+/* test */
+let S={step:0,a:[]};
+function bar(n){let h="";for(let i=0;i<6;i++){h+=`<b class="${i<n?'on':i===n?'now':''}">${i===n?busIcon:''}</b>`;if(i<5)h+=`<span class="${i<n?'on':''}"></span>`}return `<div class="route" aria-hidden="true">${h}</div>`}
+function renderTest(){
+const app=$("app");
+if(S.step===0){app.innerHTML=`<h2>내 노선 빵 테스트</h2><p class="lead">질문 6개에 답하면, 버스 한 번으로 갈 수 있는 동네 빵집과 문 여는 시간에 맞춘 출발 시간을 알려 드려요.</p><div style="margin:8px 0 18px">${map(false,-1)}</div><button class="go wide" id="start">탑승하기</button>`;
+$("start").onclick=()=>{S={step:1,a:[]};renderTest()};return}
+if(S.step<=6){const i=S.step-1,q=Q[i];
+app.innerHTML=`${bar(i)}<div class="step">${i+1} / 6 정류장</div><h2 style="margin-top:6px">${q.q}</h2>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')}<button class="back" id="back">← 이전 정류장</button>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.a[i]=+b.dataset.j;S.step++;renderTest()});
+$("back").onclick=()=>{S.step--;renderTest()};
+const f=app.querySelector('.opt');if(f)f.focus({preventScroll:true});return}
+const a=S.a,idx=a[0]*2+a[4],d=R[idx],h=SH[d.s].h,lead=d.ride+5,o=mins(h.o),c=mins(h.c),B=BUDGET[a[3]];
+let dep,go,why;
+if(a[2]===1){const arr=mins(COMMUTE)+lead;dep=COMMUTE;
+if(arr<=c-30){go=`${COMMUTE} 출발 → ${hhmm(arr)} 도착`;why=`퇴근·하교길 기준이에요. ${h.c}까지 열지만 인기 빵은 품절됐을 수 있어요`}
+else{dep=hhmm(o-lead);go=`퇴근길엔 늦어요 → 주말 ${dep} 출발 추천`;why=`${h.c}에 문을 닫아서, 오픈 시간에 맞춰 가는 걸 추천해요`}}
+else{dep=hhmm(o-lead);
+if(a[2]===2){const sat=isOff(h,6),sun=isOff(h,0),wd=sat&&sun?null:sat?"일요일":"토요일";
+go=wd?`${wd} ${dep} 출발 → ${h.o} 오픈 도착`:`주말에는 쉬어요 → 평일 ${dep} 출발`;why=wd?"문 열 때 빵 종류가 가장 많아요":"이 빵집은 토·일요일에 쉬어요"}
+else{go=`${dep} 출발 → ${h.o} 오픈 도착`;why="출근·등교 전, 문 열 때 빵 종류가 가장 많아요"}}
+const n=Math.max(1,Math.min(4,Math.floor((B-FARE*2)/d.price))),total=FARE*2+n*d.price,over=total>B?" (예산보다 조금 넘어요)":"",bus=Q[1].o[a[1]][0];
+const shop=SH[d.s],others=SH.map((x,i)=>[x,i]).filter(([x,i])=>x.a===a[0]&&x.f===a[4]&&i!==d.s).slice(0,4);
+app.innerHTML=`<div class="card"><div class="face">${bread(d.k)}</div><div><div class="cardtop"><span>빵버스 카드 · ${d.type}</span><span class="chip"></span></div><h1>${d.name}</h1><p>${d.desc}</p></div></div>
+<h2 style="margin-top:24px">오늘의 빵 노선</h2>
+<dl><dt>추천 빵집</dt><dd>${esc(shop.n)}<span>${esc(d.bread)} · ${won(d.price)} (예시 가격)</span></dd>
+<dt>탈 버스</dt><dd>${bus}<span>${esc(shop.w||"빵집")} 근처 정류장에서 내려 걸어서 5분 (정류장 조사 중)</span></dd>
+<dt>출발 시간</dt><dd>${go}<span>${why} (예시 영업시간)</span></dd>
+<dt>쉬는 날</dt><dd>${offText(h)}<span>쉬는 날에는 다른 빵집을 골라 주세요</span></dd>
+<dt>예상 비용</dt><dd>${won(total)}${over}<span>버스비 왕복 ${won(FARE*2)} + ${esc(d.bread)} ${n}개</span></dd>
+<dt>한 줄 팁</dt><dd>${WITH[a[5]]}</dd></dl>
+${ways(shop)}<p class="note">지도에서 빵집을 고르고 '길찾기 → 대중교통'을 누르면 몇 번 버스를 타는지, 버스가 몇 분 남았는지 볼 수 있어요.</p>
+<h2 style="margin-top:24px">같은 노선의 다른 빵집</h2>
+<div class="others">${others.map(([x,i])=>`<button type="button" data-i="${i}"><b>${esc(x.n)}</b><span>${esc(x.b||"대표 빵 조사 중")}</span></button>`).join('')}</div>
+<div class="row2"><button class="ghost" id="copy">결과 복사</button><button class="ghost" id="again">다시 하기</button></div>
+<div class="row2" style="margin-top:10px"><a class="ghost" href="#map" id="seeMap">빵 노선도에서 보기</a><a class="ghost" href="#dex">캐릭터 도감</a></div>
+<div class="status" id="msg"></div>`;
+$("again").onclick=()=>{S={step:0,a:[]};renderTest()};
+$("seeMap").onclick=()=>{sel=d.s};
+app.querySelectorAll('.others button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;location.hash="map"});
+$("copy").onclick=async()=>{const t=`[빵버스] 나는 ${d.name}! ${shop.n}까지 ${go}. 쉬는 날은 ${offText(h)}.`;try{await navigator.clipboard.writeText(t);$("msg").textContent="결과를 복사했어요. 친구에게 붙여 넣어 보세요."}catch(e){$("msg").textContent=t}}}
+
+
+$("homeMap").innerHTML=map(false,-1);
+function start(data){if(data&&data.S&&typeof data.S.step==="number"&&Array.isArray(data.S.a))S=data.S;if(data&&typeof data.sel==="number"&&data.sel>=0&&data.sel<SH.length)sel=data.sel;route()}
+window.claude?.hot?.snapshot?.(()=>({S,sel}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

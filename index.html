@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>빵버스</title>
-<meta name="claude:search" content="제주에서 버스로 다니는 사람을 위한 동네 빵집 안내 웹사이트 시안입니다. 첫 화면에서 동네나 빵집 이름으로 조사한 빵집과 공공데이터 제주 빵집을 검색하고, 빵 노선도에서 빵집 30곳의 영업시간과 쉬는 날을 보고, 지금 출발하면 언제 도착하는지 계산하고, 버스 기사 모자를 쓴 빵 스티커로 빵 종류별 빵집을 고르고, 6문항 빵 테스트와 캐릭터 도감을 볼 수 있습니다. 옅은 제주 바다색에서 크림색으로 이어지는 배경에 돌담과 작은 빵집 그림이 있고, 첫 화면 문구는 뚜벅이의 빵지순례입니다.">
+<meta name="claude:search" content="제주에서 버스로 다니는 사람을 위한 동네 빵집 안내 웹사이트 시안입니다. 첫 화면에서 동네나 빵집 이름으로 조사한 빵집과 공공데이터 제주 빵집을 검색하고, 빵 노선도에서 빵집 30곳의 영업시간과 쉬는 날을 보고, 지금 출발하면 언제 도착하는지 계산하고, 버스 기사 모자를 쓴 빵 스티커로 빵 종류별 빵집을 고르고, 6문항 빵집 노선 찾기와 캐릭터 도감, 8문항 5등급 빵순이 테스트를 볼 수 있습니다. 옅은 제주 바다색에서 크림색으로 이어지는 배경에 돌담과 작은 빵집 그림이 있고, 첫 화면 문구는 뚜벅이의 빵지순례입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
@@ -222,6 +222,16 @@ main:has(#v-home:not([hidden])) .interior-landscape{display:none}
 .bread-result-list .ghost{flex:none;min-height:44px;padding:0 12px;font-size:14px;border-color:#b6d8cf;background:#f0faf6}
 @media(max-width:620px){.bread-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bread-filter{font-size:18px}}
 @media(max-width:370px){.bread-result-list li{align-items:start;flex-direction:column}}
+.fanlad{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:6px}
+.fanlad li{display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:15px;color:var(--soft)}
+.fanlad li span{font-size:22px;width:28px;text-align:center}
+.fanlad li.me{border-color:var(--acc);background:#fff4e2;color:var(--ink);font-weight:700}
+.fanlad li b{margin-left:auto;color:#c4600a}
+.fanres{text-align:center;padding:8px 0 4px}
+.fanres h1{margin:4px 0 10px}
+.fanemo{font-size:72px;line-height:1.1}
+.fantip{padding:14px 16px;border-radius:16px;background:#f3f8f2;border:1px solid #dce6dc;font-size:15px;margin:0}
+.fantip b{display:block;color:var(--leaf,#19867b);margin-bottom:2px}
 /* ── UI 점검 반영 ── */
 /* 버튼은 모두 44px 이상, 작은 글자는 14px 이상 */
 .chips button,.nrow .ways a,.fres .ways a,.fres .ways button{min-height:44px}
@@ -260,13 +270,13 @@ footer{font-size:14px}
 <body>
 <noscript><p class="nojs">빵버스는 자바스크립트로 화면을 그려요. 브라우저 설정에서 자바스크립트를 켜고 다시 열어 주세요.</p></noscript>
 <nav><div class="navin"><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="logoClip"><rect width="40" height="40" rx="10"/></clipPath></defs><g clip-path="url(#logoClip)"><rect width="40" height="40" fill="#e8f3ff"/><g fill="#8ec5ff" opacity=".75"><rect x="0" width="6" height="40"/><rect x="12" width="6" height="40"/><rect x="24" width="6" height="40"/><rect x="36" width="6" height="40"/><rect y="0" width="40" height="6"/><rect y="12" width="40" height="6"/><rect y="24" width="40" height="6"/><rect y="36" width="40" height="6"/></g></g><ellipse cx="20" cy="25" rx="13" ry="10" fill="#eaa95a"/><path d="M7 25 Q20 37 33 25 Q31 34 20 35 Q9 34 7 25Z" fill="#c47528"/><path d="M11 17 Q12 8 20 8 Q28 8 29 17Z" fill="#1a44c2"/><rect x="9" y="16" width="22" height="3" rx="1.5" fill="#10204f"/><circle cx="20" cy="12" r="1.6" fill="#ff8a1f"/><circle cx="16" cy="25" r="1.6" fill="#3a210c"/><circle cx="24" cy="25" r="1.6" fill="#3a210c"/><path d="M17.5 28.5 Q20 30.5 22.5 28.5" stroke="#3a210c" stroke-width="1.4" fill="none"/></svg>빵버스</a><div class="scroll" id="menu">
-<a href="#home">홈</a><a href="#map">빵 노선도</a><a href="#now">지금 출발하면?</a><a href="#test">빵 테스트</a><a href="#dex">오늘 뭐 먹빵?</a><a href="#about">소개</a><a href="#guide">이용 안내</a>
+<a href="#home">홈</a><a href="#map">빵 노선도</a><a href="#now">지금 출발하면?</a><a href="#test">빵집 노선 찾기</a><a href="#fan">빵순이 테스트</a><a href="#dex">오늘 뭐 먹빵?</a><a href="#about">소개</a><a href="#guide">이용 안내</a>
 </div></div></nav>
 <main>
 <section id="v-home">
 <div class="home-landscape">
 <div class="panel hero">
-<div><h1>뚜벅이의<br>빵지순례</h1><p class="lead">버스 한 번으로 가는 제주 동네 빵집 안내예요. 내 노선 위 빵집과, 문 여는 시간에 맞춘 출발 시간을 알려 드려요. 쉬는 날 헛걸음도 막아 드려요.</p><div class="btns"><a class="go" href="#now">지금 출발하면?</a><a class="ghost" href="#test">빵 테스트 시작</a></div></div>
+<div><h1>뚜벅이의<br>빵지순례</h1><p class="lead">버스 한 번으로 가는 제주 동네 빵집 안내예요. 내 노선 위 빵집과, 문 여는 시간에 맞춘 출발 시간을 알려 드려요. 쉬는 날 헛걸음도 막아 드려요.</p><div class="btns"><a class="go" href="#now">지금 출발하면?</a><a class="ghost" href="#test">빵집 노선 찾기</a></div></div>
 <div id="homeMap"></div>
 <a class="mapnote" href="#map"><span class="lines" aria-hidden="true"><i style="background:#5b85ff"></i><i style="background:#ff8a1f"></i><i style="background:#139c98"></i></span>노선 3개 · 빵집 30곳 <b>빵 노선도 보기 →</b></a>
 </div>
@@ -281,10 +291,11 @@ footer{font-size:14px}
 <div class="home-wall"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </div>
 </div>
-<div class="grid3">
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
 <a class="tile" href="#map"><b>빵 노선도</b><span>노선 3개 위 동네 빵집 30곳을 눌러 정보를 확인해요.</span></a>
 <a class="tile" href="#dex"><b>오늘 뭐 먹빵?</b><span>먹고 싶은 빵을 골라 동네 빵집을 찾고, 빵 캐릭터 도감도 봐요.</span></a>
 <a class="tile" href="#now"><b>지금 출발하면?</b><span>지금 열려 있는지, 오늘 쉬는지, 언제 출발하면 되는지 알려 드려요.</span></a>
+<a class="tile" href="#fan"><b>빵순이 테스트</b><span>질문 8개로 알아보는 나의 빵순이 등급. 빵 구경꾼부터 빵신(神)까지!</span></a>
 </div>
 </section>
 
@@ -304,13 +315,15 @@ footer{font-size:14px}
 
 <section id="v-test" hidden><div class="panel quiz" id="app" aria-live="polite"></div></section>
 
+<section id="v-fan" hidden><div class="panel quiz" id="fanApp" aria-live="polite"></div></section>
+
 <section id="v-dex" hidden><div class="panel bread-picker">
 <div class="bread-heading"><h2>오늘은 어떤 빵이 당겨요?</h2>
 <p class="lead">먹고 싶은 빵을 고르고 제주 동네 빵집을 찾아보세요.</p></div>
 <div class="bread-filters" id="breadFilters" role="group" aria-label="빵 종류"></div>
 <div class="bread-results" id="breadResults" aria-live="polite"></div>
 <p class="note" style="margin-top:14px">빵버스가 대표 메뉴를 기록한 빵집을 보여줘요.</p>
-<h2 style="margin-top:32px">빵 캐릭터 도감</h2><p class="lead">빵 테스트 결과로 만날 수 있는 캐릭터 여섯이에요. 누르면 빵 노선도에서 그 빵집 정보를 볼 수 있어요.</p>
+<h2 style="margin-top:32px">빵 캐릭터 도감</h2><p class="lead">빵집 노선 찾기 결과로 만날 수 있는 캐릭터 여섯이에요. 누르면 빵 노선도에서 그 빵집 정보를 볼 수 있어요.</p>
 <div class="dex" id="dexList"></div>
 </div></section>
 
@@ -433,7 +446,7 @@ const H=3*120+44;
 return `<div class="mapwrap"><svg class="map" viewBox="0 0 560 ${H}" role="img" aria-label="빵 노선도: 지역 세 곳, 지역마다 빵집 10곳">${AREAS.map(([n,c],r)=>{const y=74+r*120,list=SH.map((d,i)=>[d,i]).filter(([d])=>d.a===r);return `<text x="20" y="${y-46}" font-size="15" font-weight="700" fill="currentColor">${n}</text><line x1="20" y1="${y}" x2="540" y2="${y}" stroke="${c}" stroke-width="10" stroke-linecap="round"/><g transform="translate(16 ${y-14})"><rect width="30" height="28" rx="8" fill="${c}"/><rect x="5" y="5" width="20" height="9" rx="2" fill="#fff"/></g>${list.map(([d,i],j)=>{const x=70+j*48,on=sel===i,ly=j%2?y-20:y+30;return `<g class="st" data-i="${i}"${click?` role="button" tabindex="0" aria-label="${esc(d.n)} 정보 보기"`:''}><circle cx="${x}" cy="${y}" r="${on?13:9}" fill="${on?'#ff8a1f':DOT(d.f)}" stroke="${c}" stroke-width="4"/><text x="${x}" y="${ly}" font-size="11" font-weight="${on?700:400}" text-anchor="middle" fill="currentColor">${esc(d.n)}</text></g>`}).join('')}`}).join('')}<g transform="translate(20 ${H-14})" font-size="17" fill="currentColor"><circle cx="6" cy="-4" r="6" fill="#ffd98a"/><text x="18" y="0">짭짤·고소</text><circle cx="106" cy="-4" r="6" fill="#ffb3c9"/><text x="118" y="0">달콤·촉촉</text><circle cx="206" cy="-4" r="6" fill="#fff"/><text x="218" y="0">여러 종류</text></g></svg></div>`}
 
 /* routing */
-const VIEWS=["home","map","now","test","dex","about","guide"];
+const VIEWS=["home","map","now","test","fan","dex","about","guide"];
 let sel=0,area=0,timer=null;
 function route(){
 let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
@@ -444,6 +457,7 @@ clearInterval(timer);
 if(v==="map")drawMap();
 if(v==="now"){drawNow();timer=setInterval(drawNow,30000)}
 if(v==="test")renderTest();
+if(v==="fan")renderFan();
 if(v==="dex"){drawBreadPicker();drawDex()}
 window.scrollTo(0,0)}
 addEventListener('hashchange',route);
@@ -523,7 +537,7 @@ let S={step:0,a:[]};
 function bar(n){let h="";for(let i=0;i<6;i++){h+=`<b class="${i<n?'on':i===n?'now':''}">${i===n?busIcon:''}</b>`;if(i<5)h+=`<span class="${i<n?'on':''}"></span>`}return `<div class="route" aria-hidden="true">${h}</div>`}
 function renderTest(){
 const app=$("app");
-if(S.step===0){app.innerHTML=`<h2>내 노선 빵 테스트</h2><p class="lead">질문 6개에 답하면, 버스 한 번으로 갈 수 있는 동네 빵집과 문 여는 시간에 맞춘 출발 시간을 알려 드려요.</p><div style="margin:8px 0 18px">${map(false,-1)}</div><button class="go wide" id="start">탑승하기</button>`;
+if(S.step===0){app.innerHTML=`<h2>빵집 노선 찾기</h2><p class="lead">질문 6개에 답하면, 버스 한 번으로 갈 수 있는 동네 빵집과 문 여는 시간에 맞춘 출발 시간을 알려 드려요.</p><div style="margin:8px 0 18px">${map(false,-1)}</div><button class="go wide" id="start">탑승하기</button>`;
 $("start").onclick=()=>{S={step:1,a:[]};renderTest()};return}
 if(S.step<=6){const i=S.step-1,q=Q[i];
 app.innerHTML=`${bar(i)}<div class="step">${i+1} / 6 정류장</div><h2 style="margin-top:6px">${q.q}</h2>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')}<button class="back" id="back">← 이전 정류장</button>`;
@@ -559,6 +573,48 @@ $("again").onclick=()=>{S={step:0,a:[]};renderTest()};
 $("seeMap").onclick=()=>{sel=d.s};
 app.querySelectorAll('.others button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;location.hash="map"});
 $("copy").onclick=async()=>{const t=`[빵버스] 나는 ${d.name}! ${shop.n}까지 ${go}. 쉬는 날은 ${offText(h)}.`;try{await navigator.clipboard.writeText(t);$("msg").textContent="결과를 복사했어요. 친구에게 붙여 넣어 보세요."}catch(e){$("msg").textContent=t}}}
+
+/* 빵순이 테스트: 질문 8개, 답마다 0~2점, 합계로 5등급 */
+const FQ=[
+{q:"길을 걷다 빵 냄새가 나면?",o:["음, 빵 냄새네","고개를 돌려 가게를 찾는다","정신 차려 보니 이미 계산 중"]},
+{q:"빵집 문 여는 시간, 몇 곳이나 외우고 있어?",o:["0곳. 그걸 외워요?","단골집 한두 곳","버스 시간표보다 많이"]},
+{q:"버스 창밖으로 처음 보는 빵집이 보이면?",o:["다음에 가 봐야지 (안 감)","지도에 저장해 둔다","하차벨부터 누른다"]},
+{q:"소금빵 맛 차이, 구별할 수 있어?",o:["소금빵은 다 소금빵","버터 향 정도는 알아요","겉바속촉 비율까지 평가 가능"]},
+{q:"빵 사러 버스를 갈아탄 최대 횟수는?",o:["환승은 사치예요","한 번까지는 OK","세 번도 기꺼이"]},
+{q:"휴대폰 사진첩에서 빵 사진은?",o:["거의 없어요","예쁜 빵만 가끔","사진첩 절반이 빵"]},
+{q:"사러 간 인기 빵이 품절이면?",o:["다른 빵 사죠 뭐","아쉽지만 다음에 또 와요","내일 오픈런 일정을 잡는다"]},
+{q:"오늘 빵에 쓸 수 있는 돈은?",o:["5천 원이면 충분","만 원 정도","예산? 빵 앞에선 의미 없어요"]}];
+const FG=[
+{e:"🥖",n:"빵 구경꾼",d:"\"빵은 그냥… 있으면 먹죠.\" 아직 빵의 세계에 탑승하지 않았어요.",t:"집 앞 정류장 근처 빵집 한 곳부터 들러 보세요. 첫 승차는 가볍게!"},
+{e:"🎫",n:"교통카드 찍은 빵린이",d:"편의점 빵에서 동네 빵집으로 막 갈아탄 새내기 승객이에요.",t:"'오늘 뭐 먹빵?'에서 끌리는 빵을 하나 골라 보면 다음 정류장이 보여요."},
+{e:"🚌",n:"빵집 앞에서 하차벨 누르는 사람",d:"버스 창밖으로 빵집이 보이면 손이 먼저 벨로 가요.",t:"문 여는 시간에 맞춰 가 보세요. 빵 종류가 가장 많은 시간이에요."},
+{e:"⏰",n:"오픈런 기사님",d:"빵집 문 여는 시간을 버스 시간표보다 잘 외워요.",t:"이제 남은 건 환승 빵지순례뿐. 다른 지역 노선에도 도전해 보세요."},
+{e:"🏆",n:"빵신(神)",d:"빵을 위해선 환승 세 번도 OK. 제주 빵집이 당신을 알아봐요.",t:"더 오를 곳이 없어요. 친구들에게 빵길을 안내해 주세요."}];
+const fanGrade=s=>s<=3?0:s<=6?1:s<=10?2:s<=13?3:4;
+let F={step:0,a:[]};
+function fanBar(n,t){let h="";for(let i=0;i<t;i++){h+=`<b class="${i<n?'on':i===n?'now':''}">${i===n?busIcon:''}</b>`;if(i<t-1)h+=`<span class="${i<n?'on':''}"></span>`}return `<div class="route" aria-hidden="true">${h}</div>`}
+function renderFan(){
+const app=$("fanApp"),N=FQ.length;
+if(F.step===0){app.innerHTML=`<h2>빵순이 테스트</h2><p class="lead">질문 ${N}개로 알아보는 나의 빵순이 등급. 빵 구경꾼부터 빵신(神)까지, 5개 정류장 중 어디쯤 있을까요?</p>
+<ol class="fanlad">${FG.map((g,i)=>`<li><span>${g.e}</span>${i+1}등급 · ${g.n}</li>`).join('')}</ol>
+<button class="go wide" id="fanStart">테스트 시작</button>`;
+$("fanStart").onclick=()=>{F={step:1,a:[]};renderFan()};return}
+if(F.step<=N){const i=F.step-1,q=FQ[i];
+app.innerHTML=`${fanBar(i,N)}<div class="step">${i+1} / ${N}</div><h2 style="margin-top:6px">${q.q}</h2>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}<button class="back" id="fanBack">← ${i?"이전 질문":"처음으로"}</button>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{F.a[i]=+b.dataset.j;F.step++;renderFan()});
+$("fanBack").onclick=()=>{F.step--;renderFan()};
+const f=app.querySelector('.opt');if(f)f.focus({preventScroll:true});return}
+const score=F.a.reduce((x,y)=>x+y,0),gi=fanGrade(score),g=FG[gi];
+app.innerHTML=`<div class="fanres"><div class="fanemo" aria-hidden="true">${g.e}</div><p class="step">나의 빵순이 등급 · ${gi+1} / 5</p><h1>${g.n}</h1><p class="lead" style="margin:0 auto">${g.d}</p></div>
+<ol class="fanlad">${FG.map((x,i)=>`<li class="${i===gi?'me':''}"${i===gi?' aria-current="true"':''}><span>${x.e}</span>${i+1}등급 · ${x.n}${i===gi?' <b>← 나</b>':''}</li>`).join('')}</ol>
+<p class="fantip"><b>다음 정류장 팁</b>${g.t}</p>
+<div class="row2"><button class="ghost" id="fanShare">친구에게 보내기</button><button class="ghost" id="fanAgain">다시 하기</button></div>
+<div class="status" id="fanMsg"></div>
+<a class="ghost" href="#test" style="display:flex;margin-top:14px">빵집 노선 찾기도 해 볼래요? →</a>`;
+$("fanAgain").onclick=()=>{F={step:0,a:[]};renderFan()};
+$("fanShare").onclick=async()=>{const t=`[빵버스 빵순이 테스트] 나는 ${gi+1}등급 '${g.n}' ${g.e} ${g.d} 너는 몇 등급이야?`,url=location.href.split('#')[0]+'#fan';
+try{if(navigator.share){await navigator.share({title:"빵순이 테스트",text:t,url});return}await navigator.clipboard.writeText(t+" "+url);$("fanMsg").textContent="결과를 복사했어요. 친구에게 붙여 넣어 보세요."}catch(e){if(e&&e.name==="AbortError")return;$("fanMsg").textContent=t}};
+$("fanShare").focus({preventScroll:true})}
 
 
 /* 제주 상가(상권)정보에서 추출한 제과점 목록 */

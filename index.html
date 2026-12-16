@@ -229,7 +229,7 @@ main:has(#v-home:not([hidden])) .interior-landscape{display:none}
 .tag{font-size:14px;padding:2px 9px}
 footer{font-size:14px}
 .logo{min-height:44px}
-.big small{font-size:14px}
+.nrow .big small{font-size:14px}
 .nojs{margin:0;padding:14px 18px;background:#fff1dc;text-align:center;font-weight:700}
 /* 첫 화면 노선도 바로가기 (휴대폰에서 노선도 그림 대신) */
 .mapnote{display:none;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;padding:10px 14px;border-radius:14px;background:#f3f8f2;border:1px solid #dce6dc;color:var(--ink);text-decoration:none;font-size:15px}
@@ -430,7 +430,7 @@ return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="106" 
 const DOT=f=>f===0?"#ffd98a":f===1?"#ffb3c9":"#ffffff";
 function map(click,sel){
 const H=3*120+44;
-return `<div class="mapwrap"><svg class="map" viewBox="0 0 560 ${H}" role="img" aria-label="빵 노선도: 지역 세 곳, 지역마다 빵집 10곳">${AREAS.map(([n,c],r)=>{const y=74+r*120,list=SH.map((d,i)=>[d,i]).filter(([d])=>d.a===r);return `<text x="20" y="${y-46}" font-size="15" font-weight="700" fill="currentColor">${n}</text><line x1="20" y1="${y}" x2="540" y2="${y}" stroke="${c}" stroke-width="10" stroke-linecap="round"/><g transform="translate(16 ${y-14})"><rect width="30" height="28" rx="8" fill="${c}"/><rect x="5" y="5" width="20" height="9" rx="2" fill="#fff"/></g>${list.map(([d,i],j)=>{const x=70+j*48,on=sel===i,ly=j%2?y-20:y+30;return `<g class="st" data-i="${i}"${click?` role="button" tabindex="0" aria-label="${esc(d.n)} 정보 보기"`:''}><circle cx="${x}" cy="${y}" r="${on?13:9}" fill="${on?'#ff8a1f':DOT(d.f)}" stroke="${c}" stroke-width="4"/><text x="${x}" y="${ly}" font-size="11" font-weight="${on?700:400}" text-anchor="middle" fill="currentColor">${esc(d.n)}</text></g>`}).join('')}`}).join('')}<g transform="translate(20 ${H-14})" font-size="14" fill="currentColor"><circle cx="6" cy="-4" r="6" fill="#ffd98a"/><text x="18" y="0">짭짤·고소</text><circle cx="106" cy="-4" r="6" fill="#ffb3c9"/><text x="118" y="0">달콤·촉촉</text><circle cx="206" cy="-4" r="6" fill="#fff"/><text x="218" y="0">여러 종류</text></g></svg></div>`}
+return `<div class="mapwrap"><svg class="map" viewBox="0 0 560 ${H}" role="img" aria-label="빵 노선도: 지역 세 곳, 지역마다 빵집 10곳">${AREAS.map(([n,c],r)=>{const y=74+r*120,list=SH.map((d,i)=>[d,i]).filter(([d])=>d.a===r);return `<text x="20" y="${y-46}" font-size="15" font-weight="700" fill="currentColor">${n}</text><line x1="20" y1="${y}" x2="540" y2="${y}" stroke="${c}" stroke-width="10" stroke-linecap="round"/><g transform="translate(16 ${y-14})"><rect width="30" height="28" rx="8" fill="${c}"/><rect x="5" y="5" width="20" height="9" rx="2" fill="#fff"/></g>${list.map(([d,i],j)=>{const x=70+j*48,on=sel===i,ly=j%2?y-20:y+30;return `<g class="st" data-i="${i}"${click?` role="button" tabindex="0" aria-label="${esc(d.n)} 정보 보기"`:''}><circle cx="${x}" cy="${y}" r="${on?13:9}" fill="${on?'#ff8a1f':DOT(d.f)}" stroke="${c}" stroke-width="4"/><text x="${x}" y="${ly}" font-size="11" font-weight="${on?700:400}" text-anchor="middle" fill="currentColor">${esc(d.n)}</text></g>`}).join('')}`}).join('')}<g transform="translate(20 ${H-14})" font-size="17" fill="currentColor"><circle cx="6" cy="-4" r="6" fill="#ffd98a"/><text x="18" y="0">짭짤·고소</text><circle cx="106" cy="-4" r="6" fill="#ffb3c9"/><text x="118" y="0">달콤·촉촉</text><circle cx="206" cy="-4" r="6" fill="#fff"/><text x="218" y="0">여러 종류</text></g></svg></div>`}
 
 /* routing */
 const VIEWS=["home","map","now","test","dex","about","guide"];

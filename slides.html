@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빵버스 발표자료 · 뚜벅이의 빵지순례</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff8ec;--ink:#3b2a1a;--soft:#7a6650;--line:#e9d9bf;
+  --sea:#dbeff3;--leaf:#19867b;--orange:#ff8a1f;--blue:#5b85ff;--teal:#139c98;--yolk:#ffd25a;
+  --stone:#68675d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2b2118;overflow:hidden}
+body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink)}
+.deck{position:fixed;inset:0}
+.stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;overflow:hidden;border-radius:6px;
+  background:linear-gradient(170deg,var(--sea) 0,#edf5ec 300px,var(--cream) 620px);
+  padding:64px 84px 70px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transition:opacity .35s ease,transform .35s ease;transform:translateX(24px)}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-24px)}
+/* stone wall that closes every slide */
+.slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;
+  background:radial-gradient(ellipse 22px 9px at 22px 13px,var(--stone) 96%,transparent) 0 0/44px 22px,
+             radial-gradient(ellipse 18px 7px at 18px 15px,#838274 96%,transparent) 22px 0/44px 22px;opacity:.85}
+.slide.dark{background:linear-gradient(160deg,#2f6f68 0,#19867b 55%,#14635b 100%);color:#fff}
+.slide.dark::after{opacity:.5}
+.slide.cream{background:var(--cream)}
+
+h1,h2,h3,.do{font-family:"Do Hyeon",sans-serif;font-weight:400;margin:0}
+.kicker{font:500 18px/1 "Noto Sans KR";letter-spacing:.08em;color:var(--leaf);margin-bottom:14px}
+.dark .kicker{color:var(--yolk)}
+h2{font-size:52px;line-height:1.15;margin-bottom:26px}
+h3{font-size:28px;margin-bottom:10px}
+p{margin:0 0 12px;font-size:21px;line-height:1.6}
+.lead{font-size:25px;line-height:1.6;color:var(--soft)}
+.dark .lead{color:#e6f4ef}
+small,.note{font-size:15px;color:var(--soft)}
+.dark .note{color:#cfe8e1}
+b.hl{background:linear-gradient(transparent 58%,#ffe08a 58%);font-weight:700}
+.dark b.hl{background:none;color:var(--yolk)}
+ul.dots{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+ul.dots li{font-size:22px;line-height:1.5;padding-left:30px;position:relative}
+ul.dots li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.dark ul.dots li::before{background:var(--yolk)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid #dce6dc;border-radius:22px;padding:24px 26px;box-shadow:0 4px 0 #53665314}
+.card p{font-size:18px;margin:0}
+.card .num{font:40px "Do Hyeon";color:var(--orange);line-height:1;margin-bottom:8px}
+.dark .card{background:#ffffff18;border-color:#ffffff30;box-shadow:none}
+.dark .card p{color:#eaf6f2}
+.tag{display:inline-block;font:500 14px/1 "Noto Sans KR";padding:7px 12px;border-radius:99px;background:#e7f5f0;color:var(--leaf);margin:0 6px 6px 0}
+.tag.o{background:#fff0dd;color:#c4600a}
+.tag.b{background:#e7eeff;color:#3a5fd0}
+.fill{flex:1;min-height:0}
+.row{display:flex;gap:24px;align-items:center}
+.center{margin:auto;text-align:center}
+
+/* bread sticker sprite (5 x 2) */
+.st{display:inline-block;width:150px;aspect-ratio:6/5;background:url("assets/bread-stickers.jpg") 0 0/500% 200% no-repeat;mix-blend-mode:multiply}
+.slide.dark .st{mix-blend-mode:normal;border-radius:18px;background-color:#fff}
+.st.s0{background-position:0 0}.st.s1{background-position:25% 0}.st.s2{background-position:50% 0}.st.s3{background-position:75% 0}.st.s4{background-position:100% 0}
+.st.s5{background-position:0 100%}.st.s6{background-position:25% 100%}.st.s7{background-position:50% 100%}.st.s8{background-position:75% 100%}.st.s9{background-position:100% 100%}
+
+/* cover */
+.cover{justify-content:center}
+.cover h1{font-size:132px;line-height:1;letter-spacing:-2px}
+.cover h1 em{font-style:normal;color:var(--orange)}
+.cover .sub{font:40px "Do Hyeon";color:var(--leaf);margin:14px 0 26px}
+.cover .floats{position:absolute;right:60px;top:70px;display:grid;grid-template-columns:repeat(2,170px);gap:6px}
+.cover .floats .st{width:170px}
+.bus{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;border-radius:16px;padding:10px 18px;font:26px "Do Hyeon"}
+.bus i{width:14px;height:14px;border-radius:50%;background:#fff;display:inline-block}
+
+/* route line used in agenda & timeline */
+.route{position:relative;display:grid;gap:0;margin-top:6px}
+.route::before{content:"";position:absolute;left:21px;top:16px;bottom:16px;width:8px;border-radius:8px;background:var(--orange)}
+.route .stop{display:flex;align-items:center;gap:20px;padding:9px 0;position:relative}
+.route .stop i{width:50px;height:50px;flex:none;border-radius:50%;background:#fff;border:7px solid var(--orange);display:grid;place-items:center;font:20px "Do Hyeon";font-style:normal;color:var(--ink);z-index:1}
+.route .stop b{font:30px "Do Hyeon";font-weight:400}
+.route .stop span{color:var(--soft);font-size:18px}
+.route.two{grid-template-columns:1fr 1fr;column-gap:60px}
+.route.two::before{display:none}
+.route.two .stop i{border-color:var(--leaf)}
+
+/* big statement */
+.statement{font:66px/1.25 "Do Hyeon";margin:auto 0}
+.statement em{font-style:normal;color:var(--orange)}
+.dark .statement em{color:var(--yolk)}
+
+/* mock screens */
+.screen{background:#fff;border-radius:18px;border:1px solid #dce6dc;box-shadow:0 14px 34px #3b2a1a22;overflow:hidden}
+.screen .bar{height:34px;background:#fffaf2;border-bottom:1px solid #e9e1d2;display:flex;align-items:center;gap:7px;padding:0 14px}
+.screen .bar i{width:11px;height:11px;border-radius:50%;background:#e2cba9;display:inline-block}
+.screen .bar span{margin-left:10px;font-size:13px;color:var(--soft)}
+.screen .body{padding:20px 24px}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #e6ece4;border-radius:14px;margin-bottom:9px;font-size:17px}
+.mrow b{font-weight:700}
+.mrow .pill{font:20px "Do Hyeon";color:#fff;background:var(--leaf);border-radius:12px;padding:6px 12px}
+.mrow .pill.o{background:var(--orange)}
+.mrow .pill.g{background:#9c9284}
+.mini{font-size:14px;color:var(--soft)}
+
+/* compare */
+.vs{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:10px}
+.vs .arrow{font:60px "Do Hyeon";color:var(--orange);text-align:center}
+.vs .card h3{font-size:30px}
+.vs .before{opacity:.75}
+
+/* table */
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:19px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #dce6dc}
+th,td{padding:13px 18px;text-align:left;border-bottom:1px solid #edf0ea;vertical-align:top}
+th{background:#f3f8f2;font-weight:700;color:var(--leaf)}
+tr:last-child td{border-bottom:0}
+
+/* iframe demo */
+.demo{flex:1;min-height:0;border-radius:18px;border:1px solid #dce6dc;overflow:hidden;background:#fff;box-shadow:0 14px 34px #3b2a1a22;position:relative}
+.demo iframe{border:0;width:166.67%;height:166.67%;transform:scale(.6);transform-origin:0 0}
+.demo .hint{position:absolute;right:14px;bottom:12px;background:#3b2a1ae0;color:#fff;font-size:14px;padding:7px 12px;border-radius:10px;pointer-events:none}
+.links a{color:inherit}
+
+/* chrome */
+.hud{position:fixed;left:0;right:0;bottom:0;height:5px;background:#ffffff18;z-index:10}
+.hud i{display:block;height:100%;background:var(--orange);width:0;transition:width .3s}
+.count{position:fixed;right:18px;bottom:14px;font:15px/1 "Noto Sans KR";color:#ffffffb0;z-index:10;user-select:none}
+.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10;opacity:0;transition:opacity .2s}
+body:hover .nav{opacity:1}
+.nav button{border:0;background:#ffffff22;color:#fff;width:40px;height:32px;border-radius:9px;font-size:18px;cursor:pointer}
+.nav button:hover{background:#ffffff44}
+.help{position:fixed;left:18px;bottom:12px;color:#ffffff80;font-size:13px;z-index:10}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  .deck{position:static;display:block}.stage{transform:none!important}
+  .slide{position:relative;opacity:1;visibility:visible;transform:none;page-break-after:always;height:720px}
+  .hud,.count,.nav,.help{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage" id="stage">
+
+<!-- 1 표지 -->
+<section class="slide cover">
+  <div class="kicker">제주 콘텐츠 AI 부트캠프 초중급 3기 · 자율 주제 프로젝트</div>
+  <h1>빵<em>버스</em></h1>
+  <div class="sub">뚜벅이의 빵지순례</div>
+  <p class="lead" style="max-width:640px">버스 한 번으로 가는 제주 동네 빵집,<br>문 여는 시간에 맞춰 딱 도착하도록.</p>
+  <div style="margin-top:30px"><span class="bus"><i></i>기획서 + 생성형 AI 콘텐츠 시안 발표</span></div>
+  <div class="floats" aria-hidden="true"><span class="st s0"></span><span class="st s3"></span><span class="st s2"></span><span class="st s8"></span></div>
+</section>
+
+<!-- 2 목차 -->
+<section class="slide">
+  <div class="kicker">오늘의 노선</div>
+  <h2>이 순서로 정차합니다</h2>
+  <div class="route two">
+    <div class="stop"><i>1</i><div><b>왜 만들었나</b><br><span>배경 · 문제 · 페르소나</span></div></div>
+    <div class="stop"><i>6</i><div><b>AI와 함께 만든 과정</b><br><span>Claude × ChatGPT 협업</span></div></div>
+    <div class="stop"><i>2</i><div><b>무엇을 만드나</b><br><span>콘셉트 · 차별 포인트</span></div></div>
+    <div class="stop"><i>7</i><div><b>작업 기록</b><br><span>8일 동안 바뀐 것들</span></div></div>
+    <div class="stop"><i>3</i><div><b>조사</b><br><span>빵집 30곳 · 노선 3개</span></div></div>
+    <div class="stop"><i>8</i><div><b>기술 검토</b><br><span>실시간 버스 · 장소 검색</span></div></div>
+    <div class="stop"><i>4</i><div><b>웹사이트 7화면</b><br><span>기능 하나씩 둘러보기</span></div></div>
+    <div class="stop"><i>9</i><div><b>결과물 · 한계 · 확장</b><br><span>다음 정류장은?</span></div></div>
+    <div class="stop"><i>5</i><div><b>디자인</b><br><span>로고 · 배경 · 빵 캐릭터</span></div></div>
+    <div class="stop"><i>10</i><div><b>라이브 데모</b><br><span>직접 눌러 보기</span></div></div>
+  </div>
+</section>
+
+<!-- 3 섹션 -->
+<section class="slide dark">
+  <div class="kicker">01 · 왜 만들었나</div>
+  <div class="statement">제주 빵집 정보는<br>대부분 <em>자동차</em> 기준이에요.</div>
+  <p class="lead">"어디가 맛있나"보다 먼저 궁금한 건 — 버스로 갈 수 있나, 언제 출발해야 하나.</p>
+</section>
+
+<!-- 4 배경 -->
+<section class="slide">
+  <div class="kicker">추진 배경</div>
+  <h2>버스로 다니는 제주 사람에게<br>빵집 정보는 멀리 있어요</h2>
+  <div class="grid3">
+    <div class="card"><div class="num">🚗</div><h3>관광·자동차 중심</h3><p>빵집 소개는 대부분 관광객이 차로 이동하는 동선을 기준으로 만들어져요.</p></div>
+    <div class="card"><div class="num">🚌</div><h3>긴 배차 간격</h3><p>제주 버스는 한 대 놓치면 오래 기다려야 해서, 출발 시간이 곧 성공 여부예요.</p></div>
+    <div class="card"><div class="num">🔒</div><h3>헛걸음</h3><p>어렵게 도착했는데 쉬는 날이거나, 빵이 다 팔렸으면 다시 오기 힘들어요.</p></div>
+  </div>
+</section>
+
+<!-- 5 문제 정의 -->
+<section class="slide">
+  <div class="kicker">문제 정의</div>
+  <h2>뚜벅이의 질문 세 가지</h2>
+  <div class="grid3" style="margin-top:6px">
+    <div class="card"><div class="num">Q1</div><h3>버스 한 번으로 갈 수 있을까?</h3><p>환승 없이 내 노선 위에 있는 동네 빵집이 알고 싶어요.</p></div>
+    <div class="card"><div class="num">Q2</div><h3>몇 시에 나가야 할까?</h3><p>빵 종류가 가장 많은 오픈 시간에 맞춰 도착하고 싶어요.</p></div>
+    <div class="card"><div class="num">Q3</div><h3>오늘 문을 열까?</h3><p>쉬는 날을 미리 알고 헛걸음을 피하고 싶어요.</p></div>
+  </div>
+  <p class="note" style="margin-top:24px">→ 빵버스는 이 세 질문에 한 화면에서 답하는 것을 목표로 해요.</p>
+</section>
+
+<!-- 6 페르소나 -->
+<section class="slide">
+  <div class="kicker">누구를 위해</div>
+  <h2>제주 뚜벅이 세 사람</h2>
+  <div class="grid3">
+    <div class="card"><span class="tag b">학생</span><h3>통학 버스 타는 대학생</h3><p>수업 끝나고 노선 위 빵집에 들르고 싶지만, 어느 정류장에서 내려야 할지 몰라요.</p></div>
+    <div class="card"><span class="tag o">직장인</span><h3>차 없는 직장인</h3><p>퇴근길 18:30에 출발하면 문 닫기 전에 도착할 수 있는지가 제일 궁금해요.</p></div>
+    <div class="card"><span class="tag">이주민</span><h3>막 이주한 사람</h3><p>동네를 잘 몰라서, 관광지 말고 동네 사람들이 가는 빵집을 알고 싶어요.</p></div>
+  </div>
+  <p class="note" style="margin-top:22px">세 사람 모두 "버스 시간 × 빵집 영업시간"을 직접 맞춰 보는 수고가 들어요.</p>
+</section>
+
+<!-- 7 섹션 -->
+<section class="slide dark">
+  <div class="kicker">02 · 무엇을 만드나</div>
+  <div class="statement">문 여는 시간에 맞춰,<br><em>빵이 가장 많을 때</em> 도착하는<br>제주 뚜벅이의 빵 노선도</div>
+</section>
+
+<!-- 8 차별 포인트 -->
+<section class="slide">
+  <div class="kicker">차별 포인트</div>
+  <h2>오픈 시간 × 버스 시간</h2>
+  <div class="grid2 fill" style="align-items:center">
+    <div>
+      <ul class="dots">
+        <li><b class="hl">노선으로 묶기</b> — 지역·노선 기준으로 버스 한 번에 가는 빵집을 모아요.</li>
+        <li><b class="hl">출발 시간 계산</b> — 오픈 시간에서 버스 시간과 걷는 시간을 거꾸로 빼서 "몇 시에 나가면 되는지" 알려 줘요.</li>
+        <li><b class="hl">쉬는 날 안내</b> — 오늘 쉬면 다음 여는 날과 출발 시간을 바로 보여 줘요.</li>
+        <li><b class="hl">길찾기 연결</b> — 카카오맵·네이버 지도 대중교통 길찾기로 바로 이어져요.</li>
+      </ul>
+    </div>
+    <div class="screen">
+      <div class="bar"><i></i><i></i><i></i><span>지금 출발하면?</span></div>
+      <div class="body">
+        <div class="mrow"><div><b>진진제과</b><div class="mini">영업 08:00~21:00 · 쉬는 날 없음</div></div><span class="pill">지금 출발</span></div>
+        <div class="mrow"><div><b>행복밀</b><div class="mini">영업 08:30~20:00 · 일 휴무</div></div><span class="pill o">12분 뒤 · 오픈 도착</span></div>
+        <div class="mrow"><div><b>프랩베이커리</b><div class="mini">영업 08:00~19:00 · 월 휴무</div></div><span class="pill g">오늘 쉬어요 · 화 07:40</span></div>
+        <p class="mini" style="margin:6px 0 0">※ 화면 예시 · 영업시간과 버스 시간은 예시 값</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 기준 변경 -->
+<section class="slide">
+  <div class="kicker">기획을 다듬은 순간</div>
+  <h2>"빵 나오는 시간"에서 "문 여는 시간"으로</h2>
+  <div class="vs fill">
+    <div class="card before"><span class="tag">처음 기준</span><h3>빵 나오는 시간</h3><p>갓 나온 빵 시간은 빵집마다 공개하지 않거나 매일 달라서, 조사하기 어렵고 믿기 어려웠어요.</p></div>
+    <div class="arrow">→</div>
+    <div class="card"><span class="tag o">바꾼 기준</span><h3>문 여는 시간 · 쉬는 날</h3><p>지도 앱에 공개된 정보라 확인할 수 있고, 오픈 직후가 빵 종류가 가장 많아요. 갓 나온 빵 시간은 공개한 빵집만 따로 표시해요.</p></div>
+  </div>
+  <p class="note">사이트 · 소개 영상 · 기획서 · 조사표를 모두 새 기준으로 고쳤어요.</p>
+</section>
+
+<!-- 10 섹션 조사 -->
+<section class="slide dark">
+  <div class="kicker">03 · 조사</div>
+  <div class="statement">빵집 <em>30곳</em>,<br>노선 <em>3개</em>로 묶었어요.</div>
+</section>
+
+<!-- 11 조사 내용 -->
+<section class="slide">
+  <div class="kicker">조사 범위</div>
+  <h2>지역별 노선 세 개</h2>
+  <div class="grid3">
+    <div class="card" style="border-top:8px solid var(--blue)"><h3>제주시 서부</h3><p>노형 · 연동 · 신제주</p><p class="note" style="margin-top:8px">예: 프랩베이커리, 준콜라시코</p></div>
+    <div class="card" style="border-top:8px solid var(--orange)"><h3>제주시 동부·구도심</h3><p>이도 · 삼도 · 일도 · 동문 · 중앙로</p><p class="note" style="margin-top:8px">예: 진진제과, 동글베이커리</p></div>
+    <div class="card" style="border-top:8px solid var(--teal)"><h3>서귀포</h3><p>서귀포 시내와 주변 동네</p><p class="note" style="margin-top:8px">예: 보룡제과, 소소림</p></div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><h3>조사표 (시트)</h3><p>기본 30곳 · 심화 6곳. 이름, 지역, 대표 빵, 문 여는 시간, 문 닫는 시간, 쉬는 날을 기록했어요.</p></div>
+    <div class="card"><h3>정보의 출처를 표시</h3><p>대표 6곳은 <b class="hl">예시</b>, 웹 검색 4곳은 <b class="hl">검색 정보 · 확인 전</b> 태그로 구분해요.</p></div>
+  </div>
+</section>
+
+<!-- 12 섹션 사이트 -->
+<section class="slide dark">
+  <div class="kicker">04 · 웹사이트</div>
+  <div class="statement">한 파일, <em>7개 화면</em>.<br>설치 없이 브라우저로 열어요.</div>
+</section>
+
+<!-- 13 사이트 구조 -->
+<section class="slide">
+  <div class="kicker">사이트 구조</div>
+  <h2>7개 화면 한눈에</h2>
+  <div class="grid4">
+    <div class="card"><div class="num">01</div><h3>홈</h3><p>빵집 검색 · 바로가기</p></div>
+    <div class="card"><div class="num">02</div><h3>빵 노선도</h3><p>노선 위 30곳 · 영업 정보</p></div>
+    <div class="card"><div class="num">03</div><h3>지금 출발하면?</h3><p>도착 시간 · 오픈 여부 계산</p></div>
+    <div class="card"><div class="num">04</div><h3>빵 테스트</h3><p>6문항 · 나에게 맞는 빵</p></div>
+    <div class="card"><div class="num">05</div><h3>오늘 뭐 먹빵?</h3><p>빵 종류로 찾기 · 캐릭터 도감</p></div>
+    <div class="card"><div class="num">06</div><h3>소개</h3><p>만든 이유 세 가지</p></div>
+    <div class="card"><div class="num">07</div><h3>이용 안내</h3><p>예시 정보 · 안전 안내</p></div>
+    <div class="card" style="background:#fff0dd;border-color:#ffd9ad"><div class="num">+</div><h3>길찾기 버튼</h3><p>모든 빵집 카드에 연결</p></div>
+  </div>
+</section>
+
+<!-- 14 홈 검색 -->
+<section class="slide">
+  <div class="kicker">화면 01 · 홈</div>
+  <h2>"연동 빵집"만 쳐도 찾아져요</h2>
+  <div class="grid2 fill" style="align-items:center">
+    <div>
+      <ul class="dots">
+        <li>동네 이름, 빵집 이름, 빵 이름으로 검색해요.</li>
+        <li><b class="hl">빵버스가 조사한 빵집</b>은 영업시간·쉬는 날·노선도 버튼과 함께 보여요.</li>
+        <li>조사하지 않은 빵집은 <b class="hl">공공데이터 제주 빵집 769곳</b>에서 이름과 주소를 찾아요.</li>
+        <li>못 찾으면 카카오맵 검색으로 이어져요.</li>
+      </ul>
+      <p class="note" style="margin-top:16px">출처: 소상공인시장진흥공단 상가(상권)정보 (공공데이터포털)</p>
+    </div>
+    <div class="screen">
+      <div class="bar"><i></i><i></i><i></i><span>제주 빵집 찾기</span></div>
+      <div class="body">
+        <div class="mrow" style="border-color:#19867b"><span>🔍 연동 빵집</span><span class="pill o">검색</span></div>
+        <p class="do" style="font-size:22px;margin:12px 0 8px">빵버스가 조사한 빵집 (5곳)</p>
+        <div class="mrow"><div><b>프랩베이커리</b><div class="mini">제주시 서부 · 소금치아바타</div></div><span class="tag" style="margin:0">방문 안내</span></div>
+        <p class="do" style="font-size:22px;margin:12px 0 8px">공공데이터에서 찾은 빵집 (48곳)</p>
+        <div class="mrow"><div><b>○○베이커리</b><div class="mini">제주시 연동 ○○로 …</div></div><span class="mini">카카오맵에서 보기</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 노선도 -->
+<section class="slide">
+  <div class="kicker">화면 02 · 빵 노선도</div>
+  <h2>버스 노선처럼 빵집을 이어요</h2>
+  <div class="grid2 fill" style="align-items:center">
+    <div class="screen">
+      <div class="bar"><i></i><i></i><i></i><span>빵 노선도</span></div>
+      <div class="body">
+        <div class="route" style="margin:0">
+          <div class="stop" style="padding:6px 0"><i style="width:40px;height:40px;border-width:6px;font-size:16px">●</i><div><b style="font-size:22px">프랩베이커리</b> <span>노형동 · 소금치아바타</span></div></div>
+          <div class="stop" style="padding:6px 0"><i style="width:40px;height:40px;border-width:6px;font-size:16px">●</i><div><b style="font-size:22px">준콜라시코</b> <span>노형동 · 치아바타</span></div></div>
+          <div class="stop" style="padding:6px 0"><i style="width:40px;height:40px;border-width:6px;font-size:16px">●</i><div><b style="font-size:22px">행복밀</b> <span>노형동 · 인절미 맘모스</span></div></div>
+          <div class="stop" style="padding:6px 0"><i style="width:40px;height:40px;border-width:6px;font-size:16px">●</i><div><b style="font-size:22px">…</b> <span>서부 노선의 다른 빵집들</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ul class="dots">
+        <li>지역 노선 3개를 색으로 나눠요 (서부 파랑 · 구도심 주황 · 서귀포 청록).</li>
+        <li>빵집을 누르면 <b class="hl">문 여는 시간 · 닫는 시간 · 쉬는 날</b>과 대표 빵이 나와요.</li>
+        <li>정보마다 "예시", "검색 정보 · 확인 전" 출처 태그를 달아요.</li>
+        <li><b class="hl">카카오맵 버스 길찾기 · 네이버 지도</b> 버튼으로 바로 이어져요.</li>
+      </ul>
+      <p class="note" style="margin-top:14px">※ 화면을 단순하게 그린 예시예요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 지금 출발하면 -->
+<section class="slide">
+  <div class="kicker">화면 03 · 지금 출발하면?</div>
+  <h2>지금 시각으로 도착을 계산해요</h2>
+  <table>
+    <tr><th style="width:34%">상황</th><th>화면에 나오는 안내</th></tr>
+    <tr><td>오늘이 쉬는 날</td><td>다음 여는 날과 그날의 출발 시간 <span class="tag" style="margin:0 0 0 6px">예: 화요일 07:40 출발</span></td></tr>
+    <tr><td>오픈 전에 도착</td><td>"○분 뒤 출발 · 오픈 도착"</td></tr>
+    <tr><td>닫기 30분 전까지 도착</td><td>"지금 출발"</td></tr>
+    <tr><td>닫기 전에 못 감</td><td>내일 오픈에 맞춘 출발 시간</td></tr>
+  </table>
+  <p class="note" style="margin-top:18px">계산식: 출발 시간 = 문 여는 시간 − 버스 타는 시간 − 걷는 시간(5분). 30초마다 다시 계산해요.</p>
+</section>
+
+<!-- 17 빵 테스트 -->
+<section class="slide">
+  <div class="kicker">화면 04 · 빵 테스트</div>
+  <h2>6문항으로 찾는 나의 빵 노선</h2>
+  <div class="grid2 fill">
+    <div>
+      <p class="lead">동네 · 입맛(짭짤파/달콤파) · 가는 시간대를 고르면, 캐릭터 결과와 함께 언제 출발하면 되는지 알려 줘요.</p>
+      <div class="grid3" style="gap:12px;margin-top:10px">
+        <div class="card" style="padding:16px"><h3 style="font-size:22px">아침</h3><p style="font-size:15px">오픈 − 버스 − 5분 출발</p></div>
+        <div class="card" style="padding:16px"><h3 style="font-size:22px">퇴근길</h3><p style="font-size:15px">18:30 출발 · 늦으면 주말 추천</p></div>
+        <div class="card" style="padding:16px"><h3 style="font-size:22px">주말</h3><p style="font-size:15px">쉬는 날 피해 토·일 선택</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>결과 캐릭터 6종</h3>
+      <p style="font-size:17px;line-height:1.9">🥖 노형 소금치아바타 · 서부 짭짤파<br>🍞 노형 크림빵 · 서부 달콤파<br>🥯 구도심 베이글 · 구도심 짭짤파<br>🍩 구도심 맘모스 · 구도심 달콤파<br>🥖 서귀포 마늘바게트 · 서귀포 짭짤파<br>🥐 서귀포 크루아상 · 서귀포 달콤파</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 오늘 뭐 먹빵 -->
+<section class="slide">
+  <div class="kicker">화면 05 · 오늘 뭐 먹빵?</div>
+  <h2>먹고 싶은 빵을 고르면 빵집이 나와요</h2>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px 14px;text-align:center">
+    <div><span class="st s0"></span><div class="do" style="font-size:22px">소금빵</div></div>
+    <div><span class="st s1"></span><div class="do" style="font-size:22px">베이글</div></div>
+    <div><span class="st s2"></span><div class="do" style="font-size:22px">크루아상</div></div>
+    <div><span class="st s3"></span><div class="do" style="font-size:22px">치아바타</div></div>
+    <div><span class="st s4"></span><div class="do" style="font-size:22px">크림빵</div></div>
+    <div><span class="st s5"></span><div class="do" style="font-size:22px">바게트</div></div>
+    <div><span class="st s6"></span><div class="do" style="font-size:22px">맘모스빵</div></div>
+    <div><span class="st s7"></span><div class="do" style="font-size:22px">사워도우</div></div>
+    <div><span class="st s8"></span><div class="do" style="font-size:22px">에그타르트</div></div>
+    <div><span class="st s9"></span><div class="do" style="font-size:22px">식빵</div></div>
+  </div>
+  <p class="note" style="margin-top:8px">버스 기사 모자를 쓴 빵 스티커 10종 (ChatGPT로 생성) · 아래에는 빵 테스트 캐릭터 도감 6종</p>
+</section>
+
+<!-- 19 길찾기 -->
+<section class="slide">
+  <div class="kicker">모든 빵집 카드에</div>
+  <h2>버스 번호와 남은 시간은<br>지도 앱이 알려 줘요</h2>
+  <div class="grid2">
+    <div class="card"><h3>카카오맵 버스 길찾기</h3><p>"제주 + 빵집 이름"으로 바로 검색돼서, 대중교통 길찾기를 누르면 몇 번 버스를 타야 하는지 볼 수 있어요.</p></div>
+    <div class="card"><h3>네이버 지도</h3><p>같은 빵집을 네이버 지도에서도 열 수 있어요. 평소 쓰는 지도 앱을 고르면 돼요.</p></div>
+  </div>
+  <p class="lead" style="margin-top:26px">실시간 버스 정보를 직접 붙이기 전까지, <b class="hl">이미 잘 만들어진 지도 앱과 연결</b>하는 쪽을 택했어요.</p>
+</section>
+
+<!-- 20 섹션 디자인 -->
+<section class="slide dark">
+  <div class="kicker">05 · 디자인</div>
+  <div class="statement">제주 바다색에서 크림색으로,<br>맨 아래엔 <em>돌담</em>.</div>
+</section>
+
+<!-- 21 디자인 변화 -->
+<section class="slide">
+  <div class="kicker">디자인이 바뀐 길</div>
+  <h2>로고 · 배경 · 캐릭터</h2>
+  <div class="route" style="max-width:1000px">
+    <div class="stop"><i>1</i><div><b>로고</b> <span>— 빵 얼굴 아이콘 + "빵버스" 글자, 귤색 버스카드 버튼</span></div></div>
+    <div class="stop"><i>2</i><div><b>크림 점무늬 배경</b> <span>— 빵집 포장지 같은 따뜻한 첫 테마</span></div></div>
+    <div class="stop"><i>3</i><div><b>배경 시안 5가지 비교</b> <span>— 동네 산책, 돌담 빵집, 포장지, 골목 중에서 고르기</span></div></div>
+    <div class="stop"><i>4</i><div><b>제주 바다색 → 크림색 + 돌담</b> <span>— ChatGPT 시안을 합쳐 지금의 모습으로</span></div></div>
+    <div class="stop"><i>5</i><div><b>빵 스티커 10종</b> <span>— 버스 기사 모자를 쓴 빵 캐릭터로 통일</span></div></div>
+  </div>
+</section>
+
+<!-- 22 섹션 AI -->
+<section class="slide dark">
+  <div class="kicker">06 · AI와 함께 만든 과정</div>
+  <div class="statement">Claude와 ChatGPT,<br><em>각자 잘하는 것</em>을 나눴어요.</div>
+</section>
+
+<!-- 23 AI 역할 -->
+<section class="slide">
+  <div class="kicker">생성형 AI 활용</div>
+  <h2>누가 무엇을 했나</h2>
+  <div class="grid2">
+    <div class="card"><span class="tag">Claude</span><h3>기획과 구현</h3>
+      <ul class="dots" style="gap:8px"><li style="font-size:18px">웹사이트 7화면 코드와 계산 로직</li><li style="font-size:18px">기획서(Word·PDF), 조사표, 소개 영상</li><li style="font-size:18px">실시간 버스 · 장소 검색 기술 조사</li><li style="font-size:18px">GitHub 저장소 정리와 배포</li></ul></div>
+    <div class="card"><span class="tag o">ChatGPT</span><h3>그림과 화면 시안</h3>
+      <ul class="dots" style="gap:8px"><li style="font-size:18px">버스 기사 모자를 쓴 빵 캐릭터 그림</li><li style="font-size:18px">"오늘은 어떤 빵이 당겨요?" 화면 시안</li><li style="font-size:18px">제주 바다 · 돌담 배경 아이디어</li><li style="font-size:18px">공공데이터 빵집 목록을 넣은 검색</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:20px">한쪽에서 만든 HTML 파일을 다른 쪽에 넘겨 이어서 고치는 방식으로 협업했어요.</p>
+</section>
+
+<!-- 24 합치기 -->
+<section class="slide">
+  <div class="kicker">두 AI의 결과물 합치기</div>
+  <h2>그대로 쓰지 않고, 확인하고 다듬었어요</h2>
+  <div class="grid3">
+    <div class="card"><div class="num">✂️</div><h3>스티커 다시 자르기</h3><p>화면 시안 그림을 통째로 잘라 쓰던 방식을, 빵 10개만 깔끔하게 잘라 한 장으로 모았어요.</p></div>
+    <div class="card"><div class="num">3.8MB → 100KB</div><h3>용량 줄이기</h3><p>그림 두 장(약 3.8MB)을 100KB 한 장으로 줄여 휴대폰에서도 빨리 떠요.</p></div>
+    <div class="card"><div class="num">🔁</div><h3>사라진 기능 되살리기</h3><p>새 화면이 캐릭터 도감을 덮어써서, 빵 고르기 아래에 도감을 다시 넣었어요.</p></div>
+  </div>
+  <p class="note" style="margin-top:20px">검색창에 코드를 넣어도 실행되지 않는지, 모든 화면에서 가로 넘침이 없는지도 확인했어요.</p>
+</section>
+
+<!-- 25 섹션 기록 -->
+<section class="slide dark">
+  <div class="kicker">07 · 작업 기록</div>
+  <div class="statement">8일 동안<br><em>이렇게 달려왔어요.</em></div>
+</section>
+
+<!-- 26 타임라인 -->
+<section class="slide">
+  <div class="kicker">작업 타임라인</div>
+  <h2>정류장별 작업 기록</h2>
+  <div class="route two">
+    <div class="stop"><i>1</i><div><b>주제 정하기</b><br><span>제주 뚜벅이 × 동네 빵집</span></div></div>
+    <div class="stop"><i>6</i><div><b>길찾기 버튼</b><br><span>카카오맵 · 네이버 지도 연결</span></div></div>
+    <div class="stop"><i>2</i><div><b>빵집 30곳 조사</b><br><span>조사표 시트 · 노선 3개</span></div></div>
+    <div class="stop"><i>7</i><div><b>홈 검색창</b><br><span>조사 빵집 + 지역 키워드</span></div></div>
+    <div class="stop"><i>3</i><div><b>웹사이트 · 로고 · 영상</b><br><span>7화면 · 소개 슬라이드 영상</span></div></div>
+    <div class="stop"><i>8</i><div><b>GitHub 저장소</b><br><span>git 설정 · 공개 저장소</span></div></div>
+    <div class="stop"><i>4</i><div><b>기준 바꾸기</b><br><span>빵 나오는 시간 → 문 여는 시간</span></div></div>
+    <div class="stop"><i>9</i><div><b>ChatGPT 결과물 합치기</b><br><span>스티커 · 돌담 · 공공데이터</span></div></div>
+    <div class="stop"><i>5</i><div><b>기획서 작성</b><br><span>Word · PDF 내보내기</span></div></div>
+    <div class="stop"><i>10</i><div><b>발표자료 · 웹 배포</b><br><span>지금 보는 이 슬라이드</span></div></div>
+  </div>
+</section>
+
+<!-- 27 섹션 기술 -->
+<section class="slide dark">
+  <div class="kicker">08 · 기술 검토</div>
+  <div class="statement">"몇 번 버스가 <em>몇 분 뒤</em>에 와요?"<br>까지 보여 주려면?</div>
+</section>
+
+<!-- 28 실시간 버스 -->
+<section class="slide">
+  <div class="kicker">실시간 버스 도착 정보</div>
+  <h2>필요한 것 세 가지</h2>
+  <div class="grid3">
+    <div class="card"><div class="num">①</div><h3>버스 API</h3><p>국토교통부 TAGO 버스 도착 정보, 제주 버스정보시스템(BIS) 공공 API에서 인증키 발급.</p></div>
+    <div class="card"><div class="num">②</div><h3>중계 서버</h3><p>브라우저에서 바로 부르면 막혀서(CORS), Cloudflare Workers 같은 작은 서버가 대신 불러 줘요. 무료 범위: 하루 10만 번.</p></div>
+    <div class="card"><div class="num">③</div><h3>별도 배포</h3><p>지금 시안 화면에서는 외부 요청이 막혀서, GitHub Pages 같은 곳에 사이트를 따로 올려야 해요.</p></div>
+  </div>
+  <p class="note" style="margin-top:20px">→ 확장 계획 1순위로 기획서에 넣었어요.</p>
+</section>
+
+<!-- 29 장소 검색 -->
+<section class="slide">
+  <div class="kicker">장소 검색</div>
+  <h2>등록하지 않은 빵집도 찾으려면</h2>
+  <div class="vs fill">
+    <div class="card"><span class="tag b">방법 A · 카카오 장소 검색</span><h3>실시간으로 최신 정보</h3><p>카카오 JavaScript 키 + 사이트 주소 등록이 필요해요. 코드는 미리 준비해 두었어요.</p></div>
+    <div class="arrow">+</div>
+    <div class="card"><span class="tag o">방법 B · 공공데이터 (지금 적용)</span><h3>설정 없이 바로</h3><p>제주 빵집 769곳 목록을 사이트에 넣어서, 서버나 키 없이도 이름과 주소가 나와요.</p></div>
+  </div>
+  <p class="note">공공데이터는 기준 시점이 있어서, 방문 전 지도 앱 확인을 안내해요.</p>
+</section>
+
+<!-- 30 섹션 결과 -->
+<section class="slide dark">
+  <div class="kicker">09 · 결과물 · 한계 · 확장</div>
+  <div class="statement">다음 정류장은<br><em>어디일까요?</em></div>
+</section>
+
+<!-- 31 결과물 -->
+<section class="slide">
+  <div class="kicker">결과물</div>
+  <h2>만든 것들</h2>
+  <table>
+    <tr><th style="width:28%">결과물</th><th>내용</th></tr>
+    <tr><td>웹사이트</td><td>7화면 · 빵집 30곳 · 공공데이터 769곳 검색 · 길찾기 · 빵 스티커 10종</td></tr>
+    <tr><td>소개 영상</td><td>8장면 자동 재생 슬라이드 영상 — "버스 한 번이면, 문 열 때 딱 맞춰."</td></tr>
+    <tr><td>기획서</td><td>추진배경 · 문제정의 · 페르소나 · 차별 포인트 · 확장 계획 (Word · PDF)</td></tr>
+    <tr><td>조사표</td><td>기본 30곳 · 심화 6곳 · 영업시간 · 쉬는 날</td></tr>
+    <tr><td>GitHub 저장소</td><td>모든 파일과 이 발표자료 · 웹으로 바로 열기</td></tr>
+  </table>
+</section>
+
+<!-- 32 한계 -->
+<section class="slide">
+  <div class="kicker">솔직한 한계</div>
+  <h2>아직 확인 중인 것</h2>
+  <ul class="dots" style="max-width:1040px">
+    <li>대표 빵집 6곳의 <b class="hl">영업시간 · 쉬는 날 · 빵 가격 · 버스 시간은 예시 값</b>이에요.</li>
+    <li>웹 검색으로 채운 4곳은 "확인 전" 표시를 달았고, 직접 확인이 필요해요.</li>
+    <li>공공데이터 빵집 목록은 기준 시점 이후 폐업·이전이 있을 수 있어요.</li>
+    <li>버스 노선과 시간표는 바뀔 수 있어서, 출발 전 지도 앱 확인을 안내해요.</li>
+    <li>실시간 버스 정보와 카카오 장소 검색은 배포·인증키 설정이 남아 있어요.</li>
+  </ul>
+</section>
+
+<!-- 33 확장 -->
+<section class="slide">
+  <div class="kicker">확장 계획</div>
+  <h2>다음에 붙일 기능</h2>
+  <div class="grid3">
+    <div class="card" style="background:#fff0dd;border-color:#ffd9ad"><div class="num">1</div><h3>실시간 버스 도착 알림</h3><p>TAGO · 제주 BIS + 중계 서버로 "○번 버스 ○분 뒤".</p></div>
+    <div class="card"><div class="num">2</div><h3>갓 나온 빵 알림</h3><p>시간을 공개하는 빵집부터 배지로 표시.</p></div>
+    <div class="card"><div class="num">3</div><h3>오늘 여는 빵집만 보기</h3><p>쉬는 날인 곳은 한 번에 숨기기.</p></div>
+    <div class="card"><div class="num">4</div><h3>퇴근길 모드</h3><p>18:30 이후 닫기 전에 갈 수 있는 곳만.</p></div>
+    <div class="card"><div class="num">5</div><h3>빵지순례 도장판</h3><p>다녀온 빵집에 도장을 모으는 재미.</p></div>
+    <div class="card"><div class="num">6</div><h3>내 노선 저장</h3><p>자주 타는 버스를 저장해 내 노선 위 빵집만.</p></div>
+  </div>
+</section>
+
+<!-- 34 데모 -->
+<section class="slide">
+  <div class="kicker">10 · 라이브 데모</div>
+  <h2 style="margin-bottom:16px">직접 눌러 보세요</h2>
+  <div class="demo"><iframe data-src="index.html" title="빵버스 웹사이트" loading="lazy"></iframe><div class="hint">화면 안을 눌러 사용 · 슬라이드 이동은 바깥에서 → 키</div></div>
+</section>
+
+<!-- 35 소개 영상 -->
+<section class="slide">
+  <div class="kicker">소개 영상</div>
+  <h2 style="margin-bottom:16px">8장면 소개 영상</h2>
+  <div class="demo"><iframe data-src="intro.html" title="빵버스 소개 영상" loading="lazy"></iframe></div>
+</section>
+
+<!-- 36 마무리 -->
+<section class="slide dark cover">
+  <div class="kicker">빵버스 · 뚜벅이의 빵지순례</div>
+  <div class="statement" style="margin:0 0 26px">버스 한 번이면,<br><em>문 열 때 딱 맞춰.</em></div>
+  <p class="lead links">웹사이트 jinjin088.github.io/bbangbus<br>저장소 github.com/jinjin088/bbangbus</p>
+  <p class="do" style="font-size:44px;margin-top:22px">감사합니다 🥐</p>
+  <div class="floats" aria-hidden="true" style="top:auto;bottom:70px"><span class="st s1"></span><span class="st s4"></span><span class="st s6"></span><span class="st s9"></span></div>
+</section>
+
+</div></div>
+
+<div class="hud"><i id="bar"></i></div>
+<div class="count" id="count"></div>
+<div class="help">← → 이동 · F 전체화면</div>
+<div class="nav"><button id="prevB" aria-label="이전">‹</button><button id="nextB" aria-label="다음">›</button></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
+let cur=0;
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*.98;stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function show(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((el,i)=>{el.classList.toggle('on',i===cur);el.classList.toggle('prev',i<cur)});
+  slides[cur].querySelectorAll('iframe[data-src]').forEach(f=>{if(!f.src)f.src=f.dataset.src});
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  document.getElementById('count').textContent=`${cur+1} / ${slides.length}`;
+  if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+});
+document.getElementById('prevB').onclick=()=>show(cur-1);
+document.getElementById('nextB').onclick=()=>show(cur+1);
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));tx=null});
+addEventListener('resize',fit);fit();
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

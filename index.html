@@ -541,8 +541,11 @@ for(const fid of fromIds){const i=L.findIndex(s=>s.STATION_ID==fid);if(i<0)conti
 L.forEach((s,j)=>{if(j<=i)return;const st=toStops.find(t=>t[0]==s.STATION_ID);if(!st)return;if(first<0)first=j;const sc=st[2]+60*(j-first);if(!best||sc<best.sc)best={sc,stops:j-i,to:st[1],walk:st[2]}});
 if(best)ride[rid+"_"+fid]=best}});
 const seen=new Set();
-return cand.map(a=>({a,r:ride[a.ROUTE_ID+"_"+a.ARRV_STATION_ID]})).filter(x=>x.r)
-.map(({a,r})=>({num:a.ROUTE_NUM,min:+a.PREDICT_TRAV_TM||0,remain:a.REMAIN_STATION,low:a.LOW_PLATE_TP==="Y",stops:r.stops,to:r.to,walk:r.walk}))
+const list=cand.map(a=>({a,r:ride[a.ROUTE_ID+"_"+a.ARRV_STATION_ID]})).filter(x=>x.r)
+.map(({a,r})=>({num:a.ROUTE_NUM,min:+a.PREDICT_TRAV_TM||0,remain:a.REMAIN_STATION,low:a.LOW_PLATE_TP==="Y",stops:r.stops,to:r.to,walk:r.walk}));
+/* 빙 돌아가는 버스는 빼요: 가장 빨리 가는 노선보다 정류장이 2배 넘게(최소 10개 넘게) 많으면 제외 */
+const fewest=Math.min(...list.map(x=>x.stops)),limit=Math.max(fewest*2,fewest+10);
+return list.filter(x=>x.stops<=limit)
 .sort((x,y)=>x.min-y.min).filter(x=>{const k=x.num+"|"+x.min;if(seen.has(k))return false;seen.add(k);return true}).slice(0,6)}
 function busBox(d){
 if(!STOP[d.n])return "";

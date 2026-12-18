@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>빵버스</title>
-<meta name="claude:search" content="제주에서 버스로 다니는 사람을 위한 동네 빵집 안내 웹사이트 시안입니다. 첫 화면에서 동네나 빵집 이름으로 조사한 빵집과 공공데이터 제주 빵집을 검색하고, 빵 노선도에서 빵집 30곳의 영업시간과 쉬는 날을 보고, 지금 출발하면 언제 도착하는지 계산하고, 버스 기사 모자를 쓴 빵 스티커로 빵 종류별 빵집을 고르고, 6문항 빵집 노선 찾기와 캐릭터 도감, 8문항 5등급 빵순이 테스트를 볼 수 있습니다. 옅은 제주 바다색에서 크림색으로 이어지는 배경에 돌담과 작은 빵집 그림이 있고, 첫 화면 문구는 뚜벅이의 빵지순례입니다.">
+<title>빵버스 | 뚜벅이의 빵지순례</title>
+<meta name="description" content="버스 한 번이면 닿는 제주 동네 빵집 30곳. 출발 정류장을 넣으면 지금 오는 버스로 몇 시에 도착하는지, 그때 문을 여는지 알려 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="빵버스">
+<meta property="og:title" content="빵버스 | 뚜벅이의 빵지순례">
+<meta property="og:description" content="버스 한 번이면 닿는 제주 동네 빵집 30곳. 지금 출발하면 몇 시에 도착하는지 알려 드려요.">
+<meta property="og:url" content="https://jinjin088.github.io/bbangbus/">
+<meta name="claude:search" content="제주에서 버스로 다니는 사람을 위한 동네 빵집 안내 웹사이트 시안입니다. 첫 화면에서 동네나 빵집 이름으로 조사한 빵집과 공공데이터 제주 빵집을 검색하고, 빵 지도에서 빵집 30곳의 영업시간과 쉬는 날을 보고, 지금 출발하면 언제 도착하는지 계산하고, 버스 기사 모자를 쓴 빵 스티커로 빵 종류별 빵집을 고르고, 6문항 빵집 노선 찾기와 캐릭터 도감, 8문항 5등급 빵순이 테스트를 볼 수 있습니다. 옅은 제주 바다색에서 크림색으로 이어지는 배경에 돌담과 작은 빵집 그림이 있고, 첫 화면 문구는 뚜벅이의 빵지순례입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root{color-scheme:light;--bg:#fff6e8;--panel:#ffffff;--ink:#2a1606;--soft:#7a5a44;--line:#efdcc2;--hi:#e8780e;--acc:#ff8a1f;--w:#2a1606}
@@ -102,6 +108,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .lmap .leaflet-div-icon{background:none;border:0}
 .pin{display:block;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transform:translate(-8px,-8px)}
 .pin.on{width:24px;height:24px;transform:translate(-12px,-12px);box-shadow:0 0 0 4px rgba(255,200,0,.6),0 2px 6px rgba(0,0,0,.4)}
+.bpin{display:block;width:48px;height:48px;border-radius:50%;background:#fff center/cover no-repeat;border:3px solid var(--c);box-shadow:0 2px 6px rgba(0,0,0,.3);transform:translate(-24px,-24px)}
+.bpin.on{width:64px;height:64px;transform:translate(-32px,-32px);box-shadow:0 0 0 4px rgba(255,200,0,.75),0 2px 8px rgba(0,0,0,.4)}
+.bpin.bus{background:#f4efe8 url(assets/pins/bus.svg) center/28px no-repeat}
+.bpin.on~.pinlabel{top:-66px}
 .pinlabel{position:absolute;left:50%;top:-38px;transform:translateX(-50%);white-space:nowrap;background:#2a1606;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;padding:6px 10px;border-radius:10px}
 .lmap .leaflet-tooltip{font:700 13px "Noto Sans KR",sans-serif}
 .maplist{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
@@ -110,11 +120,11 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
 dt{color:var(--soft);font-size:15px}
 dd{margin:0;font-weight:700}
 dd span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
-.clock{font:clamp(40px,9vw,64px)/1 "Do Hyeon",sans-serif;color:var(--hi);margin:4px 0 14px}
+.clock{font:700 clamp(44px,10vw,70px)/1 "Gaegu","Jua",sans-serif;color:#8a4b14;margin:4px 0 14px}
 .now{display:grid;gap:12px}
 .nrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border:2px solid var(--line);border-radius:16px}
 .nrow .face{width:64px}
-.nrow .big{font:28px/1 "Do Hyeon",sans-serif;color:var(--acc);text-align:right}
+.nrow .big{font:700 32px/1 "Gaegu","Jua",sans-serif;color:#a85a1e;text-align:right}
 .nrow .big small{display:block;font:13px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:4px}
 @media(max-width:480px){.nrow{grid-template-columns:52px minmax(0,1fr)}.nrow .face{width:52px}.nrow .big{grid-column:1/-1;text-align:left}}
 .opt{display:block;width:100%;min-height:58px;margin:0 0 10px;padding:12px 16px;text-align:left;font-size:17px;font-weight:700;background:transparent;border:2px solid var(--line);border-radius:16px}
@@ -265,6 +275,37 @@ footer{font-size:14px}
 .nrow .big small{font-size:14px}
 .nojs{margin:0;padding:14px 18px;background:#fff1dc;text-align:center;font-weight:700}
 /* 첫 화면 노선도 바로가기 (휴대폰에서 노선도 그림 대신) */
+.testtabs{margin-bottom:12px;justify-content:center}
+.testtabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);font-weight:700;color:var(--ink);text-decoration:none;background:var(--panel)}
+.testtabs a[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#2a1606}
+.aisteps{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
+.aisteps li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.aisteps .stage{font:19px "Do Hyeon",sans-serif;color:var(--w)}
+.aisteps p{margin:4px 0 0}
+.tool{display:inline-block;font-weight:700;font-size:14px;padding:2px 10px;border-radius:12px;margin-right:4px;background:#eef3ff;color:#2c4fa8}
+.tool.g{background:#e9f7ec;color:#1d7a3a}.tool.n{background:#fff1d6;color:#9a5a00}.tool.c{background:#f6e9ff;color:#7a3aa8}
+.chargal{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:8px 0 6px}
+.chargal figure{margin:0;text-align:center;font-size:14px;font-weight:700}
+.chargal img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#fff}
+.chargal .nw img{border:2px solid var(--hi)}
+.chargal .nw figcaption::after{content:" NEW";color:var(--hi);font-size:11px}
+.aiex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.aiex>div{border-radius:14px;padding:12px 14px}
+.aiex .q{background:#f6ecdf}.aiex .a{background:#e9f7ec}
+.aiex small{display:block;font-weight:700;color:var(--soft);margin-bottom:4px}
+.aiex img{float:left;margin:0 10px 4px 0;border-radius:12px;background:#fff}
+@media(max-width:600px){.aiex{grid-template-columns:1fr}.aisteps li{grid-template-columns:1fr;gap:2px}}
+.footnote{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;line-height:1.7}
+.footnote h2{font:700 17px "Noto Sans KR",sans-serif;color:var(--ink);margin:0 0 6px}
+.footnote ul{margin:0 0 10px;padding-left:18px}
+.footnote li{margin:2px 0}
+.footnote .sources{margin:0}
+.footnote a{color:var(--w);text-underline-offset:3px}
+.footlinks{position:static;background:none;border:0;display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:8px}
+.footlinks a{color:var(--ink);font-weight:700;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
+#homeMap{position:relative;isolation:isolate;height:300px;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:#e8eef0;cursor:pointer}
+#homeMap .leaflet-interactive,#homeMap .leaflet-container{cursor:pointer}
+.homemapcap{position:absolute;left:10px;bottom:10px;z-index:500;background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.2);text-decoration:none}
 .mapnote{display:none;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;padding:10px 14px;border-radius:14px;background:#f3f8f2;border:1px solid #dce6dc;color:var(--ink);text-decoration:none;font-size:15px}
 .mapnote b{color:var(--leaf,#19867b);margin-left:auto}
 .mapnote .lines{display:grid;gap:3px}.mapnote .lines i{display:block;width:34px;height:5px;border-radius:5px}
@@ -281,27 +322,121 @@ footer{font-size:14px}
 @media(max-width:600px){
   .navin{gap:8px}
   .logo{font-size:22px}.logo svg{width:32px;height:32px}
-  #homeMap{display:none}
-  .mapnote{display:flex}
+  #homeMap{height:220px}
+  .scroll a{padding:10px 9px}
   /* 빵 고르기: 2칸, 스티커 왼쪽 · 이름 오른쪽 */
   .bread-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .bread-filter{grid-template-columns:64px 1fr;justify-items:start;align-items:center;text-align:left;padding:8px 10px;font-size:19px;min-height:64px}
   .bread-sticker{width:64px}
 }
+@media(max-width:420px){
+  /* 좁은 휴대폰: 로고는 그림만, 메뉴 4개가 한 줄에 다 보이게 */
+  .logo{font-size:0;gap:0}
+  .scroll{gap:2px}.scroll a{padding:10px 8px}
+}
+
+/* 빵버스 기사님 (규칙형 챗봇) */
+.chat .chatlog{display:flex;flex-direction:column;gap:10px;max-height:460px;overflow:auto;padding:4px 2px;margin-top:14px}
+.chat .msg{max-width:90%;padding:10px 14px;border-radius:16px;line-height:1.55;font-size:15px}
+.chat .msg.me{align-self:flex-end;background:#ffe2bf;border-bottom-right-radius:4px}
+.chat .msg.bot{align-self:flex-start;background:#fbf6ee;border:1px solid var(--line);border-bottom-left-radius:4px}
+.chat .who{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.chat .who img{width:22px;height:22px}
+.chat .steps{list-style:none;padding:0;margin:4px 0 8px;font-size:13px;color:var(--soft)}
+.chat .steps li::before{content:"⏳ "}
+.chat .steps li.ok::before{content:"✅ "}
+.chat .steps li.no::before{content:"➖ "}
+.chat .heard{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.chat .heard span{font-size:12px;padding:2px 9px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.chat ol{padding-left:20px;margin:6px 0}
+.chat ol li{margin:8px 0}
+.chat ol a{font-weight:700;color:var(--ink)}
+.chat .chips{margin-top:8px}
+.chat .chips button{min-height:36px;font-size:13px}
+.chat .chatnote{font-size:12px;color:var(--soft);margin:6px 0 0}
+.chat .chatbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chat .chatbar button{border:0;background:none;color:var(--soft);font-size:13px;text-decoration:underline;min-height:36px}
+
+/* 메뉴: 기능마다 동글동글한 버튼 */
+#menu{gap:8px;padding:4px 2px 6px}
+#menu a{font:18px/1 "Jua","Do Hyeon",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:0 16px;min-height:42px;gap:6px;box-shadow:0 3px 0 #f0d9b8;transition:transform .12s,box-shadow .12s}
+#menu a .mi{font-size:16px}
+#menu a:hover{transform:translateY(-1px);box-shadow:0 4px 0 #f0d9b8}
+#menu a:active{transform:translateY(2px);box-shadow:0 1px 0 #f0d9b8}
+#menu a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:400;box-shadow:0 3px 0 #c9650c}
+#menu a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:600px){#menu{gap:6px}#menu a{font-size:16px;padding:0 11px;min-height:40px}#menu a .mi{display:none}}
+@media(max-width:420px){#menu{gap:4px}#menu a{font-size:15px;padding:0 9px}}
+@media(prefers-reduced-motion:reduce){#menu a{transition:none}#menu a:hover,#menu a:active{transform:none}}
+
+/* 화면마다 다른 배경: 빵 지도(귤밭·오름) · 지금 출발(버스 도로) · 빵 고르기(빵집 진열대) · 테스트(노을 한라산) */
+.interior-landscape .scene{display:none;width:100%;height:85px}
+body:is([data-view=map],[data-view=now],[data-view=dex],[data-view=test]) .interior-landscape .home-scene{display:none}
+body[data-view=map] .sc-map,body[data-view=now] .sc-now,body[data-view=dex] .sc-dex,body[data-view=test] .sc-test{display:block}
+body[data-view=map]{background:linear-gradient(165deg,#e2f1d2 0,#f0f7e4 360px,#fff8ec 760px) fixed}
+body[data-view=map] .interior-landscape{background:linear-gradient(175deg,#e6f4d8 0,#f2f8e8 60%,#fdf7e8 100%)}
+body[data-view=now]{background:linear-gradient(165deg,#d8e9fb 0,#ecf4fd 360px,#fff8ec 760px) fixed}
+body[data-view=now] .interior-landscape{background:linear-gradient(175deg,#d6e8fb 0,#eaf3fd 100%)}
+body[data-view=dex]{background:linear-gradient(165deg,#fde6c6 0,#fff1dc 360px,#fff8ec 760px) fixed}
+body[data-view=dex] .interior-landscape{background:linear-gradient(175deg,#fff3e0 0,#fde7c8 100%)}
+body[data-view=test]{background:linear-gradient(165deg,#f9dde9 0,#f3e9fa 360px,#fff8ec 760px) fixed}
+body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9e4 0,#f6c9d8 55%,#f3bfd2 100%)}
+.sc-bus{animation:scBus 16s linear infinite}
+@keyframes scBus{from{transform:translateX(-500px)}to{transform:translateX(1000px)}}
+
+@media(prefers-reduced-motion:reduce){.sc-bus{animation:none;transform:translateX(150px)}}
+
+/* 가기 전 체크리스트 · 코스 · 내 빵 수첩 */
+.checklist{margin:10px 0 14px;padding:14px;border-radius:18px;background:#fffaf2;border:2px dashed #f0d9b8}
+.checklist h3{margin:0 0 10px;font:19px "Jua",sans-serif}
+.ckgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ck{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:6px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px;line-height:1.45}
+.ck .ci{grid-row:span 2;font-size:18px;line-height:1.3}
+.ck b{font-size:12px;color:var(--soft)}
+.ck small{color:var(--soft)}
+.ck.wide{grid-column:1/-1}
+.run[data-r="추천"]{color:#c2410c;font-weight:700}
+@media(max-width:480px){.ckgrid{grid-template-columns:minmax(0,1fr)}}
+.favbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.favb{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:#fff;font:16px "Jua",sans-serif;color:var(--ink);cursor:pointer}
+.favb[aria-pressed=true]{background:#ffe2bf;border-color:#ffb36b}
+.favbtns a{font-size:14px;color:var(--soft)}
+.course{margin-top:16px;padding:14px;border-radius:18px;background:#eef6ff;border:2px solid #cfe3fb}
+.course h3{margin:0;font:19px "Jua",sans-serif}
+.crs{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+.cnum{flex:none;padding:4px 10px;border-radius:12px;background:#1a6dd6;color:#fff;font:16px "Jua",sans-serif}
+.crs ol{margin:0;padding-left:20px}.crs li{margin-bottom:4px}.crs a{font-weight:700;color:var(--ink)}
+.myh{margin:18px 0 6px;font:20px "Jua",sans-serif}
+.myfav{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.myfav li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:0}
+.myfav img{width:44px;height:44px;border-radius:50%}
+.myfav a{font-weight:700;color:var(--ink)}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px;margin-top:8px}
+.stamp{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 4px 8px;border-radius:16px;border:2px dashed var(--line);background:#fff;font-size:12px;line-height:1.3;text-align:center;text-decoration:none;color:var(--soft)}
+.stamp img{width:52px;height:52px;border-radius:50%;filter:grayscale(1);opacity:.3}
+.stamp.on{border-style:solid;border-color:#ffb36b;background:#fff4e6;color:var(--ink)}
+.stamp.on img{filter:none;opacity:1}
+.stamp em{position:absolute;top:4px;right:4px;transform:rotate(12deg);font:13px "Jua",sans-serif;font-style:normal;color:#fff;background:#e8580e;border-radius:10px;padding:1px 6px}
 </style>
 </head>
 <body>
 <noscript><p class="nojs">빵버스는 자바스크립트로 화면을 그려요. 브라우저 설정에서 자바스크립트를 켜고 다시 열어 주세요.</p></noscript>
-<nav><div class="navin"><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="logoClip"><rect width="40" height="40" rx="10"/></clipPath></defs><g clip-path="url(#logoClip)"><rect width="40" height="40" fill="#e8f3ff"/><g fill="#8ec5ff" opacity=".75"><rect x="0" width="6" height="40"/><rect x="12" width="6" height="40"/><rect x="24" width="6" height="40"/><rect x="36" width="6" height="40"/><rect y="0" width="40" height="6"/><rect y="12" width="40" height="6"/><rect y="24" width="40" height="6"/><rect y="36" width="40" height="6"/></g></g><ellipse cx="20" cy="25" rx="13" ry="10" fill="#eaa95a"/><path d="M7 25 Q20 37 33 25 Q31 34 20 35 Q9 34 7 25Z" fill="#c47528"/><path d="M11 17 Q12 8 20 8 Q28 8 29 17Z" fill="#1a44c2"/><rect x="9" y="16" width="22" height="3" rx="1.5" fill="#10204f"/><circle cx="20" cy="12" r="1.6" fill="#ff8a1f"/><circle cx="16" cy="25" r="1.6" fill="#3a210c"/><circle cx="24" cy="25" r="1.6" fill="#3a210c"/><path d="M17.5 28.5 Q20 30.5 22.5 28.5" stroke="#3a210c" stroke-width="1.4" fill="none"/></svg>빵버스</a><div class="scroll" id="menu">
-<a href="#home">홈</a><a href="#map">빵 노선도</a><a href="#now">지금 출발하면?</a><a href="#test">빵집 노선 찾기</a><a href="#fan">빵순이 테스트</a><a href="#dex">오늘 뭐 먹빵?</a><a href="#about">소개</a><a href="#guide">이용 안내</a>
+<nav><div class="navin"><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="logoClip"><rect width="40" height="40" rx="10"/></clipPath><clipPath id="logoWin"><rect x="6" y="14" width="20" height="13" rx="3"/></clipPath></defs><g clip-path="url(#logoClip)"><rect width="40" height="40" fill="#dff0ff"/><circle cx="33" cy="7" r="4" fill="#ffd36b"/><rect y="35" width="40" height="5" fill="#b9d8a0"/></g><rect x="3" y="11" width="34" height="23" rx="6" fill="#ff8a1f"/><rect x="3" y="27" width="34" height="3" fill="#fff" opacity=".9"/><rect x="6" y="14" width="20" height="13" rx="3" fill="#cfe9ff"/><g clip-path="url(#logoWin)"><circle cx="16" cy="25" r="8.5" fill="#eaa95a"/><path d="M7.5 26 Q16 31 24.5 26 L24.5 30 L7.5 30Z" fill="#c47528"/><circle cx="13" cy="23" r="1.3" fill="#3a210c"/><circle cx="19" cy="23" r="1.3" fill="#3a210c"/><circle cx="11" cy="25.4" r="1.3" fill="#ff9c8a" opacity=".8"/><circle cx="21" cy="25.4" r="1.3" fill="#ff9c8a" opacity=".8"/><path d="M14.6 25.6 Q16 26.8 17.4 25.6" stroke="#3a210c" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M10 18.5 Q10.5 14.5 16 14.5 Q21.5 14.5 22 18.5Z" fill="#1a44c2"/><rect x="9" y="17.6" width="14" height="1.9" rx=".9" fill="#10204f"/><circle cx="16" cy="16.2" r=".9" fill="#ffd36b"/></g><rect x="28.5" y="14" width="6" height="9" rx="2" fill="#cfe9ff"/><circle cx="34.6" cy="25.5" r="1.3" fill="#fff3b0"/><circle cx="11" cy="34" r="3.4" fill="#2a1606"/><circle cx="11" cy="34" r="1.3" fill="#d9d9d9"/><circle cx="29" cy="34" r="3.4" fill="#2a1606"/><circle cx="29" cy="34" r="1.3" fill="#d9d9d9"/></svg>빵버스</a><div class="scroll" id="menu">
+<a href="#map"><span class="mi" aria-hidden="true">🗺️</span>빵 지도</a><a href="#now"><span class="mi" aria-hidden="true">🚌</span>지금 출발</a><a href="#dex"><span class="mi" aria-hidden="true">🥐</span>빵 고르기</a><a href="#test"><span class="mi" aria-hidden="true">✨</span>테스트</a>
 </div></div></nav>
 <main>
 <section id="v-home">
 <div class="home-landscape">
 <div class="panel hero">
-<div><h1>뚜벅이의<br>빵지순례</h1><p class="lead">버스 한 번이면 닿는 제주 동네 빵집을 모았어요. 몇 시에 나가야 문 열 때 맞춰 도착하는지, 오늘 쉬는 날은 아닌지도 함께 알려 드려요.</p><div class="btns"><a class="go" href="#now">지금 출발하면?</a><a class="ghost" href="#test">빵집 노선 찾기</a></div></div>
-<div id="homeMap"></div>
-<a class="mapnote" href="#map"><span class="lines" aria-hidden="true"><i style="background:#5b85ff"></i><i style="background:#ff8a1f"></i><i style="background:#139c98"></i></span>제주 지도 위 빵집 30곳 <b>빵 노선도 보기 →</b></a>
+<div><h1>뚜벅이의<br>빵지순례</h1><p class="lead">버스 타고 편하게 떠나는 제주 빵지순례.<br>대표 빵부터 오픈런, 브레이크타임까지 가기 전에 확인하세요.</p><div class="btns"><a class="go" href="#now">지금 출발하면?</a><a class="ghost" href="#test">빵집 노선 찾기</a></div></div>
+<div id="homeMap" role="img" aria-label="제주 빵집 30곳 위치 지도"></div>
+</div>
+<div class="panel find chat">
+<div class="chatbar"><h2>🚌 빵버스 기사님에게 물어보기</h2><button type="button" id="chatReset">처음부터</button></div>
+<p class="lead" style="margin:4px 0 0">출발 정류장과 먹고 싶은 빵을 말해 주세요. 기사님이 실시간 버스와 영업시간을 확인해서 골라 드려요.</p>
+<div class="chatlog" id="chatLog" aria-live="polite"></div>
+<form id="chatForm"><label for="chatQ" class="sr">기사님에게 물어보기</label><input id="chatQ" type="text" placeholder="예: 시청에서 달콤한 빵" autocomplete="off" enterkeyhint="send"><button class="go" type="submit">물어보기</button></form>
+<div class="chips" id="chatTry"></div>
 </div>
 <div class="panel find">
 <h2>제주 빵집 찾기</h2>
@@ -315,15 +450,16 @@ footer{font-size:14px}
 </div>
 </div>
 <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-<a class="tile" href="#map"><b>빵 노선도</b><span>제주 지도 위 동네 빵집 30곳을 눌러 정보와 버스를 확인해요.</span></a>
-<a class="tile" href="#dex"><b>오늘 뭐 먹빵?</b><span>먹고 싶은 빵을 골라 동네 빵집을 찾고, 빵 캐릭터 도감도 봐요.</span></a>
+<a class="tile" href="#map"><b>빵 지도</b><span>제주 지도 위 동네 빵집 30곳을 눌러 정보와 버스를 확인해요.</span></a>
+<a class="tile" href="#dex"><b>빵 고르기</b><span>먹고 싶은 빵을 골라 동네 빵집을 찾고, 빵 캐릭터 도감도 봐요.</span></a>
 <a class="tile" href="#now"><b>지금 출발하면?</b><span>지금 열려 있는지, 오늘 쉬는지, 언제 출발하면 되는지 알려 드려요.</span></a>
+<a class="tile" href="#my"><b>📒 내 빵 수첩</b><span>찜한 빵집과 다녀온 빵집 도장을 모아요. 30곳 도장을 다 모아 보세요!</span></a>
 <a class="tile" href="#fan"><b>빵순이 테스트</b><span>질문 8개로 알아보는 나의 빵순이 등급. 빵 구경꾼부터 빵신(神)까지!</span></a>
 </div>
 </section>
 
 <section id="v-map" hidden><div class="panel">
-<h2>빵 노선도</h2><p class="lead">지도에서 빵집 핀을 누르면 아래에 자세한 정보와 실시간 버스찾기가 나와요.</p>
+<h2>빵 지도</h2><p class="lead">지도에서 빵집 핀을 누르면 아래에 자세한 정보와 실시간 버스찾기가 나와요.</p>
 <div class="pick" id="mapPick"></div>
 <div id="bigMap" class="lmap" role="region" aria-label="제주 빵집 지도"></div>
 <div id="detail"></div>
@@ -337,13 +473,13 @@ footer{font-size:14px}
 <h3 style="margin:22px 0 10px;font-size:18px">출발지를 넣기 전에 예시로 보기</h3>
 <div class="pick" id="nowPick"></div>
 <div class="now" id="nowList"></div>
-<p class="note">지역별 대표 빵집 2곳의 예시예요. 버스 시간은 지역 중심가에서 출발한다고 가정했어요. 출발 정류장을 넣으면 실제 버스 시간으로 바뀌어요.</p>
+<p class="note">지역별 대표 빵집 2곳이에요. 버스 시간은 지역 중심가에서 출발한다고 가정했어요. 출발 정류장을 넣으면 실제 버스 시간으로 바뀌어요.</p>
 </div>
 </div></section>
 
-<section id="v-test" hidden><div class="panel quiz" id="app" aria-live="polite"></div></section>
+<section id="v-test" hidden><div class="pick testtabs"><a href="#test">빵집 노선 찾기</a><a href="#fan">빵순이 테스트</a></div><div class="panel quiz" id="app" aria-live="polite"></div></section>
 
-<section id="v-fan" hidden><div class="panel quiz" id="fanApp" aria-live="polite"></div></section>
+<section id="v-fan" hidden><div class="pick testtabs"><a href="#test">빵집 노선 찾기</a><a href="#fan">빵순이 테스트</a></div><div class="panel quiz" id="fanApp" aria-live="polite"></div></section>
 
 <section id="v-dex" hidden><div class="panel bread-picker">
 <div class="bread-heading"><h2>오늘은 어떤 빵이 당겨요?</h2>
@@ -351,10 +487,16 @@ footer{font-size:14px}
 <div class="bread-filters" id="breadFilters" role="group" aria-label="빵 종류"></div>
 <div class="bread-results" id="breadResults" aria-live="polite"></div>
 <p class="note" style="margin-top:14px">빵버스가 대표 메뉴를 기록한 빵집을 보여줘요.</p>
-<h2 style="margin-top:32px">빵 캐릭터 도감</h2><p class="lead">빵집 노선 찾기 결과로 만날 수 있는 캐릭터 여섯이에요. 누르면 빵 노선도에서 그 빵집 정보를 볼 수 있어요.</p>
+<h2 style="margin-top:32px">빵 캐릭터 도감</h2><p class="lead">빵집 노선 찾기 결과로 만날 수 있는 캐릭터 여섯이에요. 누르면 빵 지도에서 그 빵집 정보를 볼 수 있어요.</p>
 <div class="dex" id="dexList"></div>
 </div></section>
 
+<section id="v-my" hidden><div class="panel">
+<h2>📒 내 빵 수첩</h2><p class="lead">찜한 빵집과 다녀온 빵집 도장을 모아요. 이 기기(브라우저)에만 저장돼요.</p>
+<h3 class="myh">♥ 찜한 빵집</h3><div id="myFav"></div>
+<h3 class="myh">🍞 빵 도장 <span id="myCount"></span></h3><p class="note" id="myTitle"></p><div class="stamps" id="myStamps"></div>
+<p class="note">빵 지도에서 빵집을 고르고 <b>♡ 찜하기</b>나 <b>🍞 다녀왔어요</b>를 누르면 여기에 모여요.</p>
+</div></section>
 <section id="v-about" hidden><div class="panel">
 <h2>빵버스를 만든 이유</h2>
 <p class="lead">제주 빵집 정보는 대부분 관광객과 자동차 이동을 기준으로 만들어져 있어요. 하지만 학생, 차 없는 직장인, 막 이주한 사람처럼 버스로 다니는 제주 사람에게는 "어디가 맛있나"보다 "버스로 갈 수 있나, 언제 출발해야 하나"가 먼저예요.</p>
@@ -364,6 +506,22 @@ footer{font-size:14px}
 <div><h3>동네 빵집 알리기</h3><p>관광지 밖 작은 빵집을 캐릭터와 함께 소개해요.</p></div>
 </div>
 <p class="note">제주 콘텐츠 AI 부트캠프 과제로 만든 시안입니다.</p>
+</div>
+<div class="panel aiway">
+<h2>빵버스는 이렇게 만들었어요</h2>
+<p class="lead">기획부터 그림, 코드, 문장 다듬기까지 단계마다 생성형 AI를 함께 썼어요. AI가 만든 정보는 사람이 확인한 뒤에 넣었어요.</p>
+<ol class="aisteps">
+<li><span class="stage">기획</span><div><span class="tool g">ChatGPT</span><p>첫 기획 초안과 웹사이트 첫 버전, 공공데이터 제주 빵집 769곳 정리</p></div></li>
+<li><span class="stage">캐릭터</span><div><span class="tool n">나노 바나나</span><p>버스 기사 모자를 쓴 빵 캐릭터 18종 (처음 10종 + 빵집 대표 빵에 맞춰 8종 추가)</p></div></li>
+<li><span class="stage">개발</span><div><span class="tool c">Claude Code</span><p>실시간 버스찾기, 빵 지도, '지금 출발' 도착 시간 계산</p></div></li>
+<li><span class="stage">조사·문서</span><div><span class="tool c">Claude</span><p>빵집 30곳 조사표, 기획서</p></div></li>
+<li><span class="stage">문장</span><div><span class="tool c">Claude</span><span class="tool">humanize-korean 스킬</span><p>AI 티 나는 문장을 자연스러운 한국어로 다듬기</p></div></li>
+</ol>
+<h3>캐릭터 18종</h3>
+<div class="chargal" id="charGal"></div>
+<h3>실제로 넣은 요청</h3>
+<div class="aiex"><div class="q"><small>AI에게 한 말 · Claude Code</small>빵 노선도 부분에 버스찾기라는 검색기능을 넣어서 실현가능할까?</div><div class="a"><small>그래서 생긴 기능</small>제주버스정보시스템의 공개 정보를 찾아, 출발 정류장만 넣으면 갈아타지 않고 가는 버스와 도착 시각을 알려 주는 실시간 버스찾기를 만들었어요.</div></div>
+<div class="aiex"><div class="q"><small>AI에게 한 말 · 나노 바나나 (기존 캐릭터 그림을 첨부해서)</small>첨부한 그림과 똑같은 그림체로 스콘 캐릭터 1개를 그려 줘. 빵 모양은 겉이 갈라진 노릇한 원통형 스콘, 파란 버스 기사 모자를 쓰고 웃는 얼굴, 수채화 느낌, 흰색 스티커 테두리.</div><div class="a"><small>그래서 생긴 것</small><img src="assets/pins/scone.png" alt="버스 기사 모자를 쓴 스콘 캐릭터" width="96" height="96"> 같은 방법으로 꽈배기, 단팥빵, 포카치아 등 8종을 더 만들어 빵 지도 핀으로 썼어요.</div></div>
 </div></section>
 
 <section id="v-guide" hidden><div class="panel">
@@ -378,13 +536,26 @@ footer{font-size:14px}
 </ul>
 </div></section>
 <div class="interior-landscape" aria-hidden="true">
+<svg class="scene sc-map" viewBox="0 0 600 85" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="300" cy="72" rx="150" ry="52" fill="#b9d98e"/><ellipse cx="110" cy="100" rx="200" ry="60" fill="#cbe4a6"/><ellipse cx="500" cy="102" rx="190" ry="58" fill="#a9cf7f"/><ellipse cx="-180" cy="100" rx="220" ry="60" fill="#b9d98e"/><ellipse cx="780" cy="100" rx="220" ry="60" fill="#cbe4a6"/><rect x="-600" y="76" width="1800" height="9" fill="#9cc56f"/><g transform="translate(-230 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(-160 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(-90 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(40 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(110 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(180 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(420 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(490 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(560 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(690 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(760 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g><g transform="translate(830 0)"><rect x="-2" y="64" width="4" height="12" fill="#8a5a2b"/><circle cy="58" r="13" fill="#5f9a2e"/><circle cx="-5" cy="55" r="2.6" fill="#ff9a1f"/><circle cx="5" cy="60" r="2.6" fill="#ff9a1f"/><circle cx="1" cy="51" r="2.2" fill="#ff9a1f"/></g></svg><svg class="scene sc-now" viewBox="0 0 600 85" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="-600" y="62" width="1800" height="23" fill="#9aa6ad"/><rect x="-600" y="60" width="1800" height="3" fill="#c7cfd3"/><rect x="-590" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="-530" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="-470" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="-410" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="-350" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="-290" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="-230" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="-170" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="-110" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="-50" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="10" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="70" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="130" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="190" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="250" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="310" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="370" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="430" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="490" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="550" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="610" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="670" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="730" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="790" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="850" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="910" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="970" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="1030" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="1090" y="72" width="26" height="3" rx="1.5" fill="#fff"/><rect x="1150" y="72" width="26" height="3" rx="1.5" fill="#fff"/><g><rect x="478" y="22" width="4" height="40" fill="#5e5e5e"/><rect x="464" y="12" width="32" height="16" rx="4" fill="#1a6dd6"/><circle cx="480" cy="20" r="5" fill="#fff"/><rect x="477" y="18" width="6" height="4" rx="1" fill="#1a6dd6"/></g><g class="sc-bus"><rect x="0" y="26" width="110" height="38" rx="9" fill="#1a6dd6"/><rect x="0" y="52" width="110" height="4" fill="#fff" opacity=".85"/><rect x="8" y="32" width="18" height="14" rx="3" fill="#cfe9ff"/><rect x="31" y="32" width="18" height="14" rx="3" fill="#cfe9ff"/><rect x="54" y="32" width="18" height="14" rx="3" fill="#cfe9ff"/><rect x="88" y="32" width="16" height="18" rx="3" fill="#cfe9ff"/><circle cx="40" cy="44" r="7" fill="#eaa95a"/><circle cx="37.5" cy="43" r="1.1" fill="#3a210c"/><circle cx="42.5" cy="43" r="1.1" fill="#3a210c"/><circle cx="63" cy="44" r="7" fill="#f6cf8f"/><circle cx="60.5" cy="43" r="1.1" fill="#3a210c"/><circle cx="65.5" cy="43" r="1.1" fill="#3a210c"/><circle cx="106" cy="57" r="2" fill="#fff3b0"/><circle cx="24" cy="64" r="7" fill="#2a1606"/><circle cx="24" cy="64" r="2.5" fill="#d9d9d9"/><circle cx="88" cy="64" r="7" fill="#2a1606"/><circle cx="88" cy="64" r="2.5" fill="#d9d9d9"/></g></svg><svg class="scene sc-dex" viewBox="0 0 600 85" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="-600" y="58" width="1800" height="8" rx="2" fill="#b07a3c"/><rect x="-600" y="66" width="1800" height="19" fill="#e9c99a"/><rect x="-550" y="66" width="2" height="19" fill="#d4ad78"/><rect x="-450" y="66" width="2" height="19" fill="#d4ad78"/><rect x="-350" y="66" width="2" height="19" fill="#d4ad78"/><rect x="-250" y="66" width="2" height="19" fill="#d4ad78"/><rect x="-150" y="66" width="2" height="19" fill="#d4ad78"/><rect x="-50" y="66" width="2" height="19" fill="#d4ad78"/><rect x="50" y="66" width="2" height="19" fill="#d4ad78"/><rect x="150" y="66" width="2" height="19" fill="#d4ad78"/><rect x="250" y="66" width="2" height="19" fill="#d4ad78"/><rect x="350" y="66" width="2" height="19" fill="#d4ad78"/><rect x="450" y="66" width="2" height="19" fill="#d4ad78"/><rect x="550" y="66" width="2" height="19" fill="#d4ad78"/><rect x="650" y="66" width="2" height="19" fill="#d4ad78"/><rect x="750" y="66" width="2" height="19" fill="#d4ad78"/><rect x="850" y="66" width="2" height="19" fill="#d4ad78"/><rect x="950" y="66" width="2" height="19" fill="#d4ad78"/><rect x="1050" y="66" width="2" height="19" fill="#d4ad78"/><rect x="1150" y="66" width="2" height="19" fill="#d4ad78"/><ellipse cx="80" cy="50" rx="22" ry="10" fill="#eaa95a"/><path d="M60 52 Q80 64 100 52 Q96 60 80 61 Q64 60 60 52Z" fill="#c47528"/><circle cx="160" cy="46" r="13" fill="#eaa95a"/><ellipse cx="160" cy="37" rx="7" ry="3" fill="#fff6e2"/><path d="M215 58 Q212 44 240 40 L300 34 Q318 34 314 46 Q310 54 296 56 L240 62 Q220 64 215 58Z" fill="#eaa95a"/><path d="M240 42 l6 12 M262 39 l6 12 M284 36 l6 12" stroke="#c47528" stroke-width="3" stroke-linecap="round"/><path d="M350 56 Q352 36 380 34 Q408 36 410 56Z" fill="#d8954a"/><path d="M362 40 Q380 30 398 40" stroke="#f6cf8f" stroke-width="3" fill="none"/><path d="M440 56 Q446 38 470 40 Q494 38 500 56 Q470 46 440 56Z" fill="#eaa95a"/><path d="M452 47 Q470 42 488 47" stroke="#c47528" stroke-width="2.5" fill="none"/><circle cx="540" cy="47" r="12" fill="#c47528"/><circle cx="540" cy="47" r="4" fill="#fff8ee"/></svg><svg class="scene sc-test" viewBox="0 0 600 85" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="470" cy="62" r="22" fill="#ffb36b"/><circle cx="40" cy="18" r="2" fill="#fff6c9"/><circle cx="120" cy="8" r="1.5" fill="#fff6c9"/><circle cx="210" cy="22" r="1.8" fill="#fff6c9"/><circle cx="390" cy="12" r="2.2" fill="#fff6c9"/><circle cx="470" cy="26" r="1.5" fill="#fff6c9"/><circle cx="560" cy="10" r="2" fill="#fff6c9"/><path d="M60 85 L300 30 L540 85Z" fill="#8c7fd8"/><path d="M268 38 L300 30 L332 38 L318 42 L300 38 L282 42Z" fill="#fff"/><path d="M-600 85 L-300 66 L-100 74 L120 60 L220 85Z" fill="#a99ee3"/><path d="M400 85 L520 58 L700 72 L900 62 L1200 85Z" fill="#a99ee3"/></svg>
 <div class="home-scene" aria-hidden="true">
 <div class="home-bakery"><span class="home-window"></span><span class="home-window"></span></div>
 <div class="home-wall"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </div>
 </div>
 </main>
-<footer>빵버스 · 시안입니다. 빵집 정보는 확인 중이고, 영업시간·가격·버스 정보는 예시예요.</footer>
+<footer><nav class="footlinks" aria-label="더 보기"><a href="#my">내 빵 수첩</a><a href="#about">빵버스 소개</a><a href="#guide">이용 안내</a><a href="#fan">빵순이 테스트</a></nav><section class="footnote" aria-labelledby="footnoteTitle"><h2 id="footnoteTitle">참고해 주세요</h2>
+<ul>
+<li>버스 도착 시간은 제주버스정보시스템의 실시간 정보예요.</li>
+<li>타는 시간은 실시간 값이 아니에요. 노선 거리를 평균 속도(정류장 정차를 포함해 분당 약 300m)로 나눈 대략값이라, 출퇴근 시간에는 더 걸릴 수 있어요.</li>
+<li>걷는 시간은 정류장에서 빵집까지 직선거리를 분당 70m로 나눠 계산했어요.</li>
+<li>내릴 정류장은 빵집에서 400m 안에 있는 정류장 중에서 골랐어요.</li>
+<li>가장 짧은 노선보다 정류장이 2배 넘게 많은, 빙 돌아가는 버스는 목록에서 뺐어요.</li>
+<li>갈아타는 길은 계산하지 않아요.</li>
+<li>빵집 영업시간과 쉬는 날은 2026년 12월에 지도 앱과 빵집 SNS에서 확인한 내용이라 바뀔 수 있어요. '예시'가 붙은 5곳은 아직 확인하지 못했어요.</li>
+<li>빵 맛 분류와 빵 캐릭터는 편집자가 정한 참고 정보예요.</li>
+</ul>
+<p class="sources">참고 자료 · <a href="https://bus.jeju.go.kr/" target="_blank" rel="noopener">제주버스정보시스템</a> · 제주 버스정류소 공개 정보 · 지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a> · 빵집 위치: <a href="https://map.kakao.com/" target="_blank" rel="noopener">카카오맵</a></p>
+</section></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 {
@@ -432,8 +603,8 @@ const R=[
 {k:"twist",name:"서귀포 크루아상",type:"서귀포 달콤파",desc:"버터 향 나는 결을 한 겹씩 떼어 먹는 섬세한 타입.",s:27,bread:"크루아상",price:4000,ride:15}];
 const AREAS=[["제주시 서부","#5b85ff"],["제주시 동부·구도심","#ff8a1f"],["서귀포","#139c98"]];
 const DAY="일월화수목금토",COMMUTE="18:30";
-const offText=h=>!h||h.off==null?"확인 중":h.off.length?h.off.map(d=>DAY[d]+"요일").join(", "):"연중무휴";
-const srcTag=h=>h?(h.x?'<span class="tag">예시</span>':'<span class="tag">검색 정보 · 확인 전</span>'):'';
+const offText=h=>h&&h.ot?h.ot:!h||h.off==null?"확인 중":h.off.length?h.off.map(d=>DAY[d]+"요일").join(", "):"연중무휴";
+const srcTag=h=>h&&h.x?'<span class="tag">예시 시간</span>':'';
 const isOff=(h,day)=>!!(h&&h.off&&h.off.includes(day));
 function nextOpenDay(h,day){for(let k=1;k<=7;k++){const d=(day+k)%7;if(!isOff(h,d))return[k,d]}return[1,(day+1)%7]}
 const dayWord=(k,d)=>k===1?"내일":DAY[d]+"요일";
@@ -472,15 +643,21 @@ return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="106" 
 const DOT=f=>f===0?"#ffd98a":f===1?"#ffb3c9":"#ffffff";
 function map(click,sel){
 const H=3*120+44;
-return `<div class="mapwrap"><svg class="map" viewBox="0 0 560 ${H}" role="img" aria-label="빵 노선도: 지역 세 곳, 지역마다 빵집 10곳">${AREAS.map(([n,c],r)=>{const y=74+r*120,list=SH.map((d,i)=>[d,i]).filter(([d])=>d.a===r);return `<text x="20" y="${y-46}" font-size="15" font-weight="700" fill="currentColor">${n}</text><line x1="20" y1="${y}" x2="540" y2="${y}" stroke="${c}" stroke-width="10" stroke-linecap="round"/><g transform="translate(16 ${y-14})"><rect width="30" height="28" rx="8" fill="${c}"/><rect x="5" y="5" width="20" height="9" rx="2" fill="#fff"/></g>${list.map(([d,i],j)=>{const x=70+j*48,on=sel===i,ly=j%2?y-20:y+30;return `<g class="st" data-i="${i}"${click?` role="button" tabindex="0" aria-label="${esc(d.n)} 정보 보기"`:''}><circle cx="${x}" cy="${y}" r="${on?13:9}" fill="${on?'#ff8a1f':DOT(d.f)}" stroke="${c}" stroke-width="4"/><text x="${x}" y="${ly}" font-size="11" font-weight="${on?700:400}" text-anchor="middle" fill="currentColor">${esc(d.n)}</text></g>`}).join('')}`}).join('')}<g transform="translate(20 ${H-14})" font-size="17" fill="currentColor"><circle cx="6" cy="-4" r="6" fill="#ffd98a"/><text x="18" y="0">짭짤·고소</text><circle cx="106" cy="-4" r="6" fill="#ffb3c9"/><text x="118" y="0">달콤·촉촉</text><circle cx="206" cy="-4" r="6" fill="#fff"/><text x="218" y="0">여러 종류</text></g></svg></div>`}
+return `<div class="mapwrap"><svg class="map" viewBox="0 0 560 ${H}" role="img" aria-label="빵 지도: 지역 세 곳, 지역마다 빵집 10곳">${AREAS.map(([n,c],r)=>{const y=74+r*120,list=SH.map((d,i)=>[d,i]).filter(([d])=>d.a===r);return `<text x="20" y="${y-46}" font-size="15" font-weight="700" fill="currentColor">${n}</text><line x1="20" y1="${y}" x2="540" y2="${y}" stroke="${c}" stroke-width="10" stroke-linecap="round"/><g transform="translate(16 ${y-14})"><rect width="30" height="28" rx="8" fill="${c}"/><rect x="5" y="5" width="20" height="9" rx="2" fill="#fff"/></g>${list.map(([d,i],j)=>{const x=70+j*48,on=sel===i,ly=j%2?y-20:y+30;return `<g class="st" data-i="${i}"${click?` role="button" tabindex="0" aria-label="${esc(d.n)} 정보 보기"`:''}><circle cx="${x}" cy="${y}" r="${on?13:9}" fill="${on?'#ff8a1f':DOT(d.f)}" stroke="${c}" stroke-width="4"/><text x="${x}" y="${ly}" font-size="11" font-weight="${on?700:400}" text-anchor="middle" fill="currentColor">${esc(d.n)}</text></g>`}).join('')}`}).join('')}<g transform="translate(20 ${H-14})" font-size="17" fill="currentColor"><circle cx="6" cy="-4" r="6" fill="#ffd98a"/><text x="18" y="0">짭짤·고소</text><circle cx="106" cy="-4" r="6" fill="#ffb3c9"/><text x="118" y="0">달콤·촉촉</text><circle cx="206" cy="-4" r="6" fill="#fff"/><text x="218" y="0">여러 종류</text></g></svg></div>`}
 
 /* routing */
-const VIEWS=["home","map","now","test","fan","dex","about","guide"];
+const VIEWS=["home","map","now","test","fan","dex","about","guide","my"];
 let sel=0,area=0,timer=null;
 function route(){
 let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
 VIEWS.forEach(n=>$("v-"+n).hidden=n!==v);
-document.querySelectorAll('#menu a').forEach(a=>{if(a.getAttribute('href')==="#"+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+const mv=v==="fan"?"test":v;
+document.body.dataset.view=mv;
+document.querySelectorAll('#menu a').forEach(a=>{if(a.getAttribute('href')==="#"+mv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+document.querySelectorAll('.testtabs a').forEach(a=>a.setAttribute('aria-pressed',a.getAttribute('href')==="#"+v));
+if(v==="home")drawHomeMap();
+if(v==="my")drawMy();
+if(v==="about"&&!$("charGal").innerHTML){const N={salt:"소금빵",bagel:"베이글",croissant:"크루아상",ciabatta:"치아바타",cream:"크림빵",baguette:"바게트",mammoth:"맘모스빵",sourdough:"사워도우",eggtart:"에그타르트",shokupan:"식빵",scone:"스콘",twist:"꽈배기",redbean:"단팥빵",focaccia:"포카치아",barley:"보리빵",painchoco:"뺑 오 쇼콜라",choco:"초코빵",creamcheese:"크림치즈빵"},NEW=["scone","twist","redbean","focaccia","barley","painchoco","choco","creamcheese"];$("charGal").innerHTML=Object.keys(N).map(k=>`<figure class="${NEW.includes(k)?"nw":""}"><img src="assets/pins/${k}.png" alt="" width="128" height="128" loading="lazy"><figcaption>${N[k]}</figcaption></figure>`).join("")}
 const cur=document.querySelector('#menu a[aria-current]');if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
 clearInterval(timer);
 if(v==="map")drawMap();
@@ -497,7 +674,13 @@ const LL={"RNR":[33.39790,126.24322],"보엠":[33.47964,126.48455],"겹겹의 �
 const MAP_AREAS=[["전체",()=>true],["제주시",s=>s.a<2],["서귀포",s=>s.a===2]];
 let mapF=0,lmap=null,lmarks=[];
 const distM=(p,q)=>Math.hypot((p[0]-q[0])*111000,(p[1]-q[1])*93000);
-const pinIcon=i=>L.divIcon({className:"",iconSize:[0,0],html:`<span class="pin${i===sel?" on":""}" style="--c:${AREAS[SH[i].a][1]}"></span>${i===sel?`<b class="pinlabel">${esc(SH[i].n)}</b>`:""}`});
+/* 핀 캐릭터: 대표 빵 이름에서 가장 먼저 나오는 빵으로 골라요 (assets/pins, 나노 바나나로 만든 캐릭터 18종) */
+const PIN_WORDS=[["소금빵","salt"],["베이글","bagel"],["크루아상","croissant"],["치아바타","ciabatta"],["크림치즈","creamcheese"],["크림빵","cream"],["바게트","baguette"],["맘모스","mammoth"],["사워도우","sourdough"],["에그타르트","eggtart"],["식빵","shokupan"],["스콘","scone"],["꽈배기","twist"],["단팥","redbean"],["포카치아","focaccia"],["보리빵","barley"],["쇼콜라","painchoco"],["초코","choco"]];
+const pinKey=s=>{const b=(s.b||"").replace(/\s+/g,"");let k=null,at=1e9;PIN_WORDS.forEach(([w,key])=>{const p=b.indexOf(w);if(p>=0&&p<at){at=p;k=key}});return k};
+/* 멀리서는 작은 점(겹치지 않게), 12단계 이상 확대하거나 고른 빵집은 캐릭터 얼굴 */
+const pinIcon=i=>{const s=SH[i],on=i===sel,c=AREAS[s.a][1];
+if(!on&&!(lmap&&lmap.getZoom()>=12))return L.divIcon({className:"",iconSize:[0,0],html:`<span class="pin" style="--c:${c}"></span>`});
+const k=pinKey(s);return L.divIcon({className:"",iconSize:[0,0],html:`<span class="bpin${on?" on":""}${k?"":" bus"}" style="--c:${c}${k?`;background-image:url(assets/pins/${k}.png)`:""}"></span>${on?`<b class="pinlabel">${esc(s.n)}</b>`:""}`})};
 function fitArea(){if(!lmap)return;const pts=SH.filter(s=>MAP_AREAS[mapF][1](s)&&LL[s.n]).map(s=>LL[s.n]);if(pts.length)lmap.fitBounds(pts,{padding:[36,36],maxZoom:15})}
 function pickShop(i){sel=i;drawMap();if(innerWidth<760)$("detail").scrollIntoView({behavior:"smooth",block:"start"})}
 function drawPins(){
@@ -505,7 +688,8 @@ if(!window.L){$("bigMap").innerHTML=`<div class="maplist">${SH.map((s,i)=>MAP_AR
 $("bigMap").querySelectorAll("button").forEach(b=>b.onclick=()=>pickShop(+b.dataset.i));return}
 if(!lmap){lmap=L.map("bigMap",{scrollWheelZoom:false,zoomControl:true});
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(lmap);
-lmarks=SH.map((s,i)=>{if(!LL[s.n])return null;const m=L.marker(LL[s.n],{icon:pinIcon(i),title:s.n,alt:s.n,keyboard:true,riseOnHover:true});m.bindTooltip(esc(s.n),{direction:"top",offset:[0,-10]});m.on("click",()=>pickShop(i));return m});
+lmap.on("zoomend",()=>lmarks.forEach((m,i)=>{if(m)m.setIcon(pinIcon(i))}));
+lmarks=SH.map((s,i)=>{if(!LL[s.n])return null;const m=L.marker(LL[s.n],{icon:pinIcon(i),title:s.n,alt:s.n,keyboard:true,riseOnHover:true});m.bindTooltip(esc(s.n),{direction:"top",offset:[0,-22]});m.on("click",()=>pickShop(i));return m});
 requestAnimationFrame(()=>{lmap.invalidateSize();fitArea()})}
 else requestAnimationFrame(()=>lmap.invalidateSize());
 lmarks.forEach((m,i)=>{if(!m)return;const vis=MAP_AREAS[mapF][1](SH[i]);m.setIcon(pinIcon(i));m.setZIndexOffset(i===sel?1000:0);if(i===sel)m.closeTooltip();
@@ -519,11 +703,11 @@ const d=SH[sel],ri=R.findIndex(r=>r.s===sel),r=R[ri];
 const taste=d.f===null?"여러 종류":TASTE[d.f];
 const h=d.h;
 const times=h?`<div class="times"><span>문 여는 시간 ${h.o}</span><span>문 닫는 시간 ${h.c}</span><span>쉬는 날 ${offText(h)}</span>${d.bk?`<span>갓 나온 빵 ${esc(d.bk)}</span>`:''}${srcTag(h)}</div>`:'';
-const info=`${times}<dl><dt>대표 빵</dt><dd>${esc(d.b||"조사 중")}${r?`<span>${esc(r.bread)} ${won(r.price)} (예시 가격)</span>`:''}</dd><dt>동네</dt><dd>${esc(d.w||"확인 중")}</dd>${d.ad?`<dt>주소</dt><dd>${esc(d.ad)}</dd>`:""}<dt>내릴 정류장</dt><dd>${STOP[d.n]?`${esc(STOP[d.n][0][1])} <small>(걸어서 약 ${walkMin(STOP[d.n][0][2])}분)</small>`:"조사 중"}</dd>${r?`<dt>버스 시간</dt><dd>${AREAS[d.a][0]} 중심가에서 약 ${r.ride}분 (예시)</dd>`:''}</dl>${ways(d)}<p class="note">지도에서 빵집을 고르고 '길찾기 → 대중교통'을 누르면 몇 번 버스를 타는지, 버스가 몇 분 남았는지 볼 수 있어요.</p>${h?'<p class="note">문 열 때 빵 종류가 가장 많아요. 인기 빵은 오전에 품절될 수 있어요.</p>':'<p class="note">문 여는 시간과 쉬는 날은 조사 중이에요.</p>'}`;
+const info=`${infoCard(d)}<dl><dt>동네</dt><dd>${esc(d.w||"확인 중")}</dd>${d.ad?`<dt>주소</dt><dd>${esc(d.ad)}</dd>`:""}<dt>내릴 정류장</dt><dd>${STOP[d.n]?`${esc(STOP[d.n][0][1])} <small>(걸어서 약 ${walkMin(STOP[d.n][0][2])}분)</small>`:"조사 중"}</dd></dl>${ways(d)}<p class="note">지도에서 빵집을 고르고 '길찾기 → 대중교통'을 누르면 몇 번 버스를 타는지, 버스가 몇 분 남았는지 볼 수 있어요.</p>${h?'<p class="note">문 열 때 빵 종류가 가장 많아요. 인기 빵은 오전에 품절될 수 있어요.</p>':'<p class="note">문 여는 시간과 쉬는 날은 조사 중이에요.</p>'}`;
 const same=LL[d.n]?SH.map((x,i)=>[x,i]).filter(([x,i])=>i!==sel&&LL[x.n]).sort((p,q)=>distM(LL[d.n],LL[p[0].n])-distM(LL[d.n],LL[q[0].n])).slice(0,6):SH.map((x,i)=>[x,i]).filter(([x,i])=>x.a===d.a&&i!==sel);
 $("detail").innerHTML=`<div class="detail"><div class="face">${bread(r?r.k:(d.f===1?"cream":"salt"))}</div><div><h3>${esc(d.n)}${r?`<span class="tag">${esc(r.type)} 대표</span>`:''}</h3><p class="lead" style="margin-bottom:8px">${AREAS[d.a][0]} · ${taste}</p>${info}${busBox(d)}
 <h3 style="margin-top:16px;font-size:18px">가까운 빵집</h3><div class="chips">${same.map(([x,i])=>`<button type="button" data-i="${i}">${esc(x.n)}</button>`).join('')}</div></div></div>`;
-$("detail").querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;if(!MAP_AREAS[mapF][1](SH[sel])){mapF=0;drawMap();fitArea()}else drawMap()});wireBus(d)}
+$("detail").querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;if(!MAP_AREAS[mapF][1](SH[sel])){mapF=0;drawMap();fitArea()}else drawMap()});wireBus(d);wireFav($("detail"))}
 
 /* 버스찾기: 제주 버스정보시스템 실시간 도착 정보. 중계 서버(worker/bus-relay.js)를 거쳐 불러와요 */
 const BUS_API_URL="https://round-cell-43b9.ekfrl818.workers.dev"; /* Cloudflare Worker 주소 (worker/bus-relay.js를 배포한 곳) */
@@ -582,9 +766,9 @@ const rids=[...new Set([...arr.map(a=>a.ROUTE_ID),...routes.map(r=>r.rid)])],lis
 await Promise.all(rids.map(async id=>{lists[id]=await routeStops(id)}));
 const out={},add=(name,o)=>(out[name]=out[name]||[]).push(o);
 for(const a of arr){const L=lists[a.ROUTE_ID]||[],i=L.findIndex(s=>s.STATION_ID==a.ARRV_STATION_ID);if(i<0)continue;
-for(const [name,stops] of shops){const b=bestDrop(L,i,stops);if(b)add(name,{live:1,num:a.ROUTE_NUM,min:+a.PREDICT_TRAV_TM||0,remain:a.REMAIN_STATION,low:a.LOW_PLATE_TP==="Y",...b})}}
+for(const [name,stops] of shops){const b=bestDrop(L,i,stops);if(b)add(name,{live:1,from:a.ARRV_STATION_ID,num:a.ROUTE_NUM,min:+a.PREDICT_TRAV_TM||0,remain:a.REMAIN_STATION,low:a.LOW_PLATE_TP==="Y",...b})}}
 for(const r of routes){const L=lists[r.rid]||[],i=L.findIndex(s=>s.STATION_ID==r.from);if(i<0)continue;
-for(const [name,stops] of shops){if((out[name]||[]).some(x=>x.live&&x.num===r.num))continue;const b=bestDrop(L,i,stops);if(b)add(name,{live:0,num:r.num,min:null,...b})}}
+for(const [name,stops] of shops){if((out[name]||[]).some(x=>x.live&&x.num===r.num))continue;const b=bestDrop(L,i,stops);if(b)add(name,{live:0,from:r.from,num:r.num,min:null,...b})}}
 for(const k in out){const live=out[k].filter(x=>x.live),l=live.length?live:out[k],fewest=Math.min(...l.map(x=>x.stops)),limit=Math.max(fewest*2,fewest+10),seen=new Set();
 /* 지금 오는 버스가 있으면 그것만, 없을 때만 시간 정보 없는 노선을 보여 줘요. 빙 돌아가는 버스는 빼요(가장 짧은 노선보다 정류장이 2배 넘게·10개 넘게 많으면 제외) */
 const tot=x=>x.live?x.min+x.ride+walkMin(x.walk):9999+x.ride;
@@ -640,6 +824,7 @@ if(isOff(h,day))return {rank:3,txt:"오늘은 쉬는 날이에요"+ex};
 const o=mins(h.o),c=mins(h.c);
 if(t<o)return {rank:1,txt:`도착하면 아직 문 열기 전이에요 · ${h.o} 오픈${ex}`};
 if(t>c)return {rank:3,txt:`도착하면 문 닫은 뒤예요 · ${h.c} 마감${ex}`};
+const br=brOf(h);if(br&&t>=br[0]&&t<br[1])return {rank:2,txt:`도착하면 브레이크타임이에요 · ${hhmm(br[1])}에 다시 열어요${ex}`};
 if(t>c-30)return {rank:2,txt:`마감 직전이에요 · ${h.c} 마감${ex}`};
 return {rank:0,ok:1,txt:`도착할 때 영업 중 · ${h.c}까지${ex}`}}
 function wireNow(){
@@ -653,12 +838,197 @@ const cur=nowMin(),day=new Date().getDay();
 const rows=SH.map((s,i)=>{const o=(r[s.n]||[])[0];if(!o)return null;const arr=cur+(o.live?o.min:0)+o.ride+walkMin(o.walk);return {s,i,o,arr,st:openAt(s.h,day,arr)}}).filter(Boolean).sort((a,b)=>(b.o.live-a.o.live)||a.st.rank-b.st.rank||a.arr-b.arr);
 out.innerHTML=(rows.length?`<p class="note" style="margin-top:12px">갈아타지 않고 갈 수 있는 빵집 <b>${rows.length}곳</b> · 지금 오는 버스로 빨리 도착하는 순서예요. 빵집 이름을 누르면 지도에서 볼 수 있어요.</p><ul>${rows.map(({s,i,o,arr,st})=>`<li><span class="num"><a href="#map" data-i="${i}">${esc(s.n)}</a></span><span>🚌 <b>${esc(o.num)}번</b> ${!o.live?"오는 시간 정보 없음":o.min<=1?"곧 와요":o.min+"분 뒤"} · 약 ${o.ride}분 타고 · 걸어서 ${walkMin(o.walk)}분<br><small>${st.ok?"✅":st.rank===1?"⏳":"⚠️"} ${o.live?"":"바로 탄다면 "}${st.txt}</small></span><span class="eta">${o.live?hhmm(arr)+" 도착":"시간 미정"}</span></li>`).join("")}</ul>`
 :`<p class="note"><b>지금 ${esc(busFrom.name)}에서 갈아타지 않고 갈 수 있는 빵집이 없어요.</b> 막차가 끝났거나 노선이 닿지 않는 곳이에요. 다른 정류장으로 해 보세요.</p>`)
-+`<p class="note">${SH.length-rows.length}곳은 지금 바로 가는 버스가 없어요(갈아타야 하거나 버스가 운행 중이 아니에요). ${busTime()} <button type="button" id="nowRe">새로고침</button></p>`;
++courseHTML(r)+`<p class="note">${SH.length-rows.length}곳은 지금 바로 가는 버스가 없어요(갈아타야 하거나 버스가 운행 중이 아니에요). ${busTime()} <button type="button" id="nowRe">새로고침</button></p>`;
 $("nowRe").onclick=show;
 out.querySelectorAll("a[data-i]").forEach(a=>a.onclick=()=>{sel=+a.dataset.i;mapF=0})}
 catch(e){if(my===nowRun)out.innerHTML=`<p class="note">버스 정보를 불러오지 못했어요. 잠시 뒤에 다시 해 주세요.</p>`}};
 stationPicker("now",show);
 if(busFrom&&!out.textContent)show()}
+
+/* 빵버스 기사님: AI 서비스를 부르지 않고 사이트 안에서 답하는 규칙형 챗봇.
+   에이전트처럼 ① 질문 이해 → ② 출발 정류장 찾기 → ③ 실시간 버스 조회(busOptions) → ④ 영업 확인(openAt) 순서로 도구를 써서 답해요.
+   알아듣는 말은 AI참고자료.md의 '같은 말 사전·상황 조건·빵집 태그'를 옮긴 것이에요. */
+const CHAT_ALIAS=[["서귀포터미널","서귀포버스터미널"],["서귀포버스터미널","서귀포버스터미널"],["버스터미널","제주버스터미널"],["터미널","제주버스터미널"],["시청","제주시청"],["공항","제주국제공항"],["동문시장","동문로터리, 동문시장"],["서귀포동문로터리","동문로터리"],["동문로터리","동문로터리, 동문시장"],["제주대","제주대학교"],["이마트","노형오거리"],["노형오거리","노형오거리"],["중앙로터리","중앙로터리"],["도청","제주도청"]];
+const CHAT_BREAD=[["소금빵",["소금빵","시오빵","소금 빵"],["소금빵","소금치아바타"]],["크루아상",["크루아상","크로와상","크로아상","크로상"],["크루아상","쇼콜라"]],["뺑오 쇼콜라",["뺑오","쇼콜라"],["쇼콜라"]],["스콘",["스콘"],["스콘"]],["에그타르트",["에그타르트","에타","타르트"],["에그타르트"]],["바게트",["바게트","바게뜨"],["바게트"]],["치아바타",["치아바타"],["치아바타"]],["맘모스",["맘모스"],["맘모스"]],["크림치즈빵",["크림치즈"],["크림치즈"]],["크림빵",["크림빵"],["크림빵"]],["베이글",["베이글"],["베이글"]],["꽈배기",["꽈배기"],["꽈배기"]],["단팥빵",["단팥","팥빵"],["단팥","팥 도넛"]],["밤식빵",["밤식빵"],["밤식빵"]],["식빵",["식빵"],["식빵"]],["포카치아",["포카치아"],["포카치아"]],["보리빵",["보리빵"],["보리빵"]],["찐빵",["찐빵"],["찐빵"]],["도넛",["도넛","도너츠"],["도넛"]],["모찌빵",["모찌"],["모찌"]],["초코",["초코","초콜릿","브라우니"],["초코","쇼콜라","브라우니"]]];
+const CHAT_TASTE=[[1,["달콤","달달","단빵","단 빵","단거","단 거","단것","디저트","촉촉","달다"]],[0,["짭짤","고소","담백","식사","짠","든든"]]];
+const CHAT_TAGW=[["선물",["선물","집들이","들고 가","포장"]],["건강",["건강","다이어트","속 편","속편"]],["제주",["제주 느낌","제주 재료","제주스러운","제주다운","여행","관광"]],["부모님",["부모님","엄마","아빠","어르신","아이랑","가족"]],["혼자",["혼자","간단히","간식"]],["디저트",["디저트"]]];
+const CHAT_TAG={"RNR":"식사 제주","준콜라시코":"건강","제주쌀빵":"건강 선물","빵귿":"웨이팅","픽업 카페":"웨이팅","베이커리 우빵":"제주","아우어 베이커리":"디저트","아베베 베이커리":"선물 제주 웨이팅 부모님","소소림":"건강","남양당":"제주 부모님","봉주르마담":"디저트","시스터 필드":"선물 디저트","도도베이커리":"선물 제주 부모님","보엠":"식사 선물","겹겹의 의도":"디저트","스콘가게 끌림":"선물 혼자","베이커블":"혼자","행복밀":"부모님","진진제과":"부모님","다미안":"부모님"};
+const CHAT_DAY=[["일요일",0],["월요일",1],["화요일",2],["수요일",3],["목요일",4],["금요일",5],["토요일",6],["주말",6],["내일",-1]];
+const CHAT_START=[["제주시청","제주시청"],["제주국제공항","공항"],["제주버스터미널","버스터미널"],["서귀포버스터미널","서귀포터미널"]];
+let chatSt={},chatRun=0;
+const has=(q,ws)=>ws.some(w=>q.includes(w));
+/* ① 질문 이해: 문장에서 조건을 뽑아요 */
+function chatParse(raw){
+const q=raw.replace(/\s+/g," ").trim(),qs=q.replace(/\s/g,""),o={};
+if(has(qs,["처음부터","다시시작","초기화"]))o.reset=1;
+for(const [w,key] of CHAT_ALIAS)if(qs.includes(w)){o.from=key;break}
+if(!o.from){const m=q.match(/([가-힣A-Za-z0-9]{2,})\s*(?:정류장|정류소)?\s*(?:에서|출발|부터)/);if(m)o.from=m[1].replace(/(정류장|정류소)$/,"")}
+const shop=SH.findIndex(s=>qs.includes(s.n.replace(/\s/g,"")));if(shop>=0)o.shop=shop;
+for(const [label,ws,sw] of CHAT_BREAD)if(has(qs,ws.map(w=>w.replace(/\s/g,"")))){o.bread=[label,sw];break}
+for(const [f,ws] of CHAT_TASTE)if(has(qs,ws.map(w=>w.replace(/\s/g,"")))){o.taste=f;break}
+const tg=CHAT_TAGW.filter(([t,ws])=>has(qs,ws.map(w=>w.replace(/\s/g,"")))).map(x=>x[0]);if(tg.length)o.tags=tg;
+if(has(qs,["줄서기싫","웨이팅없","줄없","안기다"]))o.nowait=1;
+if(has(qs,["코스","여러곳","순례","투어","한번에"]))o.course=1;
+if(has(qs,["오픈런"]))o.openrun=1;
+if(has(qs,["비오","비와","비가","걷기싫","덜걷","짐많","가까운","조금걷"]))o.rain=1;
+if(has(qs,["퇴근","하교","저녁","일끝나","학교끝"]))o.time="evening";
+else if(has(qs,["아침","출근전","등교전","일찍","오픈런"]))o.time="morning";
+else if(has(qs,["늦게","야식"])||/밤(?!식빵)/.test(qs))o.time="late";
+else if(has(qs,["지금","당장","바로"]))o.time="now";
+for(const [w,d] of CHAT_DAY)if(qs.includes(w)){o.day=d<0?(new Date().getDay()+1)%7:d;break}
+AREA_KEYS.forEach((ks,i)=>{if(ks.some(k=>qs.includes(k)&&!(o.from||"").includes(k)))o.area=i});
+return o}
+/* ② 출발 정류장 찾기: 제주 버스 정류장 4,300여 곳에서 이름으로 찾아요 */
+async function chatStation(key){
+const all=await busStationsLoad(),k=key.replace(/\s/g,""),base=n=>n.replace(/\s*\([^)]*\)\s*$/,"").replace(/\s/g,"");
+let hit=all.filter(s=>base(s[1]).replace(/\d+$/,"")===k&&!s[1].includes("하차전용")&&!s[1].includes("가상"));
+if(!hit.length){const g=new Map();all.forEach(s=>{const b=base(s[1]);if(b.includes(k)&&!s[1].includes("가상")){if(!g.has(b))g.set(b,[]);g.get(b).push(s)}});
+const best=[...g.keys()].sort((a,b)=>a.length-b.length)[0];if(best)hit=g.get(best)}
+if(!hit.length)return null;
+return {name:hit[0][1].replace(/\s*\([^)]*\)\s*$/,"").replace(/\d+$/,"")||hit[0][1],ids:hit.slice(0,8).map(s=>s[0])}}
+function chatAdd(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=(cls==="bot"?`<div class="who"><img src="assets/pins/bus.svg" alt="">빵버스 기사님</div>`:"")+html;$("chatLog").append(d);$("chatLog").scrollTop=$("chatLog").scrollHeight;return d}
+function chatHeard(st){const t=[];
+if(st.from)t.push("출발: "+(st.fromName||st.from));if(st.shop!=null)t.push("빵집: "+SH[st.shop].n);if(st.bread)t.push("빵: "+st.bread[0]);
+if(st.taste!=null)t.push("맛: "+TASTE[st.taste]);if(st.area!=null)t.push("지역: "+AREAS[st.area][0]);(st.tags||[]).forEach(x=>t.push("#"+x));
+if(st.nowait)t.push("줄 서기 싫음");if(st.course)t.push("코스");if(st.openrun)t.push("오픈런");if(st.rain)t.push("덜 걷기");if(st.time)t.push({now:"지금",evening:"퇴근길 18:30",morning:"아침",late:"늦게까지"}[st.time]);
+if(st.day!=null)t.push(DAY[st.day]+"요일");
+return t.length?`<div class="heard">${t.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+/* 조건에 맞는 빵집 고르기 */
+function chatPick(st){
+const day=st.day??new Date().getDay();
+return SH.map((s,i)=>({s,i})).filter(({s,i})=>{
+if(st.shop!=null)return i===st.shop;
+if(st.bread&&!st.bread[1].some(w=>s.b.includes(w)))return false;
+if(st.taste!=null&&s.f!==st.taste)return false;
+if(st.area!=null&&s.a!==st.area)return false;
+const tg=CHAT_TAG[s.n]||"";
+if(st.tags&&!st.tags.every(t=>tg.includes(t)))return false;
+if(st.nowait&&(tg.includes("웨이팅")||(INFO[s.n]||{}).run==="추천"))return false;
+if(st.openrun&&(INFO[s.n]||{}).run!=="추천")return false;
+if(st.day!=null&&isOff(s.h,day))return false;
+if(st.time==="morning"&&!(s.h&&mins(s.h.o)<=540))return false;
+if(st.time==="late"&&!(s.h&&mins(s.h.c)>=1260))return false;
+return true})}
+const chatLink=(s,i)=>`<a href="#map" data-i="${i}">${esc(s.n)}</a>`;
+function chatWire(el){el.querySelectorAll("a[data-i]").forEach(a=>a.onclick=()=>{sel=+a.dataset.i;mapF=0});
+el.querySelectorAll("button[data-q]").forEach(b=>b.onclick=()=>chatAsk(b.dataset.q));
+el.querySelectorAll("button[data-gps]").forEach(b=>b.onclick=chatGps)}
+const chatFromChips=()=>`<div class="chips">${CHAT_START.map(([n,q])=>`<button type="button" data-q="${q}에서 출발">${n}</button>`).join("")}<button type="button" data-gps="1">📍 내 위치</button></div>`;
+function chatGps(){const b=chatAdd("bot",`<p>내 위치를 확인하는 중이에요…</p>`);
+if(!navigator.geolocation){b.innerHTML+=`<p>이 브라우저는 위치 찾기를 지원하지 않아요. 정류장 이름을 말해 주세요.</p>`;return}
+navigator.geolocation.getCurrentPosition(async pos=>{try{const all=await busStationsLoad(),la=pos.coords.latitude,lo=pos.coords.longitude;
+const near=all.map(s=>[s,Math.hypot((s[2]-la)*111000,(s[3]-lo)*93000)]).filter(x=>x[1]<350).sort((a,b)=>a[1]-b[1]).slice(0,6);
+if(!near.length){b.innerHTML+=`<p>350m 안에 버스 정류장이 없어요. 정류장 이름을 말해 주세요.</p>`;return}
+b.remove();chatSt.from="__gps";chatSt.fromName=near[0][0][1]+" 주변";chatSt.fromIds=near.map(x=>x[0][0]);chatAnswer(chatAdd("bot",""))}catch(e){b.innerHTML+=`<p>정류장 목록을 불러오지 못했어요.</p>`}},
+()=>{b.innerHTML+=`<p>위치를 확인하지 못했어요. 정류장 이름을 말해 주세요.</p>`},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+async function chatAsk(text){
+text=String(text||"").trim();if(!text)return;$("chatQ").value="";
+chatAdd("me",esc(text));
+const o=chatParse(text);
+if(o.reset){chatReset();return}
+const understood=Object.keys(o).length>0;
+if(!understood){chatAdd("bot",`<p>아직 그 말은 잘 몰라요. <b>출발 정류장</b>과 <b>먹고 싶은 빵</b>을 같이 말해 주시면 찾아 드려요.</p><div class="chips"><button type="button" data-q="시청에서 지금 갈 수 있는 달콤한 빵">시청에서 달콤한 빵</button><button type="button" data-q="공항에서 소금빵">공항에서 소금빵</button></div>`);chatWire($("chatLog").lastChild);return}
+/* 새로 말한 조건은 바꾸고, 말하지 않은 조건은 앞 대화 그대로 기억해요 */
+if(o.from&&Object.keys(o).length>1)chatSt={};
+const pickKeys=["shop","bread","taste","area","tags"];
+if(pickKeys.some(k=>k in o))pickKeys.forEach(k=>{if(!(k in o))delete chatSt[k]});
+if(o.from){delete chatSt.fromIds;delete chatSt.fromName}
+Object.assign(chatSt,o);
+chatAnswer(chatAdd("bot",""))}
+async function chatAnswer(box){
+const my=++chatRun,st=chatSt;
+const steps=[["질문 이해",1],["출발 정류장 찾기",0],["실시간 버스 조회",0],["영업시간 확인",0]];
+const draw=(body="")=>{box.innerHTML=`<div class="who"><img src="assets/pins/bus.svg" alt="">빵버스 기사님</div>${chatHeard(st)}<ul class="steps">${steps.map(([t,k])=>`<li class="${k===1?"ok":k===2?"no":""}">${t}</li>`).join("")}</ul>${body}`;chatWire(box);$("chatLog").scrollTop=$("chatLog").scrollHeight};
+let cands=chatPick(st);
+if(!cands.length){steps[1][1]=steps[2][1]=steps[3][1]=2;draw(`<p>조사한 빵집 30곳 중에는 이 조건에 맞는 곳이 없어요. 조건을 하나 줄여서 다시 물어봐 주세요. (예: 빵 종류만 말하기)</p>`);return}
+/* 출발지를 모르면 먼저 물어봐요 */
+if(!st.from){steps[1][1]=steps[2][1]=2;steps[3][1]=1;
+const day=st.day??new Date().getDay(),cur=nowMin();
+const list=cands.slice().sort((a,b)=>openAt(a.s.h,day,cur).rank-openAt(b.s.h,day,cur).rank).slice(0,3);
+draw(`<p>조사한 30곳 중 맞는 곳이 <b>${cands.length}곳</b> 있어요.</p><ol>${list.map(({s,i})=>`<li>${chatLink(s,i)} · ${esc(s.b||"대표 빵 조사 중")}<br><small>${esc(openAt(s.h,day,cur).txt)}</small></li>`).join("")}</ol><p><b>어디서 출발해요?</b> 정류장을 알려 주시면 지금 오는 버스로 갈 수 있는지 확인해 드려요.</p>${chatFromChips()}`);return}
+draw(`<p class="chatnote">정류장을 찾는 중이에요…</p>`);
+try{
+if(!st.fromIds){const f=await chatStation(st.from);if(my!==chatRun)return;
+if(!f){steps[1][1]=2;draw(`<p>'${esc(st.from)}' 정류장을 찾지 못했어요. 정류장 이름을 다시 말해 주세요.</p>${chatFromChips()}`);delete chatSt.from;return}
+st.fromName=f.name;st.fromIds=f.ids}
+steps[1][1]=1;draw(`<p class="chatnote">${esc(st.fromName)}에 오는 버스를 확인하는 중이에요… (몇 초 걸려요)</p>`);
+cands=cands.filter(({s})=>STOP[s.n]);
+const r=await busOptions(st.fromIds,cands.map(({s})=>[s.n,STOP[s.n]]));if(my!==chatRun)return;
+steps[2][1]=1;
+const now=nowMin(),today=new Date().getDay(),day=st.day??today,later=st.time==="evening"&&now<mins(COMMUTE)||day!==today;
+const dep=st.time==="evening"&&now<mins(COMMUTE)?mins(COMMUTE):now;
+const rows=cands.map(({s,i})=>{const o=(r[s.n]||[])[0];if(!o)return null;
+const arr=later?dep+o.ride+walkMin(o.walk):now+(o.live?o.min:0)+o.ride+walkMin(o.walk);return {s,i,o,arr,st:openAt(s.h,day,arr)}}).filter(Boolean)
+.filter((x,_,all)=>!st.rain||x.o.walk<=210||!all.some(y=>y.o.walk<=210))
+.sort((a,b)=>a.st.rank-b.st.rank||(b.o.live-a.o.live)||a.arr-b.arr);
+steps[3][1]=1;
+if(!rows.length){draw(`<p><b>지금 ${esc(st.fromName)}에서 갈아타지 않고 갈 수 있는 곳이 없어요.</b> 막차가 끝났거나 노선이 닿지 않아요. 다른 정류장으로 물어봐 주세요.</p>${chatFromChips()}`);return}
+if(st.course){const ch=courseHTML(r);draw(ch?`<p>${esc(st.fromName)}에서 버스 한 대로 빵집 여러 곳을 들르는 코스예요.</p>${ch}`:`<p>${esc(st.fromName)}에서 같은 버스로 빵집 두 곳 이상 가는 코스가 없어요. 다른 정류장으로 물어봐 주세요.</p>`);return}
+const top=rows.slice(0,3),good=rows.filter(x=>x.st.ok).length;
+const line=x=>{const o=x.o,bus=later?`${hhmm(dep)}쯤 <b>${esc(o.num)}번</b>`:`<b>${esc(o.num)}번</b> ${!o.live?"(오는 시간 정보 없음)":o.min<=1?"곧 와요":o.min+"분 뒤"}`;
+return `<li>${chatLink(x.s,x.i)} · ${esc(x.s.b||"대표 빵 조사 중")}<br><small>🚌 ${bus} → 약 ${o.ride}분 타고 <b>${esc(o.to)}</b>에서 내려 걸어서 ${walkMin(o.walk)}분 → <b>${hhmm(x.arr)} 도착</b><br>${esc(x.st.txt)}${runHint(x.s,x.o)}</small></li>`};
+const lead=top[0].st.rank===1&&!top[0].st.ok?`${esc(st.fromName)}에서 갈 수 있는 곳을 골랐어요. <b>영업시간은 확인 중이거나 아직 문 열기 전이니</b> 가기 전에 지도에서 확인해 주세요.`:top[0].st.ok?(st.shop!=null?`${esc(st.fromName)}에서 ${esc(top[0].s.n)}까지 이렇게 가요.`:`${esc(st.fromName)}에서 갈아타지 않고 갈 수 있는 곳이 <b>${rows.length}곳</b>이에요. ${good>3?"그중 ":""}빨리 도착하는 곳부터 골랐어요.`)
+:`${esc(st.fromName)}에서 버스로 갈 수는 있는데, <b>도착할 때 문을 연 곳이 없어요.</b> 다른 시간이나 조건으로 물어봐 주세요.`;
+draw(`<p>${lead}</p><ol>${top.map(line).join("")}</ol><p class="chatnote">${later?`${hhmm(dep)} 출발 기준으로 계산했어요. 버스 시간표는 그때 다시 확인해 주세요.`:`${hhmm(now)} 실시간 버스 기준이에요.`} 타는 시간은 노선 거리로 계산한 대략값이고, 갈아타는 길은 계산하지 않아요. 빵집 이름을 누르면 지도에서 볼 수 있어요.</p>`)}
+catch(e){if(my===chatRun)draw(`<p>버스 정보를 불러오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.</p>`)}}
+function chatReset(){chatSt={};chatRun++;$("chatLog").innerHTML="";
+chatAdd("bot",`<p>안녕하세요, 빵버스 기사님이에요! 🚌 <b>어디서 출발하는지</b>, <b>어떤 빵이 먹고 싶은지</b> 말해 주세요. 지금 오는 버스로 갈 수 있는 빵집을 찾아 드릴게요.</p>`)}
+function wireChat(){if(!$("chatForm"))return;
+$("chatForm").onsubmit=e=>{e.preventDefault();chatAsk($("chatQ").value)};
+$("chatReset").onclick=chatReset;
+const tries=["시청에서 지금 갈 수 있는 달콤한 빵","공항에서 소금빵","터미널에서 빵지순례 코스","비 오는 날 동문시장에서 가까운 빵집","퇴근길 노형오거리에서 크림빵","서귀포 선물용 빵집"];
+$("chatTry").innerHTML=tries.map(t=>`<button type="button" data-q="${t}">${t}</button>`).join("");
+$("chatTry").querySelectorAll("button").forEach(b=>b.onclick=()=>chatAsk(b.dataset.q));
+chatReset()}
+
+/* 가기 전 체크리스트에 쓰는 빵집 정보 (메뉴·브레이크타임·오픈런 등). 조사 결과로 채워요 */
+const INFO={};
+/* 조사 결과 (검색 정보 · 확인 전). 사용자가 확인한 곳은 chk:1 */
+const RES={"동글베이커리":{"h":{"o":"10:00","c":"21:00","off":[3],"v":1,"ot":"수요일"},"m":[["딸기크림 샌드(베이글)",9900],["통멜론우유크림 샌드",10900],["블루베리치즈케이크 샌드",9000],["제주말차가나슈베이글",9700],["쫀득빵",null]],"rw":"웨이팅/품절 관련 자료를 찾지 못함","note":"주소: 제주시 동문로2길 10, 1층 제4호(일도일동), 동문시장 8-1번 게이트 쪽. 후기상 메뉴는 샌드베이글과 쫀득빵 두 가지(흑임자·과일 샌드베이글 언급). 2026년 7월 마감 채용공고에 '6월 중순 오픈예정'이 있어 2026년 6월경 문을 연 새 가게로 보임. 다이닝코드 평점 표본 3건뿐. 쫀득빵 가격은 찾지 못함. 전화 064-722-4389.","c":"중간","src":["https://www.diningcode.com/profile.php?rid=yGUY8bE0ofDX (검색 스니펫, 페이지 직접 열람 실패)","https://m.foodnjob.com/recruit/view.php?idx=727197 (2026년 채용공고)","https://www.114.co.kr/search/detail?comp_id=29728515&comp_tp_cd=TEL&upjong_cd=550907"]},"빵귿":{"h":{"o":"10:30","c":"19:00","off":[0],"v":1,"ot":"일요일"},"m":[["소금빵",2700],["애플뵈르",4300],["치아바타",3500],["크로와상",3800],["보늬밤바게트",4600]],"run":"추천","rw":"여러 소개 글에서 '오픈 때 보통 줄이 있고 늦게 가면 품절'이라고 함","bk":"소금빵 11:00, 13:00~14:00, 15:00 (발효 상태에 따라 변동, 비짓제주 기준)","seat":"포장만","note":"정확한 주소: 제주시 구남동6길 45-1 1층(지번 이도이동 2026-18). 비짓제주·트립메이트·폴레가 같은 주소. 옛 자료에는 이도2동 주소가 있음. 영업시간 출처가 엇갈림: 트립메이트(2026-03-30 수정)·제주비건지도는 10:30~19:00 일요일 휴무(비건지도는 설 당일도 휴무), 비짓제주는 11시 오픈, 식신(2021)은 11:00~19:00, 데이트립은 일·월 휴무. 매장이 좁고 매장 식사 불가. 프랑스 AOP 버터 사용. 전화 064-757-0392.","c":"중간","src":["https://place.tripmate.co.kr/ko/detail.php?contentId=2904892&contentTypeId=39 (2026-03-30 수정)","https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000012553","https://polle.com/place/43C02D/%EB%B9%B5%EA%B7%BF","http://www.jejuvegan.com/vegan_map/70 (검색 스니펫)"]},"픽업 카페":{"h":{"o":"10:00","c":"20:00","off":[],"v":1,"ot":"연중무휴"},"m":[["명란마요 소금빵",4000],["소금빵",3000],["매콤명란 소금빵",4500],["명란마요 바게트",6800],["구좌 당근 샌드위치",4800]],"run":"추천","rw":"후기에 '8시 반 오픈런 했는데도 1시간 가까이 웨이팅', 가게 밖 줄 등 대기 이야기가 많음(평일 오후엔 대기 없었다는 후기도 있음)","bk":"13:00, 15:00 (남성로 시절 후기 1건, 이전 뒤에는 확인 안 됨)","note":"이전함: 남성로 167에서 오현길 88 1층(삼도이동, 동문시장 근처)으로 옮김. 블로그 글에 12월 5일 이전이라고 나오며, 날짜로 보아 2026년 12월로 추정(연도는 확인 필요). 폴레·테이블링은 아직 옛 주소(남성로 167). 이전 전 영업시간은 11:00~18:00 또는 8~8시반 오픈 후기 등 엇갈림. 10:00~20:00은 다이닝코드의 최근 일정표 기준. '정기휴무 없음'은 블로그 1건. 캐치테이블로 원격 줄서기 가능. 가게가 작아 포장 위주. 주차 어려움. 1인 구매 제한 후기 있음. '대파 소금빵'은 메뉴에서 찾지 못함(대신 당근소금빵·마라소금빵 등이 있음).","c":"중간","src":["https://www.diningcode.com/profile.php?rid=H2mm1ZBv1U2f (2026년 12월 일정표 및 12/10 블로그)","https://polle.com/place/1P1ES9/%ED%94%BD%EC%97%85%20%EC%B9%B4%ED%8E%98","https://www.tabling.co.kr/place/67a19c64fb544fef682c1a3c (검색 스니펫, 옛 주소)"]},"베이커리 우빵":{"h":{"o":"08:00","c":"19:00","off":[1],"v":1,"ot":"월요일"},"m":[["제주 지슬 치아바타",4200],["에그타르트",4000],["소금빵",2500],["잠봉뵈르",8500],["명란 버터 바게트",6300]],"run":"여유","rw":"2026년 후기: 평일 16시쯤 줄 없음, 예약 불필요(인기 에그타르트는 오후에 몇 개 안 남음)","seat":"있음","note":"주소 제주시 동고산로 34 1층(이도이동 1136-1), 제주시청 위 고산동산. 에그타르트는 1인 3개 제한. 버터식빵은 13시 이후에만 썰어 줌. 테이블 약 4개(2인석 위주). 전용 주차장 없음, 골목이 좁음. 폴레의 옛 가격(지슬 치아바타 3,800원)은 2021~22년 자료. 전화 0507-1387-8195.","c":"중간","src":["https://www.diningcode.com/profile.php?rid=EuuUF8wXgsuX (2025-12, 2026 리뷰 포함)","https://polle.com/place/2h9Tre/%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EC%9A%B0%EB%B9%B5 (2021~22 리뷰)"]},"세빵스":{"rw":"정보 없음","note":"웹 검색으로 상세 정보를 거의 찾지 못함. 다이닝코드의 '제주 깜빠뉴', '제주 잠봉뵈르' 목록에 '세빵스 (제주시)'로 이름만 나옴. 깜빠뉴·잠봉뵈르를 파는 빵집으로 보이나 확인 안 됨. 진동로 72 주소, 영업 여부, 영업시간 모두 미확인. 네이버/카카오맵 직접 확인 필요.","c":"낮음","src":["https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC+%EA%B9%9C%EB%B9%A0%EB%89%B4 (검색 스니펫)","https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC+%EC%9E%A0%EB%B4%89%EB%B5%88%EB%A5%B4 (검색 스니펫)"]},"아우어 베이커리":{"h":{"o":"08:00","c":"21:00","off":null,"v":1},"m":[["더티초코",5800],["빨미까레",5500]],"run":"보통","rw":"오픈 직후 '웨이팅 지옥' 후기가 있었으나 매장이 넓어 대기가 없다는 후기도 있음. 제주점의 최근 대기 정보는 부족함","note":"아우어베이커리 제주시점. 주소 제주시 연삼로 386-1 1층(이도이동 1024-3, 이도광장 공영주차장 옆). 2026년 6월 26일 오픈한 체인 지점. 영업시간 출처가 엇갈림: 다이닝코드는 평일 08:00~21:00(L.O. 20:30), 주말 09:00~20:00(L.O. 19:30). 2026년 6월 오픈 공지는 평일 08:00~22:00, 주말 09:00~22:00. open/close 칸은 다이닝코드 평일값이며 주말은 09:00 오픈. 공휴일 10시 오픈 후기도 있음. 가격은 후기 기준. 지하주차장(협소)과 옆 무료주차장 있음. 전화 0507-1344-9833.","c":"낮음","src":["https://www.diningcode.com/profile.php?rid=xBoLfWvyiPxK (검색 스니펫, 페이지 직접 열람 실패)","https://www.threads.com/@south_sagae_jeju/post/DZ_3Zrrk2Ls (2026-06-24 오픈 공지)"]},"진진제과":{"h":{"o":"10:00","c":"20:00","off":null,"v":1},"m":[["진진모스(맘모스)",5700],["꼬마앙버터",3000],["순우유궁뎅이",3500],["딸기우유궁뎅이",3600],["야끼소바빵",3800]],"rw":"웨이팅/품절 관련 자료를 찾지 못함","note":"주소 제주시 신설로4길 4 1층(폴레는 '아라이동'으로 분류). 다이닝코드 표기는 매일 10:00~20:00이지만, 한 방문 후기는 문이 잠겨 있었고 오픈이 11시로 적혀 있었다고 함. 정기휴무 정보 없음. 대표 메뉴로 맘모스·진진빵·궁뎅이빵이 소개되며 메뉴는 매일 조금씩 바뀌어 인스타그램에 공지된다고 함. '모찌빵'은 자료에서 찾지 못함. 매장 식사 가능하다는 리뷰 1건, 주차 가능·택배 주문 가능 언급. 폴레 가격은 날짜 미상. 전화 064-723-7655.","c":"낮음","src":["https://polle.com/place/4hBpdT/%EC%A7%84%EC%A7%84%EC%A0%9C%EA%B3%BC","https://www.diningcode.com/profile.php?rid=Mfm8BC4fDghi (검색 스니펫, 페이지 직접 열람 실패)","https://kr.trip.com/moments/detail/jeju-island-297-126923400/ (검색 스니펫)"]},"포부":{"h":{"o":"11:00","c":"17:00","off":[2,3],"v":1,"ot":"화요일, 수요일"},"m":[["꿀호박 포카치아",5800],["플레인 포카치아",3000],["허니 크림치즈 포카치아",6000],["밤팥 포카치아",5500],["잠봉 포카치아 샌드위치",12000]],"run":"보통","rw":"블로그(11~12월): 주말 11시 25분에 마지막 자리, 11시 5분 도착하니 곧 만석이 됨. 오픈 직후 자리가 빨리 참","seat":"있음","note":"포부(FOBU), 이탈리아식 포카치아 전문점이며 브런치·파스타도 판매. 주소 제주시 신설로9길 12-3(지번 이도이동 1961-4, 블로그엔 1039-3로 다르게 적힌 곳도 있음). 라스트오더 16:00. 2인석 위주, 테이블 약 5개라 4인 이하 추천. 맞은편 무료 공영주차장 이용. 팝업 기간에는 오픈 전 줄이 있었음(종료). 전화 0507-1434-9207.","c":"중간","src":["https://www.diningcode.com/profile.php?rid=tE7DT7djhLjb (2026년 12월 일정표, 11~12월 블로그)","https://www.threads.com/@jeju_source/post/DN4LiLEEuTy"]},"아베베 베이커리":{"h":{"o":"09:30","c":"20:30","off":[],"v":1,"ot":"연중무휴"},"m":[["우도 땅콩 크림 도너츠",3300],["영실 목장 순수 우유 크림빵",3900],["우도 땅콩 맘모스빵",6800],["조천 오메기 품은 단팥빵",3500],["산방산 고구마 크림 도너츠",3700]],"run":"여유","rw":"토요일 19시에도 대기 없었다는 후기. 다만 인기 메뉴(우도 땅콩 크림 도너츠)는 저녁에 품절된 적 있음","seat":"포장만","note":"주소 제주시 동문로6길 4 1층, 동문시장 12번 게이트 옆. 영업시간 출처가 엇갈림: 케이트립팁스(2026-11-03 갱신)는 09:30~20:30, 다른 안내 사이트들은 10:00~21:00(L.O. 20:30). 포장 전문, 주차 불가. 제주공항 도착층에도 매장이 있다는 언급 있음. 가격은 폴레 기준(날짜 미상). 전화 0507-1414-0750.","c":"중간","src":["https://www.ktriptips.com/kor/food/2899545 (2026-11-03 갱신)","https://polle.com/place/1PM3HF/%EC%95%84%EB%B2%A0%EB%B2%A0%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC","https://info.koreacharts.com/tour/2899545/contents.html (검색 스니펫)"]},"스콘가게 끌림":{"h":{"o":"10:30","c":"19:00","off":[],"v":1,"ot":"연중무휴 (임시휴무는 인스타그램 공지)"},"m":[["클래식 스콘(소금/설탕)",3800],["파마산 체다치즈 스콘",3800],["초콜릿 스콘",3800],["애플 크럼블 스콘",3800],["에그타르트",3600]],"run":"보통","rw":"오픈런 줄 이야기는 없지만 '오후 2~3시면 스콘 대부분 품절'이라는 안내가 있어 오전 방문이 좋음","note":"주소 제주시 지석9길 35-1 1층, 삼양해수욕장 근처. 가게 앞 무료 공영주차장. 영업시간 출처가 엇갈림: 다이닝코드·비짓제주 10:30~19:00, 블로그 10:00~19:00, 제주패스 12:00~19:00, 옛 자료(위세브)는 월요일 휴무. 당일 반죽·당일 소진. 폴레 메뉴 가격은 리뷰가 '5년 전'이라 오래된 자료일 수 있음. 전화 0507-1363-7155.","c":"중간","src":["https://www.diningcode.com/profile.php?rid=R9sgJqvfTSi7 (검색 스니펫)","https://restaurant.jejupass.com/web/restaurants/1584 (검색 스니펫)","https://cafe.jejupass.com/web/cafe/32","https://polle.com/place/3t7yWa/%EC%8A%A4%EC%BD%98%EA%B0%80%EA%B2%8C%20%EB%81%8C%EB%A6%BC"]},"백한철꽈배기식빵":{"h":{"o":"07:30","c":"15:00","off":[2],"v":1,"ot":"화요일"},"m":[["대파꽈배기",1500],["찹쌀꽈배기",1000],["씨앗팥도넛",1500],["식빵",8000],["핫도그",1500]],"run":"추천","rw":"기사에 '이른 시간부터 웨이팅'이 있다고 나오고, 오후 3시 넘어 가면 남은 것만 살 수 있고 스페셜 메뉴는 일찍 솔드아웃됐다는 후기가 있음","bk":"식빵은 10시 이후 판매(2024년 기사)","seat":"포장만","note":"라스트오더 14:30(Daum 기사, 2025년 5월 추정). 화요일 휴무는 2024년 5월 기사와 오래된 식신 리뷰에만 나옴. 식신의 옛 정보는 06:30 오픈이라 시간이 다름. 주차 불가. 방문 전에 네이버에서 휴무를 확인하라는 후기가 있음. 메뉴 가격은 polle에서 가져왔고 날짜 미상.","c":"중간","src":["https://v.daum.net/v/XKrNbfrRZZ?f=m (2025-05 추정)","https://www.ardentnews.co.kr/news/articleView.html?idxno=3206 (2024-05-05)","https://polle.com/place/3o1hXD (리뷰 1개월~1년 전)","https://www.siksinhot.com/P/1481753 (검색 스니펫만, 약 4년 전)"]},"수와래베이커리":{"h":{"o":"10:00","c":"17:00","off":[1,2],"v":1,"ot":"월요일, 화요일"},"m":[["바게트",3900],["소금빵",2200],["앙버터 바게트",5000],["크루아상",3800],["잠봉뵈르",8500]],"run":"추천","rw":"소량 생산이라 품절이 빠름. 11시 반에 갔더니 주요 빵이 이미 솔드아웃이었다는 후기가 있고, 소진 시 조기 마감함","seat":"포장만","note":"출처끼리 다름: 여러 정보 사이트와 블로그는 10:00-17:00, 월·화 휴무라고 하지만, ktriptips(2026-11-09 갱신)는 08:00-17:00, 수·목 휴무라고 함. 꼭 확인 필요(인스타 @suwaraebakery, 064-805-0006). 대표메뉴를 소금빵으로 소개하는 곳도 있음. 주차 어려움. 가격은 polle 기준이고 날짜 미상.","c":"낮음","src":["https://www.ktriptips.com/kor/food/2873724 (2026-11-09 갱신)","https://polle.com/place/3gzd7j (리뷰 3개월~3년 전)","https://www.diningcode.com/profile.php?rid=UzTAywFtAXJg (검색 스니펫)","https://bricksjeju.com/entry/수와래 (검색 스니펫)"]},"아왜낭목제빵소":{"h":{"o":"07:00","c":"18:00","off":[3],"v":1,"ot":"수요일"},"m":[["플레인 소금빵",3000],["제주 마농바게뜨",6000],["바질 까망베르빵",5000],["제주목장우유 치즈퐁듀빵",6000],["즉석 소금빵 앙버터",5000]],"run":"추천","rw":"올레 7코스 종점이라 아침 일찍 올레꾼이 몰려 빵이 금방 동남. 평일 12시에 갔더니 남은 빵이 거의 없었다는 후기가 있음","note":"영업시간·휴무는 2024년 5월 기사(같은 글의 재게시 포함)에만 나와서 오래된 정보임. 최신 정보는 확인하지 못함. 간이주차 가능. 가격은 polle 기준이고 날짜 미상.","c":"낮음","src":["https://www.ardentnews.co.kr/news/articleView.html?idxno=3206 (2024-05-05)","https://polle.com/place/1g7N7E (리뷰 17일~10개월 전)"]},"소소림":{"h":{"o":"11:00","c":"19:00","off":null,"v":1},"m":[["쌀 소금빵",3500],["쌀 소금베이글",3500]],"note":"쌀디저트 주택카페('작고작은숲'). 국내산 쌀가루를 씀. 가격은 '3,500원~'(당근 프로필). 당근 프로필 데이터로는 화~토 11:00-19:00, 일 10:00-17:00이고 월요일은 목록에 없음(월요일 휴무로 보이지만 명시 안 됨). 자료가 2023년 무렵일 수 있음. 연말연시 임시휴무 공지 이력이 있음. 인스타 sosorim_jeju. 대전에도 같은 이름의 가게가 있으니 혼동 주의. 페이지를 직접 열지 못하고 검색 스니펫으로만 확인함.","c":"낮음","src":["https://www.daangn.com/kr/local-profile/소소림-xhsfj5uj1k5z/ (검색 스니펫, 직접 접속 403)","https://www.siksinhot.com/P/1712756 (검색 스니펫)"]},"남양당":{"h":{"o":"05:00","c":"22:00","off":[],"v":1,"ot":"연중무휴","br":"없음"},"m":[["쌀쑥찐빵",800],["보리빵",1000],["찐빵",700],["찹쌀떡",800]],"run":"여유","rw":"오후 3시쯤 가도 수량이 넉넉해서 완판 걱정은 없다는 블로그 후기가 있음","note":"테이블링과 다이닝코드 모두 매일 05:00-22:00, 브레이크타임 없음, 정기휴무 없음. 블로그에 '공식 휴무일 없음'이라고 나오지만 추석 등 명절에는 쉰 적이 있음. 주문하면 사장님이 직접 덜어 줌. 포장 위주(좌석 정보 없음). 주차 가능. 전화 064-767-2706.","c":"중간","src":["https://www.tabling.co.kr/place/677cc89566de5f069877313a","https://www.diningcode.com/profile.php?rid=956knlV85ju8 (리뷰 2025-08 등)","https://polle.com/place/3ByEjy (리뷰 1개월 전)"]},"보래드베이커스":{"h":{"o":"08:00","c":"19:00","off":[],"v":1,"ot":"연중무휴"},"m":[["플레인 크로아상",5600],["플레인 스콘",4800],["앙버터 스콘",5400],["두바이 스콘",6500],["두바이 크로와상",9400]],"run":"여유","rw":"품절 언급이 거의 없고, 아침 시간에도 붐비지 않는다는 2026년 리뷰가 있음","seat":"있음","note":"호텔 서귀피안 1층의 오션뷰 베이커리 카페. 서귀피안 공식 페이지(2026-12-05 갱신)는 매일 08:00-19:00, 라스트오더 18:20. 다른 곳은 시간이 다름: ktriptips(2026-12-01) 08:00-18:00, wanderlog 08:00-20:00, 2024년 기사 08:00-21:00. 당일 생산·당일 판매. 창가 좌석과 야외 테라스 있음. 가격은 다이닝코드 스니펫과 공식 페이지 기준.","c":"중간","src":["https://seogwipean.com/boraedbakers/ (2026-12-05 갱신)","https://www.ktriptips.com/kor/food/2839730 (2026-12-01 갱신)","https://wanderlog.com/place/details/2379825 (리뷰 2026)","https://www.diningcode.com/profile.php?rid=rMNGuNahc2Fg (검색 스니펫)"]},"봉주르마담":{"h":{"o":"10:00","c":"18:00","off":[2,3],"v":1,"ot":"화요일, 수요일"},"m":[["뺑스위스",5500],["크로아상",3500],["버터프레즐",4000],["까눌레",3000],["밀푀유 앙버터",null]],"run":"추천","rw":"'빵 소진 시 마감'이라고 안내되어 있고, 인기가 많아 일찍 소진된다는 후기가 많음. 오전 방문을 추천함","seat":"있음","note":"뺑오쇼콜라는 찾은 자료에서 확인되지 않음. 대표메뉴로는 뺑스위스가 소개됨. 시간이 서로 다름: ktriptips(2026-11-11 갱신)와 블로그 후기는 10:00-18:00, 화·수 휴무라고 하지만, 다른 자료(2025-07 수정)와 travelbada(2025-11)는 09:00-21:00, 연중무휴라고 함. 좌석은 '테이블 서너 개'(travelbada)라는 글과 '테이크아웃 전문'(polle)이라는 글이 엇갈림. 전화 0507-1440-2900.","c":"낮음","src":["https://www.ktriptips.com/kor/food/2871913 (2026-11-11 갱신)","https://travelbada.com/entry/서귀포의-작은-프랑스-봉쥬르-마담-빵집-정보-추천-장소 (2025-11-02)","https://polle.com/place/3N3ceX","https://www.diningcode.com/profile.php?rid=XbtCnw7hnrWP (검색 스니펫)"]},"시스터 필드":{"h":{"o":"09:00","c":"18:00","off":null,"v":1},"m":[["크루아상",4000],["바게트",4500],["브라우니",4500]],"run":"추천","rw":"빵이 소진되면 일찍 문을 닫고, '일찍 안 가면 빵이 없다'는 후기가 있음","bk":"크루아상 09:00, 바게트·브리오슈 10:00경","seat":"포장만","note":"휴무가 출처마다 다름: 연중무휴라는 곳, 화요일 휴무라는 곳, 공휴일 휴무(autoreserve)라는 곳이 있음. 매장 문 앞에 종류별 빵 나오는 시간이 붙어 있음. polle에 '매장식사불가'로 표시됨. 주차 가능. 전화 064-739-2225.","c":"중간","src":["https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000008376 (메타데이터 2026-09 추정)","https://polle.com/place/41cvBH (리뷰 1개월~1년 전)","https://www.tel-co.net/cafe/spot/800","https://autoreserve.com/en/restaurants/xRexdpTdab1MYMoHVbeg (검색 스니펫)"]},"도도베이커리":{"h":{"o":"09:00","c":"20:30","off":[0],"v":1,"ot":"일요일","br":"없음"},"m":[["밤식빵",6000],["현무암빵",5500],["프람",5500],["크림치즈프람",6000],["크림치즈마늘바게트",4500]],"run":"보통","rw":"오전 품절 언급은 없지만, 저녁 7시 50분에 갔더니 빵이 거의 소진됐다는 후기(2024-06)가 있음","note":"테이블링과 다이닝코드 모두 월~토 09:00-20:30, 일요일 휴무. 당근 프로필은 10:00 오픈이라 다름. 저녁 7시 이후 할인이 있다는 후기가 있으나 내용이 잘려서 확인 안 됨. 현무암빵은 쌀가루·오징어먹물 반죽에 크림치즈가 들어감. 밤식빵은 당일에 먹는 게 가장 맛있다는 후기가 있음. 전화 010-4166-6389(레드테이블).","c":"중간","src":["https://www.tabling.co.kr/place/677cd56c66de5f06988f2fd3","https://www.diningcode.com/profile.php?rid=tuCc790as3Gi (블로그 2024)","https://www.daangn.com/kr/local-profile/도도베이커리-mi1btxovbddw/ (검색 스니펫)"]},"다미안":{"h":{"o":"09:00","c":"20:00","off":null,"v":1},"m":[["단팥빵",null],["크림단팥빵",null],["왕찹쌀꽈배기",null],["소보로",null]],"note":"정보가 매우 부족함. 순위닷 자료(약 4년 전)는 '다미안 베이커리 제주점, 법환동 1275, 매일 09:00-20:00, 064-739-8808'. 이 지번이 이어도로 905와 같은 곳인지는 확인 못함. 서귀포 이마트 1층에도 지점이 있었다는 기록이 있음(체인일 수 있음). 찹쌀 쑥꽈배기는 확인되지 않음(왕찹쌀꽈배기만 언급됨). 다이닝코드는 평점 3.9(3명)이고 영업 상태 표시가 매번 달라서 현재 영업 여부를 꼭 확인해야 함. 한 후기에 '오전인데도 빵이 몇 개 안 남았다'는 말이 있음. Visit Jeju의 '데미안'은 한경면 돈까스집이라 다른 곳임.","c":"낮음","src":["http://www.soonwidot.co.kr/rank/list.php?id=12686 (약 4년 전)","https://www.diningcode.com/list.dc?query=제주+서귀포시+법환동+빵 (검색 스니펫)"]},"RNR":{"h":{"o":"10:00","c":"17:00","off":[1,2,3],"v":1,"ot":"월요일, 화요일, 수요일"},"m":[["감귤잠봉뵈르",8800],["잠봉뵈르",8500],["바게트",4500],["소금빵",2800],["크로와상샌드위치",6800]],"run":"추천","rw":"오픈런 손님이 많고 줄이 길며 빵이 빨리 소진된다는 후기 다수(영업 15분 전 도착해 1등이었다는 후기도 있음)","bk":"10:30경부터 순차 출고, 소금빵 11:00경, 잠봉뵈르 등은 12:00 이후(후기 기준)","seat":"있음","note":"주소 제주시 한림읍 협재1길 29 1층(협재해수욕장 근처). 전화 0507-1387-0280. 테이블 3개뿐이라 대기가 있을 수 있음. 감귤잠봉뵈르는 주문 후 30~40분 걸린다는 후기. 가게 앞 주차장과 골목이 좁아 맞은편/대로변 공영주차장 권장. 영업시간·휴무(월화수)는 작성일이 불분명한 블로그·다이닝코드 정보이고, 메뉴 가격도 1~2년 전 후기 기준이라 최신 확인 필요.","c":"중간","src":["https://polle.com/place/4V0PrI/RNR (리뷰 18일 전~2년 전 혼재, 절대 날짜 없음)","https://www.wkorea.com/2023/04/06/%EB%B9%B5%EB%8D%95-%EC%A3%BC%EB%AA%A9-%EC%A0%9C%EC%A3%BC-%EC%8B%A0%EC%83%81-%EB%B9%B5-%EB%A7%9B%EC%A7%91-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8 (2023)","https://www.diningcode.com/profile.php?rid=BuD7k7V0qFh2 (검색 스니펫, 날짜 불명)"]},"보엠":{"m":[["토마토 에멘탈",null],["피칸 스콘",null],["그린올리브 사워도우",8800],["슈톨렌(시즌)",null],["버터·팥 프레첼",null]],"run":"보통","rw":"천연발효빵을 당일 소량만 만들어 원하는 빵은 시간 맞춰 가라는 안내·일찍 품절된다는 후기가 있으나 오픈런 언급은 없음","bk":"스콘 10:00경(약 6년 전 후기)","seat":"포장만","note":"주소 제주시 원노형로 102 한화아파트 상가동 1층(103호). 전화 064-711-9990. 마감시간 출처 충돌: 식신(약 2018년) 매일 10:00-19:00·일요일 휴무 / Wanderlog(구글, 리뷰 2017~2020) 월~토 10:00-20:00·일요일 휴무 / 비짓제주 일·월 정기휴무. 매장이 작아 밖에서 대기하는 경우 있다는 후기(7년 전). 택배 주문 가능 후기. 제주 녹차 우유잼 인기(비짓제주). 2025~2026년 후기를 찾지 못해 현재 영업 여부·시간 확인 필요.","c":"낮음","src":["https://polle.com/place/39hhJY/%EB%B3%B4%EC%97%A0 (리뷰 1~7년 전)","https://wanderlog.com/place/details/7843032 (구글 리뷰 2017~2020)","https://m.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000021118 (2016 등록)","https://www.siksinhot.com/theme/magazine/1833 (검색 스니펫, 약 2018년)"]},"겹겹의 의도":{"h":{"o":"11:00","c":"19:00","off":[1,2],"v":1,"ot":"월요일, 화요일"},"m":[["아몬드 크라상",4700],["크라상",3800],["초코바게트",4800],["겹겹의 앙버터",4500],["에그타르트",3800]],"run":"보통","rw":"일부 메뉴가 일찍 품절될 수 있다는 안내는 있으나 줄·오픈런 언급은 찾지 못함","seat":"있음","note":"주소 제주시 노형5길 11 1층. 전화 064-763-0990. 주차 가능(비짓제주·폴레 태그). 반려동물 동반 가능(비짓제주). 한 블로그 인용에는 화·수 휴무로 적혀 있어 불일치. 서귀포에 같은 이름 매장(홍중로27번길 4)이 별도로 있음(평일 10:00-20:00, 월 휴무로 소개) - 혼동 주의. 메뉴 가격은 4~8년 전 폴레 리뷰 기준이라 현재와 다를 가능성 큼(NOL 페이지는 크루아상 3,500원으로 표기).","c":"중간","src":["https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000008377 (2019 등록)","https://tour.yanolja.com/content/restaurants/efe13449-f3fa-404e-9090-93d432b14e53 (날짜 불명)","https://polle.com/place/3bG2Ag/%EA%B2%B9%EA%B2%B9%EC%9D%98%20%EC%9D%98%EB%8F%84 (리뷰 4~8년 전)"]},"무드":{"m":[["명란마요소금빵",null],["앙버터",null]],"note":"정보가 매우 부족함. 틱톡 게시물에 '무드, 제주시 제성1길 25 1층' 소금빵집으로 소개됨. 다이닝코드에는 '무드 (제주공항근처)'로 등록, 명란마요소금빵이 BEST로 언급되고 무료주차·예약·테이크아웃 태그. 주의: 제성1길은 도로명주소 DB상 도두이동(제성1길 30)으로 나와 '연동'이 아닐 수 있음 - 동네 확인 필요. moodjeju.com(무드 제주 본점, 남성로 89 2F)이라는 사이트가 검색되나 같은 가게인지 확인 못 함. 다이닝코드 스냅샷에 '영업 종료' 표시가 있었으나 크롤링 시점의 당일 영업 종료인지 폐업인지 불명.","c":"낮음","src":["https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC%EA%B3%B5%ED%95%AD%EA%B7%BC%EC%B2%98+%EB%B9%B5%EC%A7%91 (검색 스니펫)","https://www.tiktok.com/discover/best-salt-bread-jeju (검색 스니펫)","https://dorojuso.kr/5011012800111580000000001/ (제성1길 = 도두이동 참고)"]},"베이커리 온유":{"h":{"o":"09:00","c":"21:00","off":null,"v":1},"m":[["온유맘모스",7900],["감자다이어트",5500],["제주마농바게뜨",5900],["카야치앙버터",5500],["애월아빠들에그타르트",3900]],"seat":"있음","note":"주소 제주시 우정로 80(외도일동). 전화 0507-1377-4240. 건물 뒤 전용 주차장, 매장 내 좌석 있음(당근 프로필). 1979년부터 빵을 만든 제과기능장 아버지와 아들이 운영, 당일 생산 빵만 판매, 마르켄버터 사용. 가격은 '~원부터' 표기. 멋쨍이토마토도 인기 메뉴. 정기휴무 표기 없음(연중무휴인지 불명). 외도의 대형 카페 '외도339'와 다른 곳.","c":"중간","src":["https://www.daangn.com/kr/local-profile/%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%EC%98%A8%EC%9C%A0-bbqh7tmpiafh/ (검색 스니펫, 직접 열람 불가, 날짜 불명)","https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC+%EC%A0%9C%EC%A3%BC%EC%8B%9C+%EC%99%B8%EB%8F%84%EB%8F%99+%EB%B9%B5%EC%A7%91 (검색 스니펫)"]},"준콜라시코":{"h":{"o":"13:00","c":"20:00","off":[0,1],"v":1,"ot":"일요일, 월요일"},"m":[["초코바게트",null],["바게트",3800],["치아바타",null],["깜빠뉴",null],["플랫브레드(토마토/버섯/페퍼로니)",null]],"run":"보통","rw":"13시 오픈 후 빵이 순차적으로 나와 오픈런보다 출고 시간(15~16시) 맞춰 가기를 권하는 후기가 많음. 주말 웨이팅, 이른 품절 언급 있음","bk":"초코바게트 15:00경, 치아바타 16:00경(후기 기준, 발효 상태에 따라 매일 다르다는 후기도 있음)","seat":"포장만","note":"표기는 '준클라시코'(비짓제주·다이닝코드·식신 모두 이 표기). 주소 제주시 월랑로4길 40 남녕빌라 나동 1층. 전화 064-748-0095. 주차장 없음(골목 주차). 길 건너 컨테이너 카페에서 커피와 함께 먹을 수 있다고 비짓제주 소개. 천연발효종·유기농 통밀가루 사용으로 소개됨 - '밀가루·버터 없이'라는 설명은 확인하지 못함. 초코바게트 약 4,000원, 바게트 3,000~3,800원으로 출처마다 다름. 블루리본 이력 언급.","c":"높음","src":["https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000021185 (2016 등록)","https://www.diningcode.com/profile.php?rid=M51npFddi0xO (검색 스니펫)","https://www.siksinhot.com/P/370557 (검색 스니펫)","https://polle.com/place/4nkaRi/%EC%A4%80%20%ED%81%B4%EB%9D%BC%EC%8B%9C%EC%BD%94 (리뷰 10개월~3년 전)"]},"프랩베이커리":{"h":{"o":"10:00","c":"17:00","off":null,"v":1},"m":[["꿀버터치아바타",4500],["소금빵",2800],["모카소금빵",3800],["소금치아바타",null]],"note":"주소 제주시 남녕로 64 1층 - 당근 프로필상 '연동'(노형동 아님). 전화 070-4833-7049, 인스타그램 prep.bakery. 구조화 데이터에는 일요일만 09:00-18:00으로 달리 표기. 정기휴무 정보 없음. 프랑스산 밀가루·버터, 게랑드 소금 사용, 당일생산·당일판매 원칙(일찍 소진 가능). 포장·예약·단체주문 가능. 소금치아바타는 메뉴 목록에서 확인 못 함. 다이닝코드에서 영업/휴무 표시가 시점마다 달라 확인 필요.","c":"중간","src":["https://www.daangn.com/kr/local-profile/%ED%94%84%EB%9E%A9%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC-11r5tigcce4p/ (검색 스니펫, 직접 열람 불가)","https://www.daangn.com/kr/business-profiles/%ED%94%84%EB%9E%A9%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC-6d13b69fc81241d5a777917b7f31c5a0/ (검색 스니펫)"]},"행복밀":{"h":{"o":"09:30","c":"20:30","off":[],"v":1,"ot":"연중무휴"},"m":[["인절미맘모스",7300],["제주말차크림빵",3500],["마늘바게트",6900],["황치즈맘모스",7300],["제주녹차맘모스",6900]],"run":"여유","rw":"오픈런·웨이팅 언급은 찾지 못함. 맘모스빵이 일찍 품절될 수 있다는 후기 1건 정도","seat":"포장만","note":"주소 제주시 서광로 239 웰빌딩 1층(지번 삼도일동 553-4). 전화 064-722-8361. 영업: 월~금 09:30-20:30, 토·일 09:30-20:00(비짓제주). 휴무 없음은 다이닝코드 기준. 주차 불가·주차 어렵다는 후기. 다른 지점은 찾지 못함(비짓제주 소개문 한 곳에 '도남동'이라는 표현이 있으나 같은 페이지 주소는 서광로 239). 가격은 폴레 메뉴판(리뷰 7개월~4년 전) 기준.","c":"중간","src":["https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000015900 (2023 등록)","https://polle.com/place/37429U/%ED%96%89%EB%B3%B5%EB%B0%80 (리뷰 7개월~4년 전)","https://www.diningcode.com/profile.php?rid=VjRB3sbtgd6v (검색 스니펫)"]},"베이커블":{"m":[["에그타르트",4200],["말차타르트",4400],["레몬치즈타르트",4500],["잠봉뵈르",9000],["바닐라 휘낭시에(5개)",5000]],"run":"추천","rw":"오픈런한다는 후기, 약 30분 웨이팅 후기, 점심 전에 가야 타르트를 살 수 있다는 후기 다수","seat":"포장만","note":"주소 제주시 노형7길 9-5 라니빌 1층. 전화 010-5878-2962(다이닝코드). 마감시간 충돌: autoreserve 09:00-19:30 / 다이닝코드·식신 09:00-18:00, 소진 시 조기 마감. 매장 좁고 테이블 없음, 음료 없음. 매장 앞 4~5대 주차 가능. 과거 9월 리모델링 휴업 공지 이력(연도 불명).","c":"중간","src":["https://polle.com/place/3kRGe3/%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%B8%94 (리뷰 9일~4년 전)","https://autoreserve.com/en/restaurants/8aemGdNwR6accXA4BrVG (검색 스니펫, 날짜 불명)","https://www.diningcode.com/profile.php?rid=oPQkTWKmhD4O (검색 스니펫)","https://polle.com/moya95/posts/1752"]},"제주쌀빵":{"h":{"o":"08:30","c":"22:00","off":[],"v":1,"ot":"연중무휴"},"m":[["블루베리 크림치즈빵",3800],["순쌀소금빵",3500],["현미식빵(무가당)",6700],["쌀초코파이",5500],["아몬드소보루",3500]],"seat":"있음","note":"주소 제주시 월광로 107-2(노형동). 전화 064-745-0004. 100% 국내산 쌀가루, 노형동에서 10년 넘게 운영. 2층이 소파 있는 카페 공간(1층 주문 후 2층 취식). 사전 예약 시 전 제품 10% 할인. 주차 공간 협소. 다른 소개글에는 1층 08:00-22:00, 2층 08:00-23:00으로 달라 확인 필요. 가격은 '~원부터' 표기.","c":"중간","src":["https://www.daangn.com/kr/local-profile/%EC%A0%9C%EC%A3%BC%EC%8C%80%EB%B9%B5-fm4hx3xtqn34/ (검색 스니펫, 직접 열람 불가, 날짜 불명)"]}};
+SH.forEach(s=>{const r=RES[s.n];if(!r)return;if(r.h)s.h=r.h;INFO[s.n]=r});
+const brOf=h=>h&&h.br&&/^\d/.test(h.br)?h.br.split("-").map(mins):null;
+const okUrl=u=>/^https?:\/\//.test(u||"");
+function infoCard(d){const I=INFO[d.n]||{},h=d.h;
+const row=(ic,k,v,cls="")=>`<div class="ck ${cls}"><span class="ci" aria-hidden="true">${ic}</span><b>${k}</b><span>${v}</span></div>`;
+const menu=I.m&&I.m.length?I.m.map(([n,pr])=>`${esc(n)}${pr?` <small>${won(pr)}</small>`:""}`).join("<br>"):esc(d.b||"조사 중");
+const run=I.run?`<span class="run" data-r="${esc(I.run)}">${I.run==="추천"?"🔥 오픈런 추천":I.run==="보통"?"보통이에요":"여유 있어요"}</span>${I.rw?`<br><small>${esc(I.rw)}</small>`:""}`:"조사 중";
+const mark=h&&h.x?"예시 값":I.chk?"확인 완료":(I.src||h&&h.v)?"검색 정보 · 확인 전":"";
+const src=(I.src||[]).filter(okUrl).slice(0,3);
+return `<div class="checklist"><h3>✅ 가기 전 체크리스트${mark?` <span class="tag">${mark}</span>`:""}</h3><div class="ckgrid">`
++row("🥐","대표 메뉴",menu,"wide")+row("⏰","영업시간",h?`${h.o} ~ ${h.c}`:"조사 중")+row("☕","브레이크타임",esc(h&&h.br||I.br||"조사 중"))
++row("📅","쉬는 날",offText(h))+row("🔥","오픈런",run)+row("🍞","갓 나온 빵",esc(I.bk||d.bk||"조사 중"))+row("🪑","먹고 갈 자리",esc(I.seat||"조사 중"))
++`</div>${src.length?`<p class="note">출처: ${src.map((u,k)=>`<a href="${esc(u)}" target="_blank" rel="noopener">자료 ${k+1}</a>`).join(" · ")}</p>`:""}${favBtns(d)}</div>`}
+/* 오픈런 빵집이면 '문 열기 10분 전 도착' 출발 시각을 알려 줘요 */
+function runHint(s,o){const I=INFO[s.n]||{};if(I.run!=="추천"||!s.h)return "";
+const dep=mins(s.h.o)-10-o.ride-walkMin(o.walk);if(dep<nowMin())return `<br>🔥 오픈런 빵집이에요. 인기 빵은 일찍 품절될 수 있어요.`;
+return `<br>🔥 오픈런 빵집 · 문 열기 10분 전에 도착하려면 <b>${hhmm(dep)}쯤</b> 버스를 타세요`}
+/* 버스 한 대로 빵지순례: 같은 번호 버스로 갈 수 있는 빵집을 내리는 순서대로 묶어요 */
+function courseHTML(r){const by={};
+for(const s of SH)for(const o of (r[s.n]||[])){const key=o.num+"|"+o.from,m=by[key]||(by[key]=new Map());if(!m.has(s.n)||m.get(s.n).stops>o.stops)m.set(s.n,o)}
+const list=Object.entries(by).map(([key,m])=>({num:key.split("|")[0],shops:[...m.entries()].sort((a,b)=>a[1].stops-b[1].stops)})).filter(x=>x.shops.length>=2)
+.sort((a,b)=>b.shops.length-a.shops.length||a.shops.at(-1)[1].stops-b.shops.at(-1)[1].stops).filter((c,i,a)=>a.findIndex(x=>x.num===c.num)===i).slice(0,3);
+if(!list.length)return "";
+return `<div class="course"><h3>🚌 버스 한 대로 빵지순례 코스</h3><p class="note" style="margin-top:4px">같은 번호 버스만 타고 빵집 여러 곳을 들러요. 빵집에서 나와 <b>같은 번호 버스</b>를 다시 타면 다음 빵집에 갈 수 있어요.</p>`
++list.map(c=>`<div class="crs"><span class="cnum">${esc(c.num)}번</span><ol>${c.shops.slice(0,4).map(([n,o])=>{const i=SH.findIndex(s=>s.n===n);return `<li><a href="#map" data-i="${i}">${esc(n)}</a> <small>${o.stops}정류장 · ${esc(o.to)}에서 내려요</small></li>`}).join("")}${c.shops.length>4?`<li class="more">…같은 버스로 ${c.shops.length-4}곳 더 갈 수 있어요</li>`:""}</ol></div>`).join("")+`</div>`}
+/* 찜하기 · 다녀온 빵집 도장 (이 브라우저에만 저장) */
+const LS=k=>{try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}};
+const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function toggleLS(k,n){const a=LS(k),i=a.indexOf(n);if(i<0)a.push(n);else a.splice(i,1);LSset(k,a)}
+function favBtns(d){const f=LS("bb_fav").includes(d.n),st=LS("bb_stamp").includes(d.n);
+return `<div class="favbtns"><button type="button" class="favb" data-fav="${esc(d.n)}" aria-pressed="${f}">${f?"♥ 찜했어요":"♡ 찜하기"}</button><button type="button" class="favb" data-stamp="${esc(d.n)}" aria-pressed="${st}">${st?"🍞 도장 쾅!":"🍞 다녀왔어요"}</button><a href="#my">내 빵 수첩 →</a></div>`}
+function wireFav(root){if(!root)return;
+root.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{toggleLS("bb_fav",b.dataset.fav);location.hash==="#my"?drawMy():drawMap()});
+root.querySelectorAll("[data-stamp]").forEach(b=>b.onclick=()=>{toggleLS("bb_stamp",b.dataset.stamp);location.hash==="#my"?drawMy():drawMap()})}
+const pinSrc=s=>{const k=pinKey(s);return k?`assets/pins/${k}.png`:"assets/pins/bus.svg"};
+function drawMy(){const fav=LS("bb_fav"),stp=LS("bb_stamp"),day=new Date().getDay(),cur=nowMin();
+const fl=SH.map((s,i)=>({s,i})).filter(x=>fav.includes(x.s.n));
+$("myFav").innerHTML=fl.length?`<ul class="myfav">${fl.map(({s,i})=>`<li><img src="${pinSrc(s)}" alt=""><div><a href="#map" data-i="${i}">${esc(s.n)}</a> <small>${esc(AREAS[s.a][0])}</small><br><small>${esc(s.b||"대표 빵 조사 중")} · ${esc(openAt(s.h,day,cur).txt)}</small></div><button type="button" class="favb" data-fav="${esc(s.n)}" aria-pressed="true">♥</button></li>`).join("")}</ul>`:`<p class="note">아직 찜한 빵집이 없어요. 빵 지도에서 ♡를 눌러 보세요.</p>`;
+const n=stp.filter(x=>SH.some(s=>s.n===x)).length;
+$("myCount").textContent=`${n} / ${SH.length}`;
+$("myTitle").textContent=n===0?"아직 빵 여행 준비 중이에요.":n<5?"🥐 빵 초보 여행자":n<10?"🥖 빵지순례 단골":n<20?"🧁 빵 탐험대장":n<SH.length?"👑 제주 빵신에 거의 다 왔어요!":"👑 제주 빵신! 30곳을 다 다녀왔어요.";
+$("myStamps").innerHTML=SH.map((s,i)=>{const on=stp.includes(s.n);return `<a class="stamp${on?" on":""}" href="#map" data-i="${i}"><img src="${pinSrc(s)}" alt=""><span>${esc(s.n)}</span>${on?`<em>쾅!</em>`:""}</a>`}).join("");
+$("v-my").querySelectorAll("a[data-i]").forEach(a=>a.onclick=()=>{sel=+a.dataset.i;mapF=0});
+wireFav($("v-my"))}
 
 /* now */
 function drawNow(){
@@ -674,7 +1044,7 @@ if(isOff(h,day))big=later("오늘은 쉬는 날이에요");
 else if(arr<o){const dep=o-lead,wait=dep-cur;big=wait<=0?`지금 출발<small>${h.o} 오픈에 딱 맞춰 도착</small>`:`${wait}분 뒤<small>${hhmm(dep)} 출발 → ${h.o} 오픈 도착</small>`}
 else if(arr<=c-30)big=`지금 출발<small>${hhmm(arr)} 도착 · ${h.c}까지 영업</small>`;
 else big=later("오늘은 문 닫기 전에 도착하기 어려워요");
-return `<div class="nrow"><div class="face">${bread(d.k)}</div><div><b>${esc(s.n)}</b><div class="step">영업 ${h.o}~${h.c} · 쉬는 날 ${offText(h)} (예시) · 버스 약 ${d.ride}분</div>${ways(s)}</div><div class="big">${big}</div></div>`}).join('')}
+return `<div class="nrow"><div class="face">${bread(d.k)}</div><div><b>${esc(s.n)}</b><div class="step">영업 ${h.o}~${h.c} · 쉬는 날 ${offText(h)}${h.x?" (예시)":""} · 버스 약 ${d.ride}분</div>${ways(s)}</div><div class="big">${big}</div></div>`}).join('')}
 
 /* Bread types use the project’s existing representative menu data. */
 /* 순서가 곧 스티커 그림의 칸 번호예요 (윗줄 0~4,아랫줄 5~9). */
@@ -722,7 +1092,7 @@ let S={step:0,a:[]};
 function bar(n){let h="";for(let i=0;i<6;i++){h+=`<b class="${i<n?'on':i===n?'now':''}">${i===n?busIcon:''}</b>`;if(i<5)h+=`<span class="${i<n?'on':''}"></span>`}return `<div class="route" aria-hidden="true">${h}</div>`}
 function renderTest(){
 const app=$("app");
-if(S.step===0){app.innerHTML=`<h2>빵집 노선 찾기</h2><p class="lead">질문 6개에 답하면, 버스 한 번으로 갈 수 있는 동네 빵집과 문 여는 시간에 맞춘 출발 시간을 알려 드려요.</p><div style="margin:8px 0 18px">${map(false,-1)}</div><button class="go wide" id="start">탑승하기</button>`;
+if(S.step===0){app.innerHTML=`<h2>빵집 노선 찾기</h2><p class="lead">질문 6개에 답하면, 버스 한 번으로 갈 수 있는 동네 빵집과 문 여는 시간에 맞춘 출발 시간을 알려 드려요.</p><button class="go wide" id="start" style="margin-top:8px">탑승하기</button>`;
 $("start").onclick=()=>{S={step:1,a:[]};renderTest()};return}
 if(S.step<=6){const i=S.step-1,q=Q[i];
 app.innerHTML=`${bar(i)}<div class="step">${i+1} / 6 정류장</div><h2 style="margin-top:6px">${q.q}</h2>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')}<button class="back" id="back">← 이전 정류장</button>`;
@@ -742,9 +1112,9 @@ const n=Math.max(1,Math.min(4,Math.floor((B-FARE*2)/d.price))),total=FARE*2+n*d.
 const shop=SH[d.s],others=SH.map((x,i)=>[x,i]).filter(([x,i])=>x.a===a[0]&&x.f===a[4]&&i!==d.s).slice(0,4);
 app.innerHTML=`<div class="card"><div class="face">${bread(d.k)}</div><div><div class="cardtop"><span>빵버스 카드 · ${d.type}</span><span class="chip"></span></div><h1>${d.name}</h1><p>${d.desc}</p></div></div>
 <h2 style="margin-top:24px">오늘의 빵 노선</h2>
-<dl><dt>추천 빵집</dt><dd>${esc(shop.n)}<span>${esc(d.bread)} · ${won(d.price)} (예시 가격)</span></dd>
-<dt>탈 버스</dt><dd>${bus}<span>${esc(shop.w||"빵집")} 근처 정류장에서 내려 걸어서 5분 (정류장 조사 중)</span></dd>
-<dt>출발 시간</dt><dd>${go}<span>${why} (예시 영업시간)</span></dd>
+<dl><dt>추천 빵집</dt><dd>${esc(shop.n)}<span>${esc(shop.b||d.bread)}</span></dd>
+<dt>탈 버스</dt><dd>${bus}<span>${STOP[shop.n]?`${esc(STOP[shop.n][0][1])} 정류장에서 내려 걸어서 약 ${walkMin(STOP[shop.n][0][2])}분`:`${esc(shop.w||"빵집")} 근처 정류장에서 내려요`}</span></dd>
+<dt>출발 시간</dt><dd>${go}<span>${why}${h.x?" (예시 영업시간)":""}</span></dd>
 <dt>쉬는 날</dt><dd>${offText(h)}<span>쉬는 날에는 다른 빵집을 골라 주세요</span></dd>
 <dt>예상 비용</dt><dd>${won(total)}${over}<span>버스비 왕복 ${won(FARE*2)} + ${esc(d.bread)} ${n}개</span></dd>
 <dt>한 줄 팁</dt><dd>${WITH[a[5]]}</dd></dl>
@@ -752,7 +1122,7 @@ ${ways(shop)}<p class="note">지도에서 빵집을 고르고 '길찾기 → 대
 <h2 style="margin-top:24px">같은 노선의 다른 빵집</h2>
 <div class="others">${others.map(([x,i])=>`<button type="button" data-i="${i}"><b>${esc(x.n)}</b><span>${esc(x.b||"대표 빵 조사 중")}</span></button>`).join('')}</div>
 <div class="row2"><button class="ghost" id="copy">결과 복사</button><button class="ghost" id="again">다시 하기</button></div>
-<div class="row2" style="margin-top:10px"><a class="ghost" href="#map" id="seeMap">빵 노선도에서 보기</a><a class="ghost" href="#dex">오늘 뭐 먹빵?</a></div>
+<div class="row2" style="margin-top:10px"><a class="ghost" href="#map" id="seeMap">빵 지도에서 보기</a><a class="ghost" href="#dex">빵 고르기</a></div>
 <div class="status" id="msg"></div>`;
 $("again").onclick=()=>{S={step:0,a:[]};renderTest()};
 $("seeMap").onclick=()=>{sel=d.s};
@@ -771,7 +1141,7 @@ const FQ=[
 {q:"오늘 빵에 쓸 수 있는 돈은?",o:["5천 원이면 충분","만 원 정도","예산? 빵 앞에선 의미 없어요"]}];
 const FG=[
 {e:"🥖",n:"빵 구경꾼",d:"\"빵은 그냥… 있으면 먹죠.\" 아직 빵의 세계에 탑승하지 않았어요.",t:"집 앞 정류장 근처 빵집 한 곳부터 들러 보세요. 첫 승차는 가볍게!"},
-{e:"🎫",n:"교통카드 찍은 빵린이",d:"편의점 빵에서 동네 빵집으로 막 갈아탄 새내기 승객이에요.",t:"'오늘 뭐 먹빵?'에서 끌리는 빵을 하나 골라 보면 다음 정류장이 보여요."},
+{e:"🎫",n:"교통카드 찍은 빵린이",d:"편의점 빵에서 동네 빵집으로 막 갈아탄 새내기 승객이에요.",t:"'빵 고르기'에서 끌리는 빵을 하나 골라 보면 다음 정류장이 보여요."},
 {e:"🚌",n:"빵집 앞에서 하차벨 누르는 사람",d:"버스 창밖으로 빵집이 보이면 손이 먼저 벨로 가요.",t:"문 여는 시간에 맞춰 가 보세요. 빵 종류가 가장 많은 시간이에요."},
 {e:"⏰",n:"오픈런 기사님",d:"빵집 문 여는 시간을 버스 시간표보다 잘 외워요.",t:"이제 남은 건 환승 빵지순례뿐. 다른 지역 노선에도 도전해 보세요."},
 {e:"🏆",n:"빵신(神)",d:"빵을 위해선 환승 세 번도 OK. 제주 빵집이 당신을 알아봐요.",t:"더 오를 곳이 없어요. 친구들에게 빵길을 안내해 주세요."}];
@@ -846,7 +1216,7 @@ function runFind(query){
   const publicCard=([name,address])=>`<article><h4>${esc(name)}</h4><p>${esc(address)}</p><div class="ways"><a href="${mapSearchLink(address+" "+name)}" target="_blank" rel="noopener">카카오맵에서 보기</a></div></article>`;
   out.innerHTML=`
     <h3>빵버스가 조사한 빵집 (${registered.length}곳)</h3>
-    ${registered.length?`<div class="fres">${registered.map(([s,i])=>`<article class="mine"><h4>${esc(s.n)}</h4>${visit(s)}<div class="ways"><button type="button" data-go="${i}">빵 노선도에서 보기</button>${wayLinks(s)}</div></article>`).join("")}</div>`:`<p class="note">조사한 빵집 중 검색어와 일치하는 곳이 없어요.</p>`}
+    ${registered.length?`<div class="fres">${registered.map(([s,i])=>`<article class="mine"><h4>${esc(s.n)}</h4>${visit(s)}<div class="ways"><button type="button" data-go="${i}">빵 지도에서 보기</button>${wayLinks(s)}</div></article>`).join("")}</div>`:`<p class="note">조사한 빵집 중 검색어와 일치하는 곳이 없어요.</p>`}
     <h3>공공데이터에서 찾은 빵집 (${others.length}곳)</h3>
     ${others.length?`<div class="fres">${others.slice(0,18).map(publicCard).join("")}</div>`:`<p class="note">공공데이터 목록에는 이 검색어와 맞는 빵집이 없어요.</p>`}
     ${others.length>18?`<p class="note">처음 18곳을 표시했어요. 더 구체적인 동네나 빵집 이름으로 검색해 보세요.</p>`:""}
@@ -856,9 +1226,20 @@ function runFind(query){
 }
 $("findTry").innerHTML=["연동 빵집","구도심 빵집","소금빵","진진제과","서귀포 빵집"].map(t=>`<button type="button">${t}</button>`).join('');
 $("findTry").querySelectorAll('button').forEach(b=>b.onclick=()=>{$("findQ").value=b.textContent;runFind(b.textContent)});
+wireChat();
 $("findForm").addEventListener('submit',e=>{e.preventDefault();runFind($("findQ").value)});
 
-$("homeMap").innerHTML=map(false,-1);
+/* 홈 지도 미리보기: 빵 지도와 같은 핀, 누르면 빵 지도로 */
+let hmap=null;
+function drawHomeMap(){const el=$("homeMap");if(!el)return;
+if(!window.L){el.innerHTML=`<a class="homemapcap" href="#map">빵 지도 보기 →</a>`;return}
+if(hmap){requestAnimationFrame(()=>hmap.invalidateSize());return}
+hmap=L.map(el,{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false});
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(hmap);
+SH.forEach(s=>{if(LL[s.n])L.circleMarker(LL[s.n],{radius:6,weight:2,color:"#fff",fillColor:AREAS[s.a][1],fillOpacity:1,interactive:false}).addTo(hmap)});
+el.insertAdjacentHTML("beforeend",`<a class="homemapcap" href="#map">빵집 30곳 지도로 보기 →</a>`);
+hmap.on("click",()=>{location.hash="#map"});
+requestAnimationFrame(()=>{hmap.invalidateSize();hmap.fitBounds(Object.values(LL),{padding:[18,18]})})}
 /* 메뉴가 화면보다 길면 끝을 흐리게 해서 옆으로 밀 수 있다고 알려 줘요 */
 function menuHint(){const m=$("menu");m.classList.toggle("more",m.scrollLeft+m.clientWidth<m.scrollWidth-4);m.classList.toggle("less",m.scrollLeft>4)}
 $("menu").addEventListener("scroll",menuHint,{passive:true});addEventListener("resize",menuHint);addEventListener("hashchange",()=>setTimeout(menuHint,50));menuHint();

@@ -519,6 +519,8 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 .samebus small{color:var(--soft);font-size:12px;margin-right:6px}
 .samebus .sb-item{white-space:nowrap}
 .samebus .note{line-height:1.5;margin-top:6px}
+.tt-src{margin:-2px 0 4px 74px;font-size:12px;color:#8a5a1c}
+.tt-src a{color:#19867b}
 </style>
 </head>
 <body>
@@ -590,7 +592,7 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 <div class="bread-filters" id="breadFilters" role="group" aria-label="빵 종류"></div>
 <div class="bread-results" id="breadResults" aria-live="polite"></div>
 <p class="note" style="margin-top:14px">대표 메뉴에 이 빵이 있는 빵집만 보여줘요. 다른 빵집에서도 팔 수 있어요.</p>
-<h2 style="margin-top:32px">⏰ 갓 나온 빵 시간표</h2><p class="lead">빵이 나오는 시간에 맞춰 버스를 타 보세요. 빵집에서 확인한 시간만 모았어요.</p>
+<h2 style="margin-top:32px">⏰ 갓 나온 빵 시간표</h2><p class="lead">빵이 나오는 시간에 맞춰 버스를 타 보세요. 빵집 공지와 후기에서 시간이 분명히 나온 것만 모았어요. <b>🔎 후기 기준</b>은 날마다 달라질 수 있어요.</p>
 <div class="tt-tabs" role="group" aria-label="시간대"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="am" aria-pressed="false">오전</button><button type="button" data-f="pm" aria-pressed="false">오후</button></div>
 <ul class="ttable" id="ttList"></ul><p class="note">빵 나오는 시간은 반죽 상태에 따라 조금씩 달라질 수 있어요. 누르면 빵 지도에서 그 빵집을 보여줘요.</p>
 <!--DEXOLD<p class="lead">내 빵 노선 테스트 결과로 만날 수 있는 캐릭터 여섯이에요. 누르면 빵 지도에서 그 빵집 정보를 볼 수 있어요.</p>
@@ -1369,11 +1371,11 @@ function drawBreadPicker(){
   renderBreadResults();
 }
 /* 갓 나온 빵 시간표: 빵집에서 확인한 시간만 넣어요 */
-const FRESH=[["08:00","수와래베이커리","오픈부터 순차적으로 나와요"],["09:00","시스터 필드","크루아상·에그타르트·버터스콘·치아바타"],["09:00","도도베이커리","크림치즈마늘바게트·현무암빵·크루아상 등"],["09:30","시스터 필드","바게트·사워도우·프레첼"],["10:00","백한철꽈배기식빵","탕종식빵 (한정 수량)"],["11:30","무드","대포빵·통새우 소금빵"],["11:30","시스터 필드","우유식빵·씨앗식빵·소금빵"],["12:00","스콘가게 끌림","누네띠네 스콘"],["12:30","시스터 필드","크루아상·버터플라이 2차"],["15:00","무드","2차로 나와요"]];
+const FRESH=[["08:00","수와래베이커리","오픈부터 순차적으로 나와요"],["09:00","시스터 필드","크루아상·에그타르트·버터스콘·치아바타"],["09:00","도도베이커리","크림치즈마늘바게트·현무암빵·크루아상 등"],["09:30","시스터 필드","바게트·사워도우·프레첼"],["10:00","백한철꽈배기식빵","탕종식빵 (한정 수량)"],["10:30","RNR","첫 빵이 나오기 시작해요",{"src":"https://polle.com/place/4V0PrI/RNR","by":"뽈레 후기","d":"2025~2026"}],["11:00","RNR","소금빵",{"src":"https://polle.com/place/4V0PrI/RNR","by":"뽈레 후기","d":"2025~2026"}],["11:00","빵귿","소금빵 1차 (오픈 후 30~40분 계속 구워요)",{"src":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000012553","by":"비짓제주","d":"2021년 글"}],["11:30","무드","대포빵·통새우 소금빵"],["11:30","시스터 필드","우유식빵·씨앗식빵·소금빵"],["12:00","스콘가게 끌림","누네띠네 스콘"],["12:00","RNR","잠봉뵈르 (12시 이후)",{"src":"https://polle.com/place/4V0PrI/RNR","by":"뽈레 후기","d":"2025~2026"}],["12:30","시스터 필드","크루아상·버터플라이 2차"],["13:00","빵귿","소금빵 2차 (1~2시 사이, 발효에 따라 달라요)",{"src":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000012553","by":"비짓제주","d":"2021년 글"}],["15:00","무드","2차로 나와요"],["15:00","빵귿","소금빵 마지막",{"src":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000012553","by":"비짓제주","d":"2021년 글"}],["16:00","준클라시코","치아바타",{"src":"https://polle.com/place/4nkaRi/%EC%A4%80%20%ED%81%B4%EB%9D%BC%EC%8B%9C%EC%BD%94","by":"뽈레 후기","d":"2025년"}]];
 let ttF="all";
 function drawDex(){const cur=nowMin(),list=$("ttList"),done=FRESH.every(r=>mins(r[0])<cur);
 list.innerHTML=FRESH.filter(r=>ttF==="all"||(ttF==="am"?mins(r[0])<720:mins(r[0])>=720)).map(r=>{const d=mins(r[0])-cur,soon=d>=0&&d<=60,i=SH.findIndex(x=>x.n===r[1]);
-return `<li class="${soon?"soon":d<0&&!done?"past":""}"><button type="button" data-i="${i}"><b class="t">${r[0]}</b><span><strong>${esc(r[1])}</strong>${soon?`<em>${d?d+"분 뒤":"지금"}</em>`:""}<small>${esc(r[2])}</small></span></button></li>`}).join("")+(done?`<li class="note">오늘 빵은 다 나왔어요. 내일 이 시간에 맞춰 가 보세요.</li>`:"");
+return `<li class="${soon?"soon":d<0&&!done?"past":""}"><button type="button" data-i="${i}"><b class="t">${r[0]}</b><span><strong>${esc(r[1])}</strong>${soon?`<em>${d?d+"분 뒤":"지금"}</em>`:""}<small>${esc(r[2])}</small></span></button>${r[3]?`<p class="tt-src">🔎 후기 기준 · 확인 필요 · <a href="${esc(r[3].src)}" target="_blank" rel="noopener">${esc(r[3].by)}</a> ${esc(r[3].d)}</p>`:""}</li>`}).join("")+(done?`<li class="note">오늘 빵은 다 나왔어요. 내일 이 시간에 맞춰 가 보세요.</li>`:"");
 list.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.i>=0){sel=+b.dataset.i;location.hash="map"}});
 document.querySelectorAll(".tt-tabs button").forEach(b=>b.onclick=()=>{ttF=b.dataset.f;document.querySelectorAll(".tt-tabs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));drawDex()})}
 

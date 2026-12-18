@@ -10,7 +10,7 @@
 <meta property="og:title" content="빵버스 | 뚜벅이의 빵지순례">
 <meta property="og:description" content="버스 한 번이면 닿는 제주 동네 빵집 30곳. 지금 출발하면 몇 시에 도착하는지 알려 드려요.">
 <meta property="og:url" content="https://jinjin088.github.io/bbangbus/">
-<meta name="claude:search" content="제주에서 버스로 다니는 사람을 위한 동네 빵집 안내 웹사이트 시안입니다. 첫 화면에서 동네나 빵집 이름으로 조사한 빵집과 공공데이터 제주 빵집을 검색하고, 빵 지도에서 빵집 30곳의 영업시간과 쉬는 날을 보고, 지금 출발하면 언제 도착하는지 계산하고, 버스 기사 모자를 쓴 빵 스티커로 빵 종류별 빵집을 고르고, 6문항 빵집 노선 찾기와 캐릭터 도감, 8문항 5등급 빵순이 테스트를 볼 수 있습니다. 옅은 제주 바다색에서 크림색으로 이어지는 배경에 돌담과 작은 빵집 그림이 있고, 첫 화면 문구는 뚜벅이의 빵지순례입니다.">
+<meta name="claude:search" content="제주에서 버스로 다니는 사람을 위한 동네 빵집 안내 웹사이트 시안입니다. 첫 화면에서 동네나 빵집 이름으로 조사한 빵집과 공공데이터 제주 빵집을 검색하고, 빵 지도에서 빵집 30곳의 영업시간과 쉬는 날을 보고, 지금 출발하면 언제 도착하는지 계산하고, 버스 기사 모자를 쓴 빵 스티커로 빵 종류별 빵집을 고르고, 6문항 빵집 노선 찾기와 갓 나온 빵 시간표, 8문항 5등급 빵순이 테스트를 볼 수 있습니다. 옅은 제주 바다색에서 크림색으로 이어지는 배경에 돌담과 작은 빵집 그림이 있고, 첫 화면 문구는 뚜벅이의 빵지순례입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -436,6 +436,30 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 .rv-err{font-size:13px;color:#c2410c}
 .rv-item{border-top:1px solid var(--line);padding:10px 0}.rv-item p{margin:0 0 2px}.rv-item small{color:var(--soft)}
 .rv-st{color:#f0a33a}.rv-tag{font-size:12px;background:#fff1dc;color:#7a3e06;border-radius:8px;padding:1px 7px}
+
+/* 캐릭터 대신 빵 이모지 */
+.face{container-type:inline-size}.face .emo{font-size:52cqw;line-height:1}
+.bpin{display:grid;place-items:center;background:#fff;font-size:26px;line-height:1}
+.bpin.on{font-size:36px}
+.stamp .semo{font-style:normal;font-size:34px;line-height:52px;width:52px;height:52px;border-radius:50%;background:#fff1dc;filter:grayscale(1);opacity:.35}
+.stamp.on .semo{filter:none;opacity:1}
+.bread-filter{min-height:64px;align-content:center;gap:2px;padding:10px 6px}
+.bread-filter small{font:13px "Noto Sans KR",sans-serif;color:var(--soft)}
+.bread-filter[aria-pressed=true] small{color:#19867b}
+@media(max-width:620px){.bread-filter{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:58px}}
+.tt-tabs{display:flex;gap:8px;margin:10px 0}
+.tt-tabs button{min-height:40px;padding:0 16px;border-radius:20px;border:2px solid #e1e9df;background:#fffaf2;font:16px "Jua",sans-serif;color:var(--ink);cursor:pointer}
+.tt-tabs button[aria-pressed=true]{background:#e7f5f0;border-color:#19867b}
+.ttable{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ttable button{padding:9px 14px!important}
+.ttable button{width:100%;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:1px solid #dce6dc;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;font:inherit}
+.ttable button:hover{border-color:#19867b}
+.ttable .t{font:22px "Do Hyeon",sans-serif;font-variant-numeric:tabular-nums}
+.ttable strong{font-size:16px}.ttable small{display:block;color:var(--soft);font-size:14px}
+.ttable em{font-style:normal;margin-left:8px;font:13px "Jua",sans-serif;color:#fff;background:#e8580e;border-radius:10px;padding:2px 8px;vertical-align:2px}
+.ttable .soon button{background:#fff4e6;border-color:#ffb36b}
+.ttable .past button{opacity:.5}
+@media(max-width:480px){.bread-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bread-filter{font-size:16px;min-height:54px;padding:8px 4px}.ttable button{grid-template-columns:56px 1fr;gap:8px}.ttable .t{font-size:19px}}
 </style>
 </head>
 <body>
@@ -470,7 +494,7 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 </div>
 <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
 <a class="tile" href="#map"><b>빵 지도</b><span>제주 지도 위 동네 빵집 30곳을 눌러 정보와 버스를 확인해요.</span></a>
-<a class="tile" href="#dex"><b>빵 고르기</b><span>먹고 싶은 빵을 골라 동네 빵집을 찾고, 빵 캐릭터 도감도 봐요.</span></a>
+<a class="tile" href="#dex"><b>빵 고르기</b><span>먹고 싶은 빵을 골라 동네 빵집을 찾고, 갓 나온 빵 시간표도 봐요.</span></a>
 <a class="tile" href="#now"><b>지금 출발하면?</b><span>지금 열려 있는지, 오늘 쉬는지, 언제 출발하면 되는지 알려 드려요.</span></a>
 <a class="tile" href="#my"><b>📒 내 빵 수첩</b><span>찜한 빵집과 다녀온 빵집 도장을 모아요. 30곳 도장을 다 모아 보세요!</span></a>
 <a class="tile" href="#fan"><b>빵순이 테스트</b><span>질문 8개로 알아보는 나의 빵순이 등급. 빵 구경꾼부터 빵신(神)까지!</span></a>
@@ -506,8 +530,11 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 <div class="bread-filters" id="breadFilters" role="group" aria-label="빵 종류"></div>
 <div class="bread-results" id="breadResults" aria-live="polite"></div>
 <p class="note" style="margin-top:14px">빵버스가 대표 메뉴를 기록한 빵집을 보여줘요.</p>
-<h2 style="margin-top:32px">빵 캐릭터 도감</h2><p class="lead">빵집 노선 찾기 결과로 만날 수 있는 캐릭터 여섯이에요. 누르면 빵 지도에서 그 빵집 정보를 볼 수 있어요.</p>
-<div class="dex" id="dexList"></div>
+<h2 style="margin-top:32px">⏰ 갓 나온 빵 시간표</h2><p class="lead">빵이 나오는 시간에 맞춰 버스를 타 보세요. 빵집에서 확인한 시간만 모았어요.</p>
+<div class="tt-tabs" role="group" aria-label="시간대"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="am" aria-pressed="false">오전</button><button type="button" data-f="pm" aria-pressed="false">오후</button></div>
+<ul class="ttable" id="ttList"></ul><p class="note">빵 나오는 시간은 반죽 상태에 따라 조금씩 달라질 수 있어요. 누르면 빵 지도에서 그 빵집을 보여줘요.</p>
+<!--DEXOLD<p class="lead">빵집 노선 찾기 결과로 만날 수 있는 캐릭터 여섯이에요. 누르면 빵 지도에서 그 빵집 정보를 볼 수 있어요.</p>
+<div class="dex" id="dexList"></div>DEXOLD-->
 </div></section>
 
 <section id="v-my" hidden><div class="panel">
@@ -522,7 +549,7 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 <div class="steps3">
 <div><h3>버스 노선으로 찾기</h3><p>지역과 노선을 기준으로 버스 한 번에 갈 수 있는 동네 빵집을 묶었어요.</p></div>
 <div><h3>문 여는 시간에 맞추기</h3><p>제주 버스는 배차 간격이 길어서, 빵이 가장 많은 오픈 시간에 맞춘 출발 시간과 쉬는 날을 알려 줘요.</p></div>
-<div><h3>동네 빵집 알리기</h3><p>관광지 밖 작은 빵집을 캐릭터와 함께 소개해요.</p></div>
+<div><h3>동네 빵집 알리기</h3><p>관광지 밖 작은 빵집을 빵 나오는 시간까지 꼼꼼하게 소개해요.</p></div>
 </div>
 <p class="note">제주 콘텐츠 AI 부트캠프 과제로 만든 시안입니다.</p>
 </div>
@@ -536,8 +563,9 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 <li><span class="stage">조사·문서</span><div><span class="tool c">Claude</span><p>빵집 30곳 조사표, 기획서</p></div></li>
 <li><span class="stage">문장</span><div><span class="tool c">Claude</span><span class="tool">humanize-korean 스킬</span><p>AI 티 나는 문장을 자연스러운 한국어로 다듬기</p></div></li>
 </ol>
-<h3>캐릭터 18종</h3>
-<div class="chargal" id="charGal"></div>
+<h3>캐릭터를 뺀 이유</h3>
+<p>처음에는 나노 바나나로 빵 캐릭터 18종을 만들어 지도 핀과 테스트 결과에 썼어요. 그런데 AI로 만든 티가 강하고, 빵버스를 쓰는 사람에게 꼭 필요한 정보도 아니었어요. 그래서 캐릭터를 빼고, 그 자리에 <b>갓 나온 빵 시간표</b>처럼 실제로 쓸모 있는 정보를 넣었어요.</p>
+<div class="chargal" id="charGal" hidden></div>
 <h3>실제로 넣은 요청</h3>
 <div class="aiex"><div class="q"><small>AI에게 한 말 · Claude Code</small>빵 노선도 부분에 버스찾기라는 검색기능을 넣어서 실현가능할까?</div><div class="a"><small>그래서 생긴 기능</small>제주버스정보시스템의 공개 정보를 찾아, 출발 정류장만 넣으면 갈아타지 않고 가는 버스와 도착 시각을 알려 주는 실시간 버스찾기를 만들었어요.</div></div>
 <div class="aiex"><div class="q"><small>AI에게 한 말 · 나노 바나나 (기존 캐릭터 그림을 첨부해서)</small>첨부한 그림과 똑같은 그림체로 스콘 캐릭터 1개를 그려 줘. 빵 모양은 겉이 갈라진 노릇한 원통형 스콘, 파란 버스 기사 모자를 쓰고 웃는 얼굴, 수채화 느낌, 흰색 스티커 테두리.</div><div class="a"><small>그래서 생긴 것</small><img src="assets/pins/scone.png" alt="버스 기사 모자를 쓴 스콘 캐릭터" width="96" height="96"> 같은 방법으로 꽈배기, 단팥빵, 포카치아 등 8종을 더 만들어 빵 지도 핀으로 썼어요.</div></div>
@@ -571,7 +599,7 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 <li>가장 짧은 노선보다 정류장이 2배 넘게 많은, 빙 돌아가는 버스는 목록에서 뺐어요.</li>
 <li>갈아타는 길은 계산하지 않아요.</li>
 <li>빵집 영업시간과 쉬는 날은 2026년 12월에 지도 앱과 빵집 SNS에서 확인한 내용이라 바뀔 수 있어요. '예시'가 붙은 5곳은 아직 확인하지 못했어요.</li>
-<li>빵 맛 분류와 빵 캐릭터는 편집자가 정한 참고 정보예요.</li>
+<li>빵 맛 분류는 편집자가 정한 참고 정보예요.</li>
 </ul>
 <p class="sources">참고 자료 · <a href="https://bus.jeju.go.kr/" target="_blank" rel="noopener">제주버스정보시스템</a> · 제주 버스정류소 공개 정보 · 지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a> · 빵집 위치: <a href="https://map.kakao.com/" target="_blank" rel="noopener">카카오맵</a></p>
 </section></footer>
@@ -647,17 +675,8 @@ const won=n=>n.toLocaleString('ko-KR')+"원";
 const mins=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
 const hhmm=v=>{v=((v%1440)+1440)%1440;return String(Math.floor(v/60)).padStart(2,'0')+":"+String(v%60).padStart(2,'0')};
 
-function bread(k){
-const B="#eaa95a",C="#c47528",L="#f6cf8f";let body="",top=30,fy=68;
-if(k==="salt"){top=40;body=`<path d="M14 78 Q20 42 60 40 Q100 42 106 78 Q60 96 14 78Z" fill="${B}"/><path d="M14 78 Q60 96 106 78 Q100 90 60 94 Q20 90 14 78Z" fill="${C}"/><path d="M38 50 Q40 70 36 84 M60 44 Q62 66 60 90 M82 50 Q80 70 84 84" stroke="${C}" stroke-width="3" fill="none" opacity=".55"/><g fill="#fff"><circle cx="46" cy="50" r="2"/><circle cx="70" cy="48" r="2"/><circle cx="56" cy="56" r="1.6"/><circle cx="78" cy="58" r="1.6"/></g>`}
-if(k==="cream"){body=`<circle cx="60" cy="66" r="36" fill="${B}"/><path d="M24 70 A36 36 0 0 0 96 70 Q60 84 24 70Z" fill="${C}"/><ellipse cx="60" cy="40" rx="20" ry="9" fill="#fff6e2"/><ellipse cx="54" cy="37" rx="7" ry="3" fill="#fff"/>`}
-if(k==="baguette"){top=36;fy=70;body=`<path d="M10 86 Q8 66 30 58 L92 40 Q114 36 112 56 Q110 70 92 76 L30 94 Q12 98 10 86Z" fill="${B}"/><path d="M10 86 Q12 98 30 94 L92 76 Q110 70 112 56 Q108 76 90 82 L30 100 Q12 100 10 86Z" fill="${C}"/><path d="M30 64 l12 10 M52 57 l12 10 M74 50 l12 10" stroke="${L}" stroke-width="4" stroke-linecap="round"/>`}
-if(k==="twist"){top=34;body=`<ellipse cx="44" cy="66" rx="30" ry="22" transform="rotate(-25 44 66)" fill="${B}"/><ellipse cx="76" cy="66" rx="30" ry="22" transform="rotate(25 76 66)" fill="${C}"/><ellipse cx="60" cy="66" rx="16" ry="24" fill="${B}"/><g fill="#fff"><circle cx="30" cy="60" r="1.8"/><circle cx="90" cy="58" r="1.8"/><circle cx="84" cy="76" r="1.6"/><circle cx="36" cy="78" r="1.6"/><circle cx="60" cy="46" r="1.6"/></g>`}
-if(k==="bagel"){top=26;fy=52;body=`<circle cx="60" cy="66" r="40" fill="${B}"/><path d="M20 70 A40 40 0 0 0 100 70 Q60 92 20 70Z" fill="${C}"/><circle cx="60" cy="76" r="11" fill="#fff8ee"/>`}
-if(k==="redbean"){body=`<circle cx="60" cy="66" r="36" fill="${C}"/><circle cx="60" cy="62" r="33" fill="${B}"/><g fill="#fff6e2"><ellipse cx="56" cy="40" rx="2" ry="1.2"/><ellipse cx="62" cy="38" rx="2" ry="1.2"/><ellipse cx="66" cy="42" rx="2" ry="1.2"/><ellipse cx="58" cy="44" rx="2" ry="1.2"/></g>`}
-const cap=`<g transform="translate(0 ${top-34})"><path d="M40 34 Q42 16 60 16 Q78 16 80 34Z" fill="#1a44c2"/><rect x="36" y="31" width="48" height="6" rx="3" fill="#10204f"/><circle cx="60" cy="24" r="3" fill="#ff8a1f"/></g>`;
-const face=`<circle cx="50" cy="${fy}" r="3.4" fill="#3a210c"/><circle cx="70" cy="${fy}" r="3.4" fill="#3a210c"/><circle cx="43" cy="${fy+8}" r="4" fill="#ff9c8a" opacity=".7"/><circle cx="77" cy="${fy+8}" r="4" fill="#ff9c8a" opacity=".7"/><path d="M54 ${fy+7} Q60 ${fy+12} 66 ${fy+7}" stroke="#3a210c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="106" rx="38" ry="6" fill="#000" opacity=".12"/>${body}${face}${cap}</svg>`}
+const EMO={salt:"🥐",croissant:"🥐",painchoco:"🥐",bagel:"🥯",baguette:"🥖",ciabatta:"🥖",sourdough:"🥖",focaccia:"🫓",cream:"🍞",creamcheese:"🧀",mammoth:"🍞",shokupan:"🍞",barley:"🍞",redbean:"🍞",choco:"🍫",eggtart:"🥧",scone:"🍪",twist:"🥨"};
+function bread(k){return `<span class="emo" aria-hidden="true">${EMO[k]||"🍞"}</span>`}
 
 const DOT=f=>f===0?"#ffd98a":f===1?"#ffb3c9":"#ffffff";
 function map(click,sel){
@@ -676,7 +695,7 @@ document.querySelectorAll('#menu a').forEach(a=>{if(a.getAttribute('href')==="#"
 document.querySelectorAll('.testtabs a').forEach(a=>a.setAttribute('aria-pressed',a.getAttribute('href')==="#"+v));
 if(v==="home")drawHomeMap();
 if(v==="my")drawMy();
-if(v==="about"&&!$("charGal").innerHTML){const N={salt:"소금빵",bagel:"베이글",croissant:"크루아상",ciabatta:"치아바타",cream:"크림빵",baguette:"바게트",mammoth:"맘모스빵",sourdough:"사워도우",eggtart:"에그타르트",shokupan:"식빵",scone:"스콘",twist:"꽈배기",redbean:"단팥빵",focaccia:"포카치아",barley:"보리빵",painchoco:"뺑 오 쇼콜라",choco:"초코빵",creamcheese:"크림치즈빵"},NEW=["scone","twist","redbean","focaccia","barley","painchoco","choco","creamcheese"];$("charGal").innerHTML=Object.keys(N).map(k=>`<figure class="${NEW.includes(k)?"nw":""}"><img src="assets/pins/${k}.png" alt="" width="128" height="128" loading="lazy"><figcaption>${N[k]}</figcaption></figure>`).join("")}
+if(false){const N={salt:"소금빵",bagel:"베이글",croissant:"크루아상",ciabatta:"치아바타",cream:"크림빵",baguette:"바게트",mammoth:"맘모스빵",sourdough:"사워도우",eggtart:"에그타르트",shokupan:"식빵",scone:"스콘",twist:"꽈배기",redbean:"단팥빵",focaccia:"포카치아",barley:"보리빵",painchoco:"뺑 오 쇼콜라",choco:"초코빵",creamcheese:"크림치즈빵"},NEW=["scone","twist","redbean","focaccia","barley","painchoco","choco","creamcheese"];$("charGal").innerHTML=Object.keys(N).map(k=>`<figure class="${NEW.includes(k)?"nw":""}"><img src="assets/pins/${k}.png" alt="" width="128" height="128" loading="lazy"><figcaption>${N[k]}</figcaption></figure>`).join("")}
 const cur=document.querySelector('#menu a[aria-current]');if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
 clearInterval(timer);
 if(v==="map")drawMap();
@@ -693,13 +712,13 @@ const LL={"RNR":[33.39790,126.24322],"보엠":[33.47964,126.48455],"겹겹의 �
 const MAP_AREAS=[["전체",()=>true],["제주시",s=>s.a<2],["서귀포",s=>s.a===2]];
 let mapF=0,lmap=null,lmarks=[];
 const distM=(p,q)=>Math.hypot((p[0]-q[0])*111000,(p[1]-q[1])*93000);
-/* 핀 캐릭터: 대표 빵 이름에서 가장 먼저 나오는 빵으로 골라요 (assets/pins, 나노 바나나로 만든 캐릭터 18종) */
+/* 핀 이모지: 대표 빵 이름에서 가장 먼저 나오는 빵으로 골라요 */
 const PIN_WORDS=[["소금빵","salt"],["베이글","bagel"],["크루아상","croissant"],["치아바타","ciabatta"],["크림치즈","creamcheese"],["크림빵","cream"],["바게트","baguette"],["맘모스","mammoth"],["사워도우","sourdough"],["에그타르트","eggtart"],["식빵","shokupan"],["스콘","scone"],["꽈배기","twist"],["단팥","redbean"],["포카치아","focaccia"],["보리빵","barley"],["쇼콜라","painchoco"],["초코","choco"]];
 const pinKey=s=>{const b=(s.b||"").replace(/\s+/g,"");let k=null,at=1e9;PIN_WORDS.forEach(([w,key])=>{const p=b.indexOf(w);if(p>=0&&p<at){at=p;k=key}});return k};
-/* 멀리서는 작은 점(겹치지 않게), 12단계 이상 확대하거나 고른 빵집은 캐릭터 얼굴 */
+/* 멀리서는 작은 점(겹치지 않게), 12단계 이상 확대하거나 고른 빵집은 빵 이모지 */
 const pinIcon=i=>{const s=SH[i],on=i===sel,c=AREAS[s.a][1];
 if(!on&&!(lmap&&lmap.getZoom()>=12))return L.divIcon({className:"",iconSize:[0,0],html:`<span class="pin" style="--c:${c}"></span>`});
-const k=pinKey(s);return L.divIcon({className:"",iconSize:[0,0],html:`<span class="bpin${on?" on":""}${k?"":" bus"}" style="--c:${c}${k?`;background-image:url(assets/pins/${k}.png)`:""}"></span>${on?`<b class="pinlabel">${esc(s.n)}</b>`:""}`})};
+const k=pinKey(s);return L.divIcon({className:"",iconSize:[0,0],html:`<span class="bpin${on?" on":""}" style="--c:${c}">${EMO[k]||"🍞"}</span>${on?`<b class="pinlabel">${esc(s.n)}</b>`:""}`})};
 function fitArea(){if(!lmap)return;const pts=SH.filter(s=>MAP_AREAS[mapF][1](s)&&LL[s.n]).map(s=>LL[s.n]);if(pts.length)lmap.fitBounds(pts,{padding:[36,36],maxZoom:15})}
 function pickShop(i){sel=i;drawMap();if(innerWidth<760)$("detail").scrollIntoView({behavior:"smooth",block:"start"})}
 function drawPins(){
@@ -724,7 +743,7 @@ const h=d.h;
 const times=h?`<div class="times"><span>문 여는 시간 ${h.o}</span><span>문 닫는 시간 ${h.c}</span><span>쉬는 날 ${offText(h)}</span>${d.bk?`<span>갓 나온 빵 ${esc(d.bk)}</span>`:''}${srcTag(h)}</div>`:'';
 const info=`${infoCard(d)}<dl><dt>동네</dt><dd>${esc(d.w||"확인 중")}</dd>${d.ad?`<dt>주소</dt><dd>${esc(d.ad)}</dd>`:""}<dt>내릴 정류장</dt><dd>${STOP[d.n]?`${esc(STOP[d.n][0][1])} <small>(걸어서 약 ${walkMin(STOP[d.n][0][2])}분)</small>`:"조사 중"}</dd></dl>${ways(d)}<p class="note">지도에서 빵집을 고르고 '길찾기 → 대중교통'을 누르면 몇 번 버스를 타는지, 버스가 몇 분 남았는지 볼 수 있어요.</p>${h?'<p class="note">문 열 때 빵 종류가 가장 많아요. 인기 빵은 오전에 품절될 수 있어요.</p>':'<p class="note">문 여는 시간과 쉬는 날은 조사 중이에요.</p>'}`;
 const same=LL[d.n]?SH.map((x,i)=>[x,i]).filter(([x,i])=>i!==sel&&LL[x.n]).sort((p,q)=>distM(LL[d.n],LL[p[0].n])-distM(LL[d.n],LL[q[0].n])).slice(0,6):SH.map((x,i)=>[x,i]).filter(([x,i])=>x.a===d.a&&i!==sel);
-$("detail").innerHTML=`<div class="detail"><div class="face">${bread(r?r.k:(d.f===1?"cream":"salt"))}</div><div><h3>${esc(d.n)}${r?`<span class="tag">${esc(r.type)} 대표</span>`:''}</h3><p class="lead" style="margin-bottom:8px">${AREAS[d.a][0]} · ${taste}</p>${info}${busBox(d)}
+$("detail").innerHTML=`<div class="detail"><div class="face">${bread(pinKey(d))}</div><div><h3>${esc(d.n)}${r?`<span class="tag">${esc(r.type)} 대표</span>`:''}</h3><p class="lead" style="margin-bottom:8px">${AREAS[d.a][0]} · ${taste}</p>${info}${busBox(d)}
 <h3 style="margin-top:16px;font-size:18px">가까운 빵집</h3><div class="chips">${same.map(([x,i])=>`<button type="button" data-i="${i}">${esc(x.n)}</button>`).join('')}</div></div></div>`;
 $("detail").querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;if(!MAP_AREAS[mapF][1](SH[sel])){mapF=0;drawMap();fitArea()}else drawMap()});wireBus(d);wireFav($("detail"));wireReviews($("detail"),d.n)}
 
@@ -1119,7 +1138,7 @@ $("myFav").innerHTML=fl.length?`<ul class="myfav">${fl.map(({s,i})=>`<li><img sr
 const n=stp.filter(x=>SH.some(s=>s.n===x)).length;
 $("myCount").textContent=`${n} / ${SH.length}`;
 $("myTitle").textContent=n===0?"아직 빵 여행 준비 중이에요.":n<5?"🥐 빵 초보 여행자":n<10?"🥖 빵지순례 단골":n<20?"🧁 빵 탐험대장":n<SH.length?"👑 제주 빵신에 거의 다 왔어요!":"👑 제주 빵신! 30곳을 다 다녀왔어요.";
-$("myStamps").innerHTML=SH.map((s,i)=>{const on=stp.includes(s.n);return `<a class="stamp${on?" on":""}" href="#map" data-i="${i}"><img src="${pinSrc(s)}" alt=""><span>${esc(s.n)}</span>${on?`<em>쾅!</em>`:""}</a>`}).join("");
+$("myStamps").innerHTML=SH.map((s,i)=>{const on=stp.includes(s.n);return `<a class="stamp${on?" on":""}" href="#map" data-i="${i}"><i class="semo" aria-hidden="true">${EMO[pinKey(s)]||"🍞"}</i><span>${esc(s.n)}</span>${on?`<em>쾅!</em>`:""}</a>`}).join("");
 $("v-my").querySelectorAll("a[data-i]").forEach(a=>a.onclick=()=>{sel=+a.dataset.i;mapF=0});
 wireFav($("v-my"))}
 
@@ -1195,10 +1214,11 @@ function renderBreadResults(){
     location.hash="map";
   });
 }
+function breadCount(i){const {label,match=label}=BREAD_FILTERS[i];return SH.filter(s=>s.b.replace(/\s+/g,"").includes(match)).length}
 function drawBreadPicker(){
   const filters=$("breadFilters");
   filters.innerHTML=BREAD_FILTERS.map(({label},index)=>`<button type="button" class="bread-filter" data-bread="${index}" aria-pressed="${index===selectedBread}">
-    <span class="bread-sticker" aria-hidden="true" style="${stickerPos(index)}"></span>${label}
+    ${label}<small>${breadCount(index)}곳</small>
   </button>`).join("");
   const buttons=filters.querySelectorAll("[data-bread]");
   buttons.forEach(button=>button.onclick=()=>{
@@ -1211,9 +1231,14 @@ function drawBreadPicker(){
   });
   renderBreadResults();
 }
-function drawDex(){
-$("dexList").innerHTML=R.map((d,i)=>`<button type="button" data-i="${i}"><div class="face">${bread(d.k)}</div><b>${d.name}</b><span>${d.type} · ${esc(SH[d.s].n)}</span><span>${d.desc}</span></button>`).join('');
-$("dexList").querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=R[+b.dataset.i].s;location.hash="map"})}
+/* 갓 나온 빵 시간표: 빵집에서 확인한 시간만 넣어요 */
+const FRESH=[["08:00","수와래베이커리","오픈부터 순차적으로 나와요"],["09:00","시스터 필드","크루아상·에그타르트·버터스콘·치아바타"],["09:00","도도베이커리","크림치즈마늘바게트·현무암빵·크루아상 등"],["09:30","시스터 필드","바게트·사워도우·프레첼"],["10:00","백한철꽈배기식빵","탕종식빵 (한정 수량)"],["11:30","무드","대포빵·통새우 소금빵"],["11:30","시스터 필드","우유식빵·씨앗식빵·소금빵"],["12:00","스콘가게 끌림","누네띠네 스콘"],["12:30","시스터 필드","크루아상·버터플라이 2차"],["15:00","무드","2차로 나와요"]];
+let ttF="all";
+function drawDex(){const cur=nowMin(),list=$("ttList"),done=FRESH.every(r=>mins(r[0])<cur);
+list.innerHTML=FRESH.filter(r=>ttF==="all"||(ttF==="am"?mins(r[0])<720:mins(r[0])>=720)).map(r=>{const d=mins(r[0])-cur,soon=d>=0&&d<=60,i=SH.findIndex(x=>x.n===r[1]);
+return `<li class="${soon?"soon":d<0&&!done?"past":""}"><button type="button" data-i="${i}"><b class="t">${r[0]}</b><span><strong>${esc(r[1])}</strong>${soon?`<em>${d?d+"분 뒤":"지금"}</em>`:""}<small>${esc(r[2])}</small></span></button></li>`}).join("")+(done?`<li class="note">오늘 빵은 다 나왔어요. 내일 이 시간에 맞춰 가 보세요.</li>`:"");
+list.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.i>=0){sel=+b.dataset.i;location.hash="map"}});
+document.querySelectorAll(".tt-tabs button").forEach(b=>b.onclick=()=>{ttF=b.dataset.f;document.querySelectorAll(".tt-tabs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));drawDex()})}
 
 /* test */
 let S={step:0,a:[]};

@@ -468,6 +468,11 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 /* 첫 화면 소개 문장: 낱말 중간에서 줄이 바뀌지 않게, 뜻 묶음 단위로만 줄바꿈 */
 .hero-lead{word-break:keep-all;text-wrap:balance}
 .hero-lead span{display:inline-block}
+
+.bread-filter:last-child{grid-column:1/-1;font-size:17px;min-height:46px;border-style:dashed}
+.other-bread{display:flex;gap:8px;margin:8px 0 4px}
+.other-bread input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;font:16px "Noto Sans KR",sans-serif;background:#fff}
+.chips .pick-all{border-color:#19867b;background:#e7f5f0;color:#0b5c53}
 </style>
 </head>
 <body>
@@ -820,6 +825,8 @@ out[k]=l.filter(x=>x.stops<=limit).sort((x,y)=>tot(x)-tot(y)).filter(x=>{const k
 return out}
 const busTime=()=>`${hhmm(nowMin())} 기준 · 출발: ${esc(busFrom.name)} · 제주버스정보시스템 실시간 정보예요. 타는 시간은 노선 거리로 계산한 대략값이에요.`;
 const pickerHTML=(p,ph)=>`<form id="${p}Form" role="search"><label for="${p}Q" class="sr">출발 정류장 이름</label><input id="${p}Q" type="search" placeholder="${ph}" autocomplete="off" enterkeyhint="search" value="${esc(busFrom?busFrom.q:"")}"><button class="go" type="submit">찾기</button><button type="button" id="${p}Gps">📍 내 위치</button></form><div id="${p}Pick" class="chips"></div><div id="${p}Out" aria-live="polite"></div>`;
+/* 정류장 번호 → 이름 (여러 정류장에서 한꺼번에 찾을 때 어디서 타는지 보여 줘요) */
+const stName=id=>{const x=busStations&&busStations.find(s=>s[0]===id);return x?x[1].replace(/\s*\([^)]*\)\s*$/,""):""};
 async function busStationsLoad(){if(!busStations)busStations=await bj("stations");return busStations}
 /* 사람들이 흔히 부르는 이름 → 실제 정류장 이름 */
 const STOP_ALIAS={"제주공항":"제주국제공항","공항":"제주국제공항","제주터미널":"제주버스터미널","시외버스터미널":"제주버스터미널","버스터미널":"제주버스터미널","제주시외버스터미널":"제주버스터미널","서귀포터미널":"서귀포버스터미널","서귀포시외버스터미널":"서귀포버스터미널","도청":"제주도청","제주대":"제주대학교","한라대":"제주한라대학교"};
@@ -830,13 +837,15 @@ const choose=(name,ids,q)=>{busFrom={name,ids,q};pick.innerHTML="";onChoose()};
 $(p+"Form").onsubmit=async e=>{e.preventDefault();let q=inp.value.trim().replace(/\s+/g,"");if(!q)return;q=STOP_ALIAS[q]||q;
 out.innerHTML=`<p class="note">정류장을 찾는 중이에요…</p>`;pick.innerHTML="";
 try{const all=await busStationsLoad(),g=new Map();
-all.forEach(s=>{if(s[1].replace(/\s+/g,"").includes(q)){const k=(s[1].replace(/\s*\([^)]*\)\s*$/,"")||s[1]).replace(/(?<=[가-힣])\d+$/,"");if(!g.has(k))g.set(k,[]);g.get(k).push(s[0])}});
-const names=[...g.keys()].sort((a,b)=>(a.replace(/\s+/g,"")===q?-1:0)-(b.replace(/\s+/g,"")===q?-1:0)||a.length-b.length).slice(0,8);
+const nm=x=>x.replace(/\s*\([^)]*\)\s*$/,"").replace(/\s+/g,""),direct=all.some(s=>nm(s[1]).includes(q));
+all.forEach(s=>{if((direct?nm(s[1]):s[1].replace(/\s+/g,"")).includes(q)){const k=(s[1].replace(/\s*\([^)]*\)\s*$/,"")||s[1]).replace(/(?<=[가-힣])\d+$/,"");if(!g.has(k))g.set(k,[]);g.get(k).push(s[0])}});
+const allNames=[...g.keys()].sort((a,b)=>(a.replace(/\s+/g,"")===q?-1:0)-(b.replace(/\s+/g,"")===q?-1:0)||a.length-b.length),names=allNames.slice(0,24);
 if(!names.length){out.innerHTML=`<p class="note">'${esc(q)}' 정류장을 찾지 못했어요. 정류장 이름 일부만 넣어 보세요. (예: 시청, 터미널)</p>`;return}
 if(names.length===1||names[0].replace(/\s+/g,"")===q)return choose(names[0],g.get(names[0]),inp.value.trim());
-out.innerHTML=`<p class="note">어느 정류장에서 타세요?</p>`;
-pick.innerHTML=names.map((n,i)=>`<button type="button" data-k="${i}">${esc(n)}${g.get(n).length>1?`<small>양쪽 ${g.get(n).length}곳</small>`:""}</button>`).join("");
-pick.querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=names[+b.dataset.k];inp.value=n;choose(n,g.get(n),n)})}
+const area=allNames.flatMap(n=>g.get(n)),word=inp.value.trim();
+out.innerHTML=`<p class="note">'${esc(word)}' 들어간 정류장이 ${allNames.length}곳 있어요. 한 곳을 고르거나, 모두 한꺼번에 찾아보세요.</p>`;
+pick.innerHTML=`<button type="button" class="pick-all" data-all="1">🔎 '${esc(word)}' 정류장 모두에서 찾기<small>${allNames.length}곳</small></button>`+names.map((n,i)=>`<button type="button" data-k="${i}">${esc(n)}${g.get(n).length>1?`<small>양쪽 ${g.get(n).length}곳</small>`:""}</button>`).join("")+(allNames.length>names.length?`<span class="note">…그 밖에 ${allNames.length-names.length}곳</span>`:"");
+pick.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.all){choose(`'${word}' 정류장 ${allNames.length}곳`,area.slice(0,16),word);return}const n=names[+b.dataset.k];inp.value=n;choose(n,g.get(n),n)})}
 catch(err){out.innerHTML=`<p class="note">정류장 목록을 불러오지 못했어요. 잠시 뒤에 다시 해 주세요.</p>`}};
 $(p+"Gps").onclick=()=>{if(!navigator.geolocation){out.innerHTML=`<p class="note">이 브라우저는 위치 찾기를 지원하지 않아요. 정류장 이름을 넣어 주세요.</p>`;return}
 out.innerHTML=`<p class="note">내 위치를 확인하는 중이에요…</p>`;
@@ -855,7 +864,8 @@ if(!BUS_API||!$("busForm"))return;
 const out=$("busOut");
 const show=async()=>{const my=++busRun;out.innerHTML=`<p class="note">${esc(busFrom.name)}에 오는 버스를 찾는 중이에요…</p>`;
 try{const r=await busOptions(busFrom.ids,[[d.n,STOP[d.n]]]);if(my!==busRun)return;const list=(r[d.n]||[]).slice(0,6),cur=nowMin();
-out.innerHTML=(list.length?`<ul>${list.map(x=>`<li><span class="num">${esc(x.num)}</span><span>약 ${x.ride}분 타고(${x.stops}정류장) <b>${esc(x.to)}</b>에서 내려요<br><small>${x.live?`지금 ${x.remain}정류장 전 · 걸어서 약 ${walkMin(x.walk)}분 · <b>${hhmm(cur+x.min+x.ride+walkMin(x.walk))} 도착</b>${x.low?" · 저상버스":""}`:`지금 오고 있는 차 정보가 없어요(종점 출발 등) · 걸어서 약 ${walkMin(x.walk)}분`}</small></span><span class="eta">${!x.live?"시간 미정":x.min<=1?"곧 도착":x.min+"분 뒤"}</span></li>`).join("")}</ul>`
+const mf=new Set(list.map(x=>stName(x.from))).size>1;
+out.innerHTML=(list.length?`<ul>${list.map(x=>`<li><span class="num">${esc(x.num)}</span><span>${mf&&stName(x.from)?`<b>${esc(stName(x.from))}</b>에서 타서 `:""}약 ${x.ride}분 타고(${x.stops}정류장) <b>${esc(x.to)}</b>에서 내려요<br><small>${x.live?`지금 ${x.remain}정류장 전 · 걸어서 약 ${walkMin(x.walk)}분 · <b>${hhmm(cur+x.min+x.ride+walkMin(x.walk))} 도착</b>${x.low?" · 저상버스":""}`:`지금 오고 있는 차 정보가 없어요(종점 출발 등) · 걸어서 약 ${walkMin(x.walk)}분`}</small></span><span class="eta">${!x.live?"시간 미정":x.min<=1?"곧 도착":x.min+"분 뒤"}</span></li>`).join("")}</ul>`
 :`<p class="note"><b>지금 ${esc(busFrom.name)}에서 ${esc(d.n)}까지 갈아타지 않고 가는 버스가 오고 있지 않아요.</b> 갈아타야 하거나, 막차가 끝났을 수 있어요. 위의 카카오맵 버스 길찾기로 갈아타는 길을 확인해 보세요.</p>`)
 +`<p class="note">${busTime()} <button type="button" id="busRe">새로고침</button></p>`;
 $("busRe").onclick=show}
@@ -882,7 +892,8 @@ const show=async()=>{const my=++nowRun;$("nowEx").hidden=true;out.innerHTML=`<p 
 try{const r=await busOptions(busFrom.ids,SH.filter(s=>STOP[s.n]).map(s=>[s.n,STOP[s.n]]));if(my!==nowRun)return;
 const cur=nowMin(),day=new Date().getDay();
 const rows=SH.map((s,i)=>{const o=(r[s.n]||[])[0];if(!o)return null;const arr=cur+(o.live?o.min:0)+o.ride+walkMin(o.walk);return {s,i,o,arr,st:openAt(s.h,day,arr)}}).filter(Boolean).sort((a,b)=>(b.o.live-a.o.live)||a.st.rank-b.st.rank||a.arr-b.arr);
-out.innerHTML=(rows.length?`<p class="note" style="margin-top:12px">갈아타지 않고 갈 수 있는 빵집 <b>${rows.length}곳</b> · 지금 오는 버스로 빨리 도착하는 순서예요. 빵집 이름을 누르면 지도에서 볼 수 있어요.</p><ul>${rows.map(({s,i,o,arr,st})=>`<li><span class="num"><a href="#map" data-i="${i}">${esc(s.n)}</a></span><span>🚌 <b>${esc(o.num)}번</b> ${!o.live?"오는 시간 정보 없음":o.min<=1?"곧 와요":o.min+"분 뒤"} · 약 ${o.ride}분 타고 · 걸어서 ${walkMin(o.walk)}분<br><small>${st.ok?"✅":st.rank===1?"⏳":"⚠️"} ${o.live?"":"바로 탄다면 "}${st.txt}</small></span><span class="eta">${o.live?hhmm(arr)+" 도착":"시간 미정"}</span></li>`).join("")}</ul>`
+const multiFrom=new Set(rows.map(r=>stName(r.o.from))).size>1;
+out.innerHTML=(rows.length?`<p class="note" style="margin-top:12px">갈아타지 않고 갈 수 있는 빵집 <b>${rows.length}곳</b> · 지금 오는 버스로 빨리 도착하는 순서예요. 빵집 이름을 누르면 지도에서 볼 수 있어요.</p><ul>${rows.map(({s,i,o,arr,st})=>`<li><span class="num"><a href="#map" data-i="${i}">${esc(s.n)}</a></span><span>🚌 ${multiFrom&&stName(o.from)?`<b>${esc(stName(o.from))}</b>에서 `:""}<b>${esc(o.num)}번</b> ${!o.live?"오는 시간 정보 없음":o.min<=1?"곧 와요":o.min+"분 뒤"} · 약 ${o.ride}분 타고 · 걸어서 ${walkMin(o.walk)}분<br><small>${st.ok?"✅":st.rank===1?"⏳":"⚠️"} ${o.live?"":"바로 탄다면 "}${st.txt}</small></span><span class="eta">${o.live?hhmm(arr)+" 도착":"시간 미정"}</span></li>`).join("")}</ul>`
 :`<p class="note"><b>지금 ${esc(busFrom.name)}에서 갈아타지 않고 갈 수 있는 빵집이 없어요.</b> 막차가 끝났거나 노선이 닿지 않는 곳이에요. 다른 정류장으로 해 보세요.</p>`)
 +courseHTML(r)+`<p class="note">${SH.length-rows.length}곳은 지금 바로 가는 버스가 없어요(갈아타야 하거나 버스가 운행 중이 아니에요). ${busTime()} <button type="button" id="nowRe">새로고침</button></p>`;
 $("nowRe").onclick=show;
@@ -1205,11 +1216,21 @@ return `<div class="nrow"><div class="face">${bread(d.k)}</div><div><b>${esc(s.n
 /* 순서가 곧 스티커 그림의 칸 번호예요 (윗줄 0~4,아랫줄 5~9). */
 const BREAD_FILTERS=[
   {label:"소금빵"},{label:"베이글"},{label:"크루아상"},{label:"치아바타"},{label:"크림빵"},
-  {label:"바게트"},{label:"맘모스빵",match:"맘모스"},{label:"스콘"},{label:"에그타르트"},{label:"식빵"}
+  {label:"바게트"},{label:"맘모스빵",match:"맘모스"},{label:"스콘"},{label:"에그타르트"},{label:"식빵"},
+  {label:"✏️ 다른 빵 직접 찾기",other:1}
 ];
+/* 같은 빵을 다르게 쓰는 이름 */
+const BREAD_SYN=[["크루아상","크로와상","크로아상"],["캄파뉴","깜빠뉴","깜파뉴"],["휘낭시에","피낭시에"],["브리오슈","브리오쉬"],["꽈배기","트위스트"],["잠봉뵈르","잠봉버터"],["뺑오쇼콜라","팽오쇼콜라","쇼콜라"]];
+let otherBread="";
+/* 대표 메뉴, 메뉴판, 소개 글에서 찾아요 */
+function breadSearch(q){const n=t=>(t||"").replace(/\s+/g,"").toLowerCase(),k=n(q);if(!k)return [];
+const keys=(BREAD_SYN.find(g=>g.some(w=>n(w)===k||k.includes(n(w))))||[k]).map(n);if(!keys.includes(k))keys.push(k);
+return SH.map((shop,index)=>{const I=INFO[shop.n]||{},menu=(I.m||[]).map(x=>x[0]),hit=[shop.b,...menu].filter(t=>keys.some(w=>n(t).includes(w))),intro=keys.some(w=>n(I.intro).includes(w));
+return (hit.length||intro)?{shop,index,hit:[...new Set(hit.flatMap(t=>t.split(/,\s*/)).filter(t=>keys.some(w=>n(t).includes(w))))]}:null}).filter(Boolean)}
 const stickerPos=i=>`background-position:${(i%5)*25}% ${Math.floor(i/5)*100}%`;
 let selectedBread=3;
 function renderBreadResults(){
+  if(BREAD_FILTERS[selectedBread].other)return renderOtherBread();
   const {label,match=label}=BREAD_FILTERS[selectedBread];
   const matches=SH.map((shop,index)=>({shop,index})).filter(({shop})=>shop.b.replace(/\s+/g,"").includes(match));
   $("breadResults").innerHTML=`<h3>${label} 대표 빵집</h3>
@@ -1222,6 +1243,18 @@ function renderBreadResults(){
     location.hash="map";
   });
 }
+function renderOtherBread(){
+  const box=$("breadResults"),list=otherBread?breadSearch(otherBread):null;
+  box.innerHTML=`<h3>다른 빵 직접 찾기</h3>
+    <form class="other-bread" role="search"><label for="otherBreadQ" class="sr">찾고 싶은 빵 이름</label><input id="otherBreadQ" type="search" placeholder="예: 휘낭시에, 꽈배기, 포카치아" value="${esc(otherBread)}" autocomplete="off" enterkeyhint="search"><button class="go" type="submit">찾기</button></form>
+    ${list===null?'<p class="note">빵집 30곳의 대표 메뉴와 메뉴판에서 찾아 드려요.</p>':list.length?`<p class="note">"${esc(otherBread)}" 있는 빵집 ${list.length}곳</p><ul class="bread-result-list">${list.map(({shop,index,hit})=>`<li>
+      <div><strong>${esc(shop.n)}</strong><span>${AREAS[shop.a][0]} · ${esc(hit.length?hit.slice(0,3).join(", "):"소개 글에 나와요")}</span></div>
+      <button type="button" class="ghost" data-index="${index}" aria-label="${esc(shop.n)} 빵집 보러 가기">빵집 보러 가기</button>
+    </li>`).join("")}</ul>`:`<p>"${esc(otherBread)}" 메뉴가 있는 빵집을 찾지 못했어요. 이름을 짧게 넣어 보세요. (예: 크림치즈 → 크림)</p>`}`;
+  const f=box.querySelector("form"),inp=box.querySelector("input");
+  f.onsubmit=e=>{e.preventDefault();otherBread=inp.value.trim().slice(0,20);renderOtherBread();const i2=$("otherBreadQ");if(i2)i2.focus()};
+  box.querySelectorAll("[data-index]").forEach(b=>b.onclick=()=>{sel=Number(b.dataset.index);location.hash="map"});
+}
 function drawBreadPicker(){
   const filters=$("breadFilters");
   filters.innerHTML=BREAD_FILTERS.map(({label},index)=>`<button type="button" class="bread-filter" data-bread="${index}" aria-pressed="${index===selectedBread}">
@@ -1232,6 +1265,7 @@ function drawBreadPicker(){
     selectedBread=Number(button.dataset.bread);
     buttons.forEach(option=>option.setAttribute("aria-pressed",String(option===button)));
     renderBreadResults();
+    if(BREAD_FILTERS[selectedBread].other){const i=$("otherBreadQ");if(i)i.focus({preventScroll:true})}
     /* 고른 빵의 빵집 목록이 화면 밖이면 그쪽으로 내려가요 */
     const res=$("breadResults"),r=res.getBoundingClientRect();
     if(r.top>innerHeight*0.6)res.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});

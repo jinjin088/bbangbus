@@ -492,6 +492,33 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 .fres .pub-sub a{color:#19867b}
 .fres article.pub-star{border-color:#f3c98b}
 .find-sug .sug-tag.pub{color:#8a5a1c;background:#fff1dc;font-family:"Noto Sans KR",sans-serif}
+
+/* 🎫 빵지순례 승차권 */
+.tk-open{margin-top:14px}
+.ticket{margin-top:12px;max-width:480px;border:2px solid #f3c98b;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 6px 18px rgba(120,70,10,.1)}
+.tk-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#ff8a3d;color:#fff;font-family:"Jua",sans-serif}
+.tk-top b{font-size:20px;font-weight:400}
+.tk-body{padding:14px 18px 6px}
+.tk-route{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.tk-route small,.tk-via small,.tk-stats small{display:block;color:var(--soft);font-size:12px}
+.tk-route strong{font:22px/1.2 "Jua",sans-serif;word-break:keep-all}
+.tk-route i{font:24px "Jua",sans-serif;color:#ff8a3d;font-style:normal;padding-bottom:2px}
+.tk-via{margin:10px 0 0;font-size:14px}
+.tk-via small{display:inline;margin-right:4px}
+.tk-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding:10px 14px;border-radius:12px;background:#e7f5f0}
+.tk-stats b{font:19px "Jua",sans-serif;color:#0b5c53;font-weight:400}
+.tk-area{margin:8px 0 0;font-size:13px;color:var(--soft)}
+.tk-foot{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:12px;padding:10px 18px;border-top:2px dashed #f3c98b;font-size:12px;color:var(--soft)}
+.tk-ways{margin-top:10px}
+/* 🚌 같은 버스로 이어 가기 */
+.samebus{margin-top:14px;padding:12px 14px;border:2px solid #cfe9e1;border-radius:16px;background:#f4fbf8}
+.samebus h4{margin:0 0 6px;font:17px "Jua",sans-serif}
+.samebus p{margin:6px 0 0;line-height:2}
+.samebus .bnum{display:inline-block;padding:0 8px;border-radius:8px;background:#19867b;color:#fff;font-size:14px;margin-right:2px}
+.samebus .sb-go{border:0;background:none;padding:0 2px;font:inherit;font-weight:700;color:#0b5c53;text-decoration:underline;cursor:pointer;min-height:32px}
+.samebus small{color:var(--soft);font-size:12px;margin-right:6px}
+.samebus .sb-item{white-space:nowrap}
+.samebus .note{line-height:1.5;margin-top:6px}
 </style>
 </head>
 <body>
@@ -574,6 +601,7 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 <h2>📒 내 빵 수첩</h2><p class="lead">찜한 빵집과 다녀온 빵집 도장을 모아요. 이 기기(브라우저)에만 저장돼요.</p>
 <h3 class="myh">♥ 찜한 빵집</h3><div id="myFav"></div>
 <h3 class="myh">🍞 빵 도장 <span id="myCount"></span></h3><p class="note" id="myTitle"></p><div class="stamps" id="myStamps"></div>
+<div id="myTicketBox"></div>
 <p class="note">빵 지도에서 빵집을 고르고 <b>♡ 찜하기</b>나 <b>🍞 다녀왔어요</b>를 누르면 여기에 모여요.</p>
 </div></section>
 <section id="v-about" hidden><div class="panel">
@@ -774,9 +802,9 @@ const h=d.h;
 const times=h?`<div class="times"><span>문 여는 시간 ${h.o}</span><span>문 닫는 시간 ${h.c}</span><span>쉬는 날 ${offText(h)}</span>${d.bk?`<span>갓 나온 빵 ${esc(d.bk)}</span>`:''}${srcTag(h)}</div>`:'';
 const info=`${infoCard(d)}<dl><dt>동네</dt><dd>${esc(d.w||"확인 중")}</dd>${d.ad?`<dt>주소</dt><dd>${esc(d.ad)}</dd>`:""}<dt>내릴 정류장</dt><dd>${STOP[d.n]?`${esc(STOP[d.n][0][1])} <small>(걸어서 약 ${walkMin(STOP[d.n][0][2])}분)</small>`:"조사 중"}</dd></dl>${ways(d)}<p class="note">지도에서 빵집을 고르고 '길찾기 → 대중교통'을 누르면 몇 번 버스를 타는지, 버스가 몇 분 남았는지 볼 수 있어요.</p>${h?'<p class="note">문 열 때 빵 종류가 가장 많아요. 인기 빵은 오전에 품절될 수 있어요.</p>':'<p class="note">문 여는 시간과 쉬는 날은 조사 중이에요.</p>'}`;
 const same=LL[d.n]?SH.map((x,i)=>[x,i]).filter(([x,i])=>i!==sel&&LL[x.n]).sort((p,q)=>distM(LL[d.n],LL[p[0].n])-distM(LL[d.n],LL[q[0].n])).slice(0,6):SH.map((x,i)=>[x,i]).filter(([x,i])=>x.a===d.a&&i!==sel);
-$("detail").innerHTML=`<div class="detail"><div class="face">${bread(pinKey(d))}</div><div><h3>${esc(d.n)}${r?`<span class="tag">${esc(r.type)} 대표</span>`:''}</h3><p class="lead" style="margin-bottom:8px">${AREAS[d.a][0]} · ${taste}</p>${info}${busBox(d)}
+$("detail").innerHTML=`<div class="detail"><div class="face">${bread(pinKey(d))}</div><div><h3>${esc(d.n)}${r?`<span class="tag">${esc(r.type)} 대표</span>`:''}</h3><p class="lead" style="margin-bottom:8px">${AREAS[d.a][0]} · ${taste}</p>${info}${sameBusBox(d)}${busBox(d)}
 <h3 style="margin-top:16px;font-size:18px">가까운 빵집</h3><div class="chips">${same.map(([x,i])=>`<button type="button" data-i="${i}">${esc(x.n)}</button>`).join('')}</div></div></div>`;
-$("detail").querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;if(!MAP_AREAS[mapF][1](SH[sel])){mapF=0;drawMap();fitArea()}else drawMap()});wireBus(d);wireFav($("detail"));wireReviews($("detail"),d.n)}
+$("detail").querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;if(!MAP_AREAS[mapF][1](SH[sel])){mapF=0;drawMap();fitArea()}else drawMap()});wireBus(d);$("detail").querySelectorAll(".sb-go").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;if(!MAP_AREAS[mapF][1](SH[sel])){mapF=0;drawMap();fitArea()}else drawMap()});wireFav($("detail"));wireReviews($("detail"),d.n)}
 
 /* 버스찾기: 제주 버스정보시스템 실시간 도착 정보. 중계 서버(worker/bus-relay.js)를 거쳐 불러와요 */
 const BUS_API_URL="https://round-cell-43b9.ekfrl818.workers.dev"; /* Cloudflare Worker 주소 (worker/bus-relay.js를 배포한 곳) */
@@ -874,6 +902,12 @@ const near=all.map(s=>[s,Math.hypot((s[2]-la)*111000,(s[3]-lo)*93000)]).filter(x
 if(!near.length){out.innerHTML=`<p class="note">350m 안에 버스 정류장이 없어요. 정류장 이름을 넣어 주세요.</p>`;return}
 inp.value="";choose(`${near[0][0][1]} 주변`,near.map(x=>x[0][0]),"")}catch(e){out.innerHTML=`<p class="note">정류장 목록을 불러오지 못했어요.</p>`}},
 ()=>{out.innerHTML=`<p class="note">위치를 확인하지 못했어요. 정류장 이름을 넣어 주세요.</p>`},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}}
+/* 🚌 같은 버스로 이어 가기: 이 빵집 근처(350m 안) 정류장에서 탄 버스가 그대로 지나가는 다른 빵집이에요.
+   제주버스정보시스템 노선 정보로 미리 계산했어요(정류장 수는 이 빵집에서 내릴 곳까지, 25정거장 이내만) */
+const SAME_BUS={"RNR":[],"보엠":[["312",[["베이커블",2],["준클라시코",3],["아우어 베이커리",18],["동글베이커리",22]]],["312-1",[["준클라시코",3],["아우어 베이커리",18],["동글베이커리",22],["픽업 카페",22]]]],"겹겹의 의도":[["461",[["베이커블",1],["준클라시코",1],["행복밀",12],["동글베이커리",17]]],["455",[["베이커블",1],["준클라시코",1],["프랩베이커리",6],["픽업 카페",18]]]],"무드":[["331",[["프랩베이커리",1],["베이커블",8],["행복밀",10],["아우어 베이커리",14]]],["3004",[["프랩베이커리",1],["베이커블",7],["픽업 카페",14],["아우어 베이커리",19]]]],"베이커리 온유":[["452",[["베이커블",10],["무드",22],["프랩베이커리",23]]],["355",[["프랩베이커리",11],["준클라시코",13],["행복밀",23]]]],"프랩베이커리":[["325",[["준클라시코",1],["보엠",7],["베이커블",13],["동글베이커리",17]]],["331",[["무드",1],["베이커블",7],["행복밀",10],["아우어 베이커리",14]]]],"행복밀":[["331",[["아우어 베이커리",3],["베이커리 우빵",4],["무드",10],["프랩베이커리",11]]],["440",[["보엠",12],["픽업 카페",15],["베이커블",16],["아우어 베이커리",20]]]],"베이커블":[["461",[["겹겹의 의도",1],["준클라시코",2],["행복밀",13],["동글베이커리",18]]],["455",[["겹겹의 의도",1],["준클라시코",2],["프랩베이커리",7],["픽업 카페",19]]]],"제주쌀빵":[["315",[["베이커리 온유",13],["행복밀",16],["동글베이커리",21],["픽업 카페",21]]],["446",[["준클라시코",5],["베이커리 온유",15],["픽업 카페",22]]]],"동글베이커리":[["312",[["아베베 베이커리",1],["픽업 카페",1],["아우어 베이커리",5],["준클라시코",19]]],["332",[["아베베 베이커리",1],["픽업 카페",1],["행복밀",5],["스콘가게 끌림",18]]]],"빵귿":[["432",[["아우어 베이커리",2],["아베베 베이커리",12],["동글베이커리",13],["픽업 카페",13]]],["320",[["보엠",8],["겹겹의 의도",14],["베이커블",14],["베이커리 온유",24]]]],"픽업 카페":[["312",[["동글베이커리",1],["아베베 베이커리",1],["아우어 베이커리",5],["준클라시코",19]]],["332",[["동글베이커리",1],["아베베 베이커리",1],["행복밀",5],["스콘가게 끌림",18]]]],"베이커리 우빵":[["331",[["아우어 베이커리",1],["행복밀",4],["무드",14],["프랩베이커리",15]]],["337",[["아우어 베이커리",1],["보엠",13],["겹겹의 의도",17],["베이커블",17]]]],"세빵스":[["421",[["아베베 베이커리",12],["동글베이커리",13],["픽업 카페",13],["진진제과",24]]]],"아우어 베이커리":[["331",[["베이커리 우빵",1],["행복밀",3],["무드",13],["프랩베이커리",14]]],["312",[["동글베이커리",4],["픽업 카페",4],["아베베 베이커리",5],["준클라시코",14]]]],"준클라시코":[["325",[["프랩베이커리",1],["보엠",8],["베이커블",14],["동글베이커리",16]]],["312",[["보엠",2],["베이커블",4],["아우어 베이커리",14],["동글베이커리",18]]]],"진진제과":[["440",[["아우어 베이커리",2],["포부",2],["동글베이커리",7],["픽업 카페",7]]],["426",[["베이커리 우빵",1],["아베베 베이커리",6],["동글베이커리",7],["픽업 카페",7]]]],"포부":[["440",[["진진제과",1],["아우어 베이커리",4],["동글베이커리",9],["픽업 카페",9]]],["426",[["진진제과",1],["베이커리 우빵",3],["아베베 베이커리",8],["동글베이커리",9]]]],"아베베 베이커리":[["312",[["동글베이커리",1],["픽업 카페",1],["아우어 베이커리",6],["준클라시코",20]]],["325",[["동글베이커리",1],["픽업 카페",1],["준클라시코",16],["프랩베이커리",17]]]],"스콘가게 끌림":[["421",[["세빵스",4],["아베베 베이커리",17],["동글베이커리",18],["픽업 카페",18]]],["3002",[["아베베 베이커리",13],["동글베이커리",14],["픽업 카페",14],["아우어 베이커리",20]]]],"백한철꽈배기식빵":[],"수와래베이커리":[["201",[["남양당",8],["도도베이커리",21]]],["623",[["남양당",11]]]],"아왜낭목제빵소":[["600",[["시스터 필드",5],["겹겹의 의도",16],["베이커블",16]]],["652",[["다미안",13],["도도베이커리",25]]]],"소소림":[["5001",[["도도베이커리",4],["남양당",16],["수와래베이커리",24]]],["5006",[["도도베이커리",4],["시스터 필드",14],["봉주르마담",15]]]],"남양당":[["510",[["수와래베이커리",7],["도도베이커리",12],["시스터 필드",25]]],["500-2",[["도도베이커리",3],["시스터 필드",5]]]],"보래드베이커스":[["520",[["남양당",11],["도도베이커리",13],["다미안",23]]],["680",[["다미안",18]]]],"봉주르마담":[["531",[["시스터 필드",1],["도도베이커리",16],["소소림",20]]],["800",[["시스터 필드",1],["겹겹의 의도",11],["베이커블",11]]]],"시스터 필드":[["531",[["봉주르마담",1],["도도베이커리",14],["소소림",18]]],["901",[["도도베이커리",2],["겹겹의 의도",8],["베이커블",8]]]],"도도베이커리":[["520",[["다미안",10],["보래드베이커스",12],["남양당",23],["아왜낭목제빵소",25]]],["510",[["남양당",12],["시스터 필드",13],["봉주르마담",14],["수와래베이커리",20]]]],"다미안":[["642",[["봉주르마담",3],["소소림",17],["도도베이커리",22]]],["520",[["도도베이커리",10],["아왜낭목제빵소",13],["보래드베이커스",23]]]]};
+function sameBusBox(d){const L=(SAME_BUS[d.n]||[]).map(([num,list])=>[num,list.filter(([n])=>SH.some(s=>s.n===n))]).filter(([,l])=>l.length);
+if(!L.length)return "";
+return `<div class="samebus"><h4>🚌 같은 버스로 이어 가기</h4>${L.map(([num,list])=>`<p><b class="bnum">${esc(num)}번</b> 타면 ${list.map(([n,k])=>`<span class="sb-item"><button type="button" class="sb-go" data-i="${SH.findIndex(s=>s.n===n)}">${esc(n)}</button><small>${k}정거장</small></span>`).join(" ")}</p>`).join("")}<p class="note">이 빵집 근처 정류장에서 타면 갈아타지 않고 가요. 시간표는 아래 버스 찾기에서 확인하세요.</p></div>`}
 function busBox(d){
 if(!STOP[d.n])return "";
 return `<div class="bus"><h3>🚌 버스찾기 <span class="tag">실시간</span></h3>
@@ -1179,7 +1213,49 @@ $("myCount").textContent=`${n} / ${SH.length}`;
 $("myTitle").textContent=n===0?"아직 빵 여행 준비 중이에요.":n<5?"🥐 빵 초보 여행자":n<10?"🥖 빵지순례 단골":n<20?"🧁 빵 탐험대장":n<SH.length?"👑 제주 빵신에 거의 다 왔어요!":"👑 제주 빵신! 30곳을 다 다녀왔어요.";
 $("myStamps").innerHTML=SH.map((s,i)=>{const on=stp.includes(s.n);return `<a class="stamp${on?" on":""}" href="#map" data-i="${i}"><i class="semo" aria-hidden="true">${EMO[pinKey(s)]||"🍞"}</i><span>${esc(s.n)}</span>${on?`<em>쾅!</em>`:""}</a>`}).join("");
 $("v-my").querySelectorAll("a[data-i]").forEach(a=>a.onclick=()=>{sel=+a.dataset.i;mapF=0});
+drawTicketBox(stp.filter(x=>SH.some(s=>s.n===x)));
 wireFav($("v-my"))}
+/* 🎫 빵지순례 승차권: 다녀온 빵집(도장 찍은 순서)으로 버스 승차권 모양 카드를 만들어요. 이미지로 저장하거나 공유할 수 있어요 */
+let ticketOpen=false;
+function ticketData(names){const shops=names.map(n=>SH.find(s=>s.n===n));const area=[0,1,2].map(a=>shops.filter(s=>s.a===a).length);
+const d=new Date(),date=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;
+const n=shops.length,grade=n<5?"빵 초보 여행자":n<10?"빵지순례 단골":n<20?"빵 탐험대장":n<SH.length?"제주 빵신 후보":"제주 빵신";
+let h=0;for(const c of names.join("|"))h=(h*31+c.charCodeAt(0))>>>0;
+return {shops,area,date,n,grade,no:String(h%1000000).padStart(6,"0")}}
+const tkVia=t=>{const m=t.shops.slice(1,-1).map(s=>s.n);return m.length>4?m.slice(0,4).join(" · ")+` 외 ${m.length-4}곳`:m.join(" · ")};
+function ticketHTML(t){
+return `<div class="ticket" id="ticketCard"><div class="tk-top"><b>🚌 빵버스</b><span>빵지순례 승차권</span></div>
+<div class="tk-body"><div class="tk-route"><div><small>출발</small><strong>${esc(t.shops[0].n)}</strong></div><i aria-hidden="true">→</i><div><small>도착</small><strong>${esc(t.shops[t.n-1].n)}</strong></div></div>
+${t.n>2?`<p class="tk-via"><small>경유</small> ${esc(tkVia(t))}</p>`:""}
+<div class="tk-stats"><span><small>다녀온 빵집</small><b>${t.n}곳</b></span><span><small>등급</small><b>${esc(t.grade)}</b></span></div>
+<p class="tk-area">제주시 서부 ${t.area[0]} · 제주시 동부 ${t.area[1]} · 서귀포 ${t.area[2]}</p></div>
+<div class="tk-foot"><span>No. ${t.no}</span><span>${t.date}</span><span>bbangbus.vercel.app</span></div></div>`}
+function drawTicketBox(names){const box=$("myTicketBox");if(!box)return;
+if(!names.length){box.innerHTML="";return}
+box.innerHTML=`<button type="button" class="ghost tk-open" aria-expanded="${ticketOpen}">${ticketOpen?"🎫 승차권 접기":"🎫 내 빵지순례 승차권 만들기"}</button>`+(ticketOpen?ticketHTML(ticketData(names))+`<div class="ways tk-ways"><button type="button" class="tk-save">🖼️ 이미지로 저장</button>${navigator.canShare?`<button type="button" class="tk-share">📤 공유하기</button>`:""}</div><p class="note">도장을 찍은 순서대로 출발 → 도착이 정해져요. 이 기기에만 저장된 기록으로 만들어요.</p>`:"");
+box.querySelector(".tk-open").onclick=()=>{ticketOpen=!ticketOpen;drawTicketBox(names);if(ticketOpen)$("ticketCard").scrollIntoView({block:"nearest",behavior:"smooth"})};
+const t=ticketData(names),sv=box.querySelector(".tk-save"),sh=box.querySelector(".tk-share");
+if(sv)sv.onclick=()=>ticketCanvas(t).toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="빵지순례-승차권.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+if(sh)sh.onclick=()=>ticketCanvas(t).toBlob(async b=>{const f=new File([b],"빵지순례-승차권.png",{type:"image/png"});
+try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"빵버스 빵지순례 승차권",text:`제주 빵집 ${t.n}곳 다녀왔어요! 🚌🍞 https://bbangbus.vercel.app`});else await navigator.share({title:"빵버스",text:`제주 빵집 ${t.n}곳 다녀왔어요! 🚌🍞`,url:"https://bbangbus.vercel.app"})}catch(e){}})}
+/* 이미지로 저장할 때 쓰는 그림(캔버스). 화면의 승차권과 같은 내용을 그려요 */
+function ticketCanvas(t){const W=720,H=440,c=document.createElement("canvas");c.width=W*2;c.height=H*2;const g=c.getContext("2d");g.scale(2,2);
+const F='"Noto Sans KR",sans-serif',J='"Jua","Noto Sans KR",sans-serif',rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+g.fillStyle="#fff4e6";g.fillRect(0,0,W,H);
+rr(20,20,W-40,H-40,24);g.fillStyle="#fff";g.fill();g.lineWidth=3;g.strokeStyle="#f3c98b";g.stroke();
+g.save();rr(20,20,W-40,H-40,24);g.clip();g.fillStyle="#ff8a3d";g.fillRect(20,20,W-40,64);g.restore();
+g.fillStyle="#fff";g.font=`28px ${J}`;g.textBaseline="middle";g.fillText("🚌 빵버스",44,52);g.font=`20px ${J}`;g.textAlign="right";g.fillText("빵지순례 승차권",W-44,52);g.textAlign="left";
+const fit=(txt,max,size,font)=>{let z=size;do{g.font=`${z}px ${font}`;z--}while(g.measureText(txt).width>max&&z>12);return txt};
+g.fillStyle="#9a7b5c";g.font=`15px ${F}`;g.fillText("출발",44,118);g.fillText("도착",W/2+30,118);
+g.fillStyle="#3b2a1a";fit(t.shops[0].n,W/2-90,32,J);g.fillText(t.shops[0].n,44,152);fit(t.shops[t.n-1].n,W/2-90,32,J);g.fillText(t.shops[t.n-1].n,W/2+30,152);
+g.fillStyle="#ff8a3d";g.font=`30px ${J}`;g.fillText("→",W/2-20,150);
+let y=200;if(t.n>2){const mid=tkVia(t);g.fillStyle="#9a7b5c";g.font=`15px ${F}`;g.fillText("경유",44,y);g.fillStyle="#3b2a1a";fit(mid,W-150,18,F);g.fillText(mid,90,y);y+=44}
+g.fillStyle="#e7f5f0";rr(44,y-6,W-88,64,14);g.fill();g.fillStyle="#19867b";g.font=`15px ${F}`;g.fillText("다녀온 빵집",64,y+14);g.fillText("등급",W/2+10,y+14);
+g.fillStyle="#0b5c53";g.font=`24px ${J}`;g.fillText(t.n+"곳",64,y+42);g.fillText(t.grade,W/2+10,y+42);
+g.fillStyle="#9a7b5c";g.font=`15px ${F}`;g.fillText(`제주시 서부 ${t.area[0]} · 제주시 동부 ${t.area[1]} · 서귀포 ${t.area[2]}`,44,y+86);
+g.setLineDash([8,6]);g.strokeStyle="#f3c98b";g.lineWidth=2;g.beginPath();g.moveTo(40,H-74);g.lineTo(W-40,H-74);g.stroke();g.setLineDash([]);
+g.fillStyle="#9a7b5c";g.font=`14px ${F}`;g.fillText("No. "+t.no,44,H-46);g.textAlign="center";g.fillText(t.date,W/2,H-46);g.textAlign="right";g.fillText("bbangbus.vercel.app",W-44,H-46);
+return c}
 
 /* 빵버스 후기: Supabase에 저장해요. 여기에는 브라우저에 공개해도 되는 publishable 키만 넣어요. 관리자 키(service_role)는 절대 넣지 않아요 */
 const RV={url:"https://wbtkjtqhtorclwiofwcn.supabase.co",key:"sb_publishable_RZ6sex1j5Vg3atsK9m0r2A_fNo5oGuV"};
@@ -1428,7 +1504,7 @@ function pubIntro(name){const t=pubTags(name);
 if(t.kind==="info")return `<p class="pub-info">⭐ 대표 빵 <b>${t.I.bread.map(esc).join(", ")}</b></p><p class="pub-sub">${esc(t.I.intro)} <small>· 출처 <a href="${esc(t.I.src)}" target="_blank" rel="noopener">${esc(t.I.srcName||"링크")}</a>${t.I.checked?` (${esc(t.I.checked)})`:""}</small></p>`;
 if(t.kind==="fran")return `<p class="pub-sub">🏷️ 프랜차이즈 매장이에요</p>`;
 if(t.kind==="name")return `<p class="pub-sub">${t.emo} 가게 이름으로 보면 <b>${esc(t.word)}</b> 가게예요</p>`;
-return `<p class="pub-sub">아직 소개가 없어요. 후기에서 인기 메뉴를 확인해 보세요.</p>`}
+return ""}
 const pubShort=name=>{const t=pubTags(name);return t.kind==="info"?"⭐ "+t.I.bread.slice(0,2).join(", "):t.kind==="fran"?"🏷️ 프랜차이즈":t.kind==="name"?t.emo+" "+t.word:""};
 function mapSearchLink(query){
   return "https://map.kakao.com/link/search/"+encodeURIComponent("제주 "+query);
@@ -1452,7 +1528,7 @@ function runFind(query){
   if(!registered.length&&!others.length){
     out.innerHTML=`<div class="empty" role="status"><b>"${esc(text)}"에 맞는 빵집을 찾지 못했어요</b><p>띄어쓰기를 바꾸거나, 동네 이름만 넣어 보세요. 카카오맵에서 더 넓게 찾아볼 수도 있어요.</p>${tryChips}<div class="ways"><a href="${mapSearchLink(text)}" target="_blank" rel="noopener">카카오맵에서 찾기</a></div></div>`;
     bindTry();return}
-  const publicCard=([name,address])=>`<article${PUB_INFO[name]?' class="pub-star"':""}><h4>${esc(name)}</h4><p>${esc(address)}</p>${pubIntro(name)}<div class="ways"><a href="${mapSearchLink(address+" "+name)}" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="nv" href="https://map.naver.com/p/search/${encodeURIComponent(name+" "+address.replace("제주특별자치도 ",""))}" target="_blank" rel="noopener">💬 네이버 후기 보기</a></div></article>`;
+  const publicCard=([name,address])=>`<article${PUB_INFO[name]?' class="pub-star"':""}><h4>${esc(name)}</h4><p>${esc(address)}</p>${pubIntro(name)}<div class="ways"><a href="${mapSearchLink(address+" "+name)}" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="nv" href="https://map.naver.com/p/search/${encodeURIComponent(name+" "+address.replace("제주특별자치도 ",""))}" target="_blank" rel="noopener">💬 인기 메뉴·후기 보기</a></div></article>`;
   /* 대표 빵을 확인한 곳을 먼저 보여 줘요 */
   others.sort((a,b)=>(PUB_INFO[b[0]]?1:0)-(PUB_INFO[a[0]]?1:0));
   out.innerHTML=`

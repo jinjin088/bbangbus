@@ -821,14 +821,16 @@ return out}
 const busTime=()=>`${hhmm(nowMin())} 기준 · 출발: ${esc(busFrom.name)} · 제주버스정보시스템 실시간 정보예요. 타는 시간은 노선 거리로 계산한 대략값이에요.`;
 const pickerHTML=(p,ph)=>`<form id="${p}Form" role="search"><label for="${p}Q" class="sr">출발 정류장 이름</label><input id="${p}Q" type="search" placeholder="${ph}" autocomplete="off" enterkeyhint="search" value="${esc(busFrom?busFrom.q:"")}"><button class="go" type="submit">찾기</button><button type="button" id="${p}Gps">📍 내 위치</button></form><div id="${p}Pick" class="chips"></div><div id="${p}Out" aria-live="polite"></div>`;
 async function busStationsLoad(){if(!busStations)busStations=await bj("stations");return busStations}
+/* 사람들이 흔히 부르는 이름 → 실제 정류장 이름 */
+const STOP_ALIAS={"제주공항":"제주국제공항","공항":"제주국제공항","제주터미널":"제주버스터미널","시외버스터미널":"제주버스터미널","버스터미널":"제주버스터미널","제주시외버스터미널":"제주버스터미널","서귀포터미널":"서귀포버스터미널","서귀포시외버스터미널":"서귀포버스터미널","도청":"제주도청","제주대":"제주대학교","한라대":"제주한라대학교"};
 /* 출발 정류장 고르기 (이름 검색 또는 내 위치). 고르면 onChoose 실행. busFrom은 두 화면이 같이 써요 */
 function stationPicker(p,onChoose){
 const out=$(p+"Out"),pick=$(p+"Pick"),inp=$(p+"Q");
 const choose=(name,ids,q)=>{busFrom={name,ids,q};pick.innerHTML="";onChoose()};
-$(p+"Form").onsubmit=async e=>{e.preventDefault();const q=inp.value.trim().replace(/\s+/g,"");if(!q)return;
+$(p+"Form").onsubmit=async e=>{e.preventDefault();let q=inp.value.trim().replace(/\s+/g,"");if(!q)return;q=STOP_ALIAS[q]||q;
 out.innerHTML=`<p class="note">정류장을 찾는 중이에요…</p>`;pick.innerHTML="";
 try{const all=await busStationsLoad(),g=new Map();
-all.forEach(s=>{if(s[1].replace(/\s+/g,"").includes(q)){const k=s[1].replace(/\s*\([^)]*\)\s*$/,"")||s[1];if(!g.has(k))g.set(k,[]);g.get(k).push(s[0])}});
+all.forEach(s=>{if(s[1].replace(/\s+/g,"").includes(q)){const k=(s[1].replace(/\s*\([^)]*\)\s*$/,"")||s[1]).replace(/(?<=[가-힣])\d+$/,"");if(!g.has(k))g.set(k,[]);g.get(k).push(s[0])}});
 const names=[...g.keys()].sort((a,b)=>(a.replace(/\s+/g,"")===q?-1:0)-(b.replace(/\s+/g,"")===q?-1:0)||a.length-b.length).slice(0,8);
 if(!names.length){out.innerHTML=`<p class="note">'${esc(q)}' 정류장을 찾지 못했어요. 정류장 이름 일부만 넣어 보세요. (예: 시청, 터미널)</p>`;return}
 if(names.length===1||names[0].replace(/\s+/g,"")===q)return choose(names[0],g.get(names[0]),inp.value.trim());
@@ -924,7 +926,7 @@ AREA_KEYS.forEach((ks,i)=>{if(ks.some(k=>qs.includes(k)&&!(o.from||"").includes(
 return o}
 /* ② 출발 정류장 찾기: 제주 버스 정류장 4,300여 곳에서 이름으로 찾아요 */
 async function chatStation(key){
-const all=await busStationsLoad(),k=key.replace(/\s/g,""),base=n=>n.replace(/\s*\([^)]*\)\s*$/,"").replace(/\s/g,"");
+const all=await busStationsLoad(),k0=key.replace(/\s/g,""),k=STOP_ALIAS[k0]||k0,base=n=>n.replace(/\s*\([^)]*\)\s*$/,"").replace(/\s/g,"");
 let hit=all.filter(s=>base(s[1]).replace(/\d+$/,"")===k&&!s[1].includes("하차전용")&&!s[1].includes("가상"));
 if(!hit.length){const g=new Map();all.forEach(s=>{const b=base(s[1]);if(b.includes(k)&&!s[1].includes("가상")){if(!g.has(b))g.set(b,[]);g.get(b).push(s)}});
 const best=[...g.keys()].sort((a,b)=>a.length-b.length)[0];if(best)hit=g.get(best)}

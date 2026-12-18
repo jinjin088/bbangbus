@@ -420,6 +420,22 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 .photo-btn{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:6px 14px;border-radius:20px;background:#fff1dc;color:#7a3e06;border:1.5px solid #f0a33a;font:15px "Jua",sans-serif;text-decoration:none}
 .photo-btn:hover{background:#ffe2bf}
 .photo-note{display:block;margin-top:4px;font-size:12px}
+
+.photo-btn.rv-link{background:#eef7e4;color:#2f5a0c;border-color:#7cb342}
+.rvbox{margin:0 0 14px;padding:14px;border-radius:18px;background:#fff;border:2px solid var(--line)}
+.rvbox h3{margin:0;font:19px "Jua",sans-serif}.rvbox h3 small{font:14px "Noto Sans KR",sans-serif;color:var(--soft)}
+.rv-form{display:grid;gap:8px;margin-top:8px;padding:10px;border-radius:14px;background:#fffaf2}
+.rv-tags{display:flex;flex-wrap:wrap;gap:6px}
+.rv-chip{min-height:34px;padding:0 12px;border-radius:18px;border:1.5px solid #f0d9b8;background:#fff;font-size:14px;cursor:pointer;color:var(--ink)}
+.rv-chip[aria-pressed=true]{background:#ffe2bf;border-color:#ffb36b}
+.rv-star{font-size:26px;line-height:1;background:none;border:none;cursor:pointer;color:#d9cbb6;padding:0 2px;min-width:34px;min-height:34px}
+.rv-star.on{color:#f0a33a}
+.rv-name,.rv-text{width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:15px "Noto Sans KR",sans-serif;background:#fff}
+.rv-text{resize:none}
+.rv-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rv-err{font-size:13px;color:#c2410c}
+.rv-item{border-top:1px solid var(--line);padding:10px 0}.rv-item p{margin:0 0 2px}.rv-item small{color:var(--soft)}
+.rv-st{color:#f0a33a}.rv-tag{font-size:12px;background:#fff1dc;color:#7a3e06;border-radius:8px;padding:1px 7px}
 </style>
 </head>
 <body>
@@ -710,7 +726,7 @@ const info=`${infoCard(d)}<dl><dt>동네</dt><dd>${esc(d.w||"확인 중")}</dd>$
 const same=LL[d.n]?SH.map((x,i)=>[x,i]).filter(([x,i])=>i!==sel&&LL[x.n]).sort((p,q)=>distM(LL[d.n],LL[p[0].n])-distM(LL[d.n],LL[q[0].n])).slice(0,6):SH.map((x,i)=>[x,i]).filter(([x,i])=>x.a===d.a&&i!==sel);
 $("detail").innerHTML=`<div class="detail"><div class="face">${bread(r?r.k:(d.f===1?"cream":"salt"))}</div><div><h3>${esc(d.n)}${r?`<span class="tag">${esc(r.type)} 대표</span>`:''}</h3><p class="lead" style="margin-bottom:8px">${AREAS[d.a][0]} · ${taste}</p>${info}${busBox(d)}
 <h3 style="margin-top:16px;font-size:18px">가까운 빵집</h3><div class="chips">${same.map(([x,i])=>`<button type="button" data-i="${i}">${esc(x.n)}</button>`).join('')}</div></div></div>`;
-$("detail").querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;if(!MAP_AREAS[mapF][1](SH[sel])){mapF=0;drawMap();fitArea()}else drawMap()});wireBus(d);wireFav($("detail"))}
+$("detail").querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;if(!MAP_AREAS[mapF][1](SH[sel])){mapF=0;drawMap();fitArea()}else drawMap()});wireBus(d);wireFav($("detail"));wireReviews($("detail"),d.n)}
 
 /* 버스찾기: 제주 버스정보시스템 실시간 도착 정보. 중계 서버(worker/bus-relay.js)를 거쳐 불러와요 */
 const BUS_API_URL="https://round-cell-43b9.ekfrl818.workers.dev"; /* Cloudflare Worker 주소 (worker/bus-relay.js를 배포한 곳) */
@@ -1072,9 +1088,9 @@ const run=I.run?`<span class="run" data-r="${esc(I.run)}">${I.run==="추천"?"�
 const mark=I.chk?"확인 완료":h&&h.x?"예시 값":(I.src||h&&h.v)?"검색 정보 · 확인 전":"";
 const src=(I.src||[]).filter(okUrl).map(u=>u.split(" ")[0]).slice(0,3);
 return `<div class="checklist"><h3>✅ 가기 전 체크리스트${mark?` <span class="tag">${mark}</span>`:""}</h3><div class="ckgrid">`
-+(I.intro?row("💬","소개",esc(I.intro),"wide"):"")+row("🥐","대표 메뉴",menu+`<br><a class="photo-btn" href="https://map.naver.com/p/search/${encodeURIComponent(PHOTO_Q[d.n]||"제주 "+d.n)}" target="_blank" rel="noopener">📷 메뉴 사진 보기 ↗</a>${okUrl(I.ig)?` <a class="photo-btn" href="${esc(I.ig)}" target="_blank" rel="noopener">📸 인스타그램 ↗</a>`:""}<small class="photo-note">${okUrl(I.ig)?"네이버 지도·인스타그램에서":"네이버 지도에서"} 열려요</small>${I.way?`<small class="photo-note">🚶 ${esc(I.way)}</small>`:""}`,"wide")+row("⏰","영업시간",h&&h.o?`${h.o} ~ ${h.c}`:I.cl?`${esc(I.cl)}에 문 닫아요 (여는 시간 확인 중)`:"조사 중")+row("☕","브레이크타임",esc(h&&h.br||I.br||"조사 중"))
++(I.intro?row("💬","소개",esc(I.intro),"wide"):"")+row("🥐","대표 메뉴",menu+`<br><a class="photo-btn" href="https://map.naver.com/p/search/${encodeURIComponent(PHOTO_Q[d.n]||"제주 "+d.n)}" target="_blank" rel="noopener">📷 메뉴 사진 보기 ↗</a> <a class="photo-btn rv-link" href="https://map.naver.com/p/search/${encodeURIComponent(PHOTO_Q[d.n]||"제주 "+d.n)}" target="_blank" rel="noopener">💬 네이버 리뷰 보기 ↗</a>${okUrl(I.ig)?` <a class="photo-btn" href="${esc(I.ig)}" target="_blank" rel="noopener">📸 인스타그램 ↗</a>`:""}<small class="photo-note">${okUrl(I.ig)?"네이버 지도·인스타그램에서":"네이버 지도에서"} 열려요</small>${I.way?`<small class="photo-note">🚶 ${esc(I.way)}</small>`:""}`,"wide")+row("⏰","영업시간",h&&h.o?`${h.o} ~ ${h.c}`:I.cl?`${esc(I.cl)}에 문 닫아요 (여는 시간 확인 중)`:"조사 중")+row("☕","브레이크타임",esc(h&&h.br||I.br||"조사 중"))
 +row("📅","쉬는 날",offText(h))+row("🔥","오픈런",run)+(I.bk===null?"":row("🍞","갓 나온 빵",esc(I.bk||d.bk||"조사 중").split(" · ").join("<br>"),I.bk&&I.bk.length>60?"wide":""))+row("🪑","먹고 갈 자리",esc(I.seat||"조사 중"))+(I.rsv?row("📞","예약",esc(I.rsv),"wide"):"")
-+`</div>${src.length?`<p class="note">출처: ${src.map((u,k)=>`<a href="${esc(u)}" target="_blank" rel="noopener">자료 ${k+1}</a>`).join(" · ")}</p>`:""}${favBtns(d)}</div>`}
++`</div>${src.length?`<p class="note">출처: ${src.map((u,k)=>`<a href="${esc(u)}" target="_blank" rel="noopener">자료 ${k+1}</a>`).join(" · ")}</p>`:""}${favBtns(d)}</div>${reviewBox(d)}`}
 /* 오픈런 빵집이면 '문 열기 10분 전 도착' 출발 시각을 알려 줘요 */
 function runHint(s,o){const I=INFO[s.n]||{};if(I.run!=="추천"||!s.h)return "";
 const dep=mins(s.h.o)-10-o.ride-walkMin(o.walk);if(dep<nowMin())return `<br>🔥 오픈런 빵집이에요. 인기 빵은 일찍 품절될 수 있어요.`;
@@ -1106,6 +1122,41 @@ $("myTitle").textContent=n===0?"아직 빵 여행 준비 중이에요.":n<5?"�
 $("myStamps").innerHTML=SH.map((s,i)=>{const on=stp.includes(s.n);return `<a class="stamp${on?" on":""}" href="#map" data-i="${i}"><img src="${pinSrc(s)}" alt=""><span>${esc(s.n)}</span>${on?`<em>쾅!</em>`:""}</a>`}).join("");
 $("v-my").querySelectorAll("a[data-i]").forEach(a=>a.onclick=()=>{sel=+a.dataset.i;mapF=0});
 wireFav($("v-my"))}
+
+/* 빵버스 후기: Supabase에 저장해요. 여기에는 브라우저에 공개해도 되는 publishable 키만 넣어요. 관리자 키(service_role)는 절대 넣지 않아요 */
+const RV={url:"https://wbtkjtqhtorclwiofwcn.supabase.co",key:"sb_publishable_RZ6sex1j5Vg3atsK9m0r2A_fNo5oGuV"};
+const RV_TAGS=["🔥 줄 있어요","😊 여유 있어요","😭 품절 있어요","🍞 방금 나왔어요"];
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"방금 전":m<60?`${m}분 전`:m<1440?`${Math.round(m/60)}시간 전`:m<2880?"어제":`${Math.round(m/1440)}일 전`};
+function reviewBox(d){return `<div class="rvbox" data-shop="${esc(d.n)}"><h3>💬 빵버스 후기 <small class="rv-count"></small></h3><p class="note" style="margin-top:2px">다녀온 빵순이들이 남긴 후기예요. 로그인 없이 쓸 수 있어요.</p>
+<form class="rv-form" novalidate><div class="rv-tags">${RV_TAGS.map(t=>`<button type="button" class="rv-chip" aria-pressed="false">${t}</button>`).join("")}</div>
+<div class="rv-stars" role="group" aria-label="별점">${[1,2,3,4,5].map(v=>`<button type="button" class="rv-star" data-v="${v}" aria-label="${v}점">★</button>`).join("")}</div>
+<input class="rv-name" maxlength="10" placeholder="닉네임 (예: 소금빵러버)" aria-label="닉네임">
+<textarea class="rv-text" maxlength="80" rows="2" placeholder="한 줄 후기 (80자까지)" aria-label="한 줄 후기"></textarea>
+<div class="rv-row"><span class="rv-err" role="alert"></span><button type="submit" class="favb">후기 남기기</button></div></form>
+<div class="rv-list"><p class="note">후기를 불러오는 중이에요…</p></div></div>`}
+async function rvFetch(path,opt={}){const r=await fetch(RV.url+"/rest/v1/"+path,{...opt,headers:{apikey:RV.key,...(RV.key.startsWith("eyJ")?{Authorization:"Bearer "+RV.key}:{}),"Content-Type":"application/json",...(opt.headers||{})}});if(!r.ok)throw new Error(r.status);return opt.method==="POST"?null:r.json()}
+async function loadReviews(box,shop){const list=box.querySelector(".rv-list");
+if(!RV.url||!RV.key){list.innerHTML=`<p class="note">후기 기능을 준비하고 있어요.</p>`;return}
+try{const rows=await rvFetch(`reviews?shop=eq.${encodeURIComponent(shop)}&select=name,rating,tag,body,created_at&order=created_at.desc&limit=30`);
+box.querySelector(".rv-count").textContent=rows.length?`${rows.length}개`:"";
+list.innerHTML=rows.length?rows.map(r=>`<div class="rv-item"><p><b>${esc(r.name||"익명 빵순이")}</b> <span class="rv-st">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>${r.tag?` <span class="rv-tag">${esc(r.tag)}</span>`:""}</p><p>${esc(r.body)}</p><small>${ago(r.created_at)}</small></div>`).join(""):`<p class="note">아직 후기가 없어요. 첫 후기를 남겨 주세요!</p>`}
+catch(e){list.innerHTML=`<p class="note">후기를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>`}}
+function wireReviews(root,shop){const box=root&&root.querySelector(".rvbox");if(!box)return;
+let star=0,tag=null;const err=box.querySelector(".rv-err"),stars=[...box.querySelectorAll(".rv-star")],chips=[...box.querySelectorAll(".rv-chip")];
+stars.forEach(b=>b.onclick=()=>{star=+b.dataset.v;stars.forEach(x=>x.classList.toggle("on",+x.dataset.v<=star));err.textContent=""});
+chips.forEach(c=>c.onclick=()=>{const on=c.getAttribute("aria-pressed")!=="true";chips.forEach(x=>x.setAttribute("aria-pressed","false"));c.setAttribute("aria-pressed",String(on));tag=on?c.textContent:null});
+box.querySelector(".rv-text").oninput=()=>err.textContent="";
+box.querySelector(".rv-form").onsubmit=async e=>{e.preventDefault();
+const name=box.querySelector(".rv-name").value.trim().slice(0,10)||"익명 빵순이",body=box.querySelector(".rv-text").value.trim().slice(0,80);
+if(!RV.url){err.textContent="후기 기능을 준비하고 있어요.";return}
+if(!star){err.textContent="별점을 골라 주세요.";return}
+if(body.length<2){err.textContent="후기를 두 글자 이상 써 주세요.";return}
+const last=+(localStorage.getItem("bb_rv_last")||0);if(Date.now()-last<60000){err.textContent="후기는 1분에 한 번 남길 수 있어요.";return}
+const btn=box.querySelector("button[type=submit]");btn.disabled=true;
+try{await rvFetch("reviews",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({shop,name,rating:star,tag,body})});
+localStorage.setItem("bb_rv_last",String(Date.now()));box.querySelector(".rv-text").value="";star=0;stars.forEach(x=>x.classList.remove("on"));chips.forEach(x=>x.setAttribute("aria-pressed","false"));tag=null;
+await loadReviews(box,shop)}catch(e2){err.textContent="저장하지 못했어요. 잠시 뒤 다시 해 주세요."}finally{btn.disabled=false}};
+loadReviews(box,shop)}
 
 /* now */
 function drawNow(){

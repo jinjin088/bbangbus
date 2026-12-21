@@ -11,7 +11,7 @@
 ## 사이트 주소
 - **Vercel (메인):** https://bbangbus.vercel.app. `main`에 push하면 자동으로 배포돼요.
 - **GitHub Pages:** https://jinjin088.github.io/bbangbus/. 이것도 `main`에 push하면 자동으로 배포돼요.
-- **발표자료:** `slides.html`
+- **발표자료:** `pitch.html` (발표 슬라이드, 영상 `빵버스_발표영상.mp4`, 대본 `발표대본.md`·`직접발표_대본.md`), 예전 자료 `slides.html`
 - **소개 영상:** `intro.html`
 
 ## 사용자와 일하는 방식

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
 /* 색은 세 가지만: 크림(바탕) · 진한 갈색(글자) · 더스티 블루(강조) */
-:root{--cream:#fff8ec;--ink:#2a1606;--accent:#5b7fa6}
+:root{--cream:#fff8ec;--ink:#2a1606;--accent:#5b7fa6;--butter:#f7d77c;--butter-soft:#fcf0cc}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--ink);overflow:hidden}
 body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink)}
@@ -86,10 +86,13 @@ h2 em{font-style:normal;color:var(--accent)}
 [data-fx=fade]:not(.in){opacity:0}
 .draw{background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/0% 6px;transition:background-size .6s ease .4s}
 .in .draw{background-size:100% 6px}
+/* 형광펜: 버터색 띠가 왼쪽부터 칠해져요 */
+em.hl{color:var(--ink);padding:0 .08em;background:linear-gradient(var(--butter),var(--butter)) no-repeat 0 88%/0% 46%;transition:background-size .7s cubic-bezier(.3,.7,.3,1) .45s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.in em.hl,.in .hl{background-size:100% 46%}
 .rows.focus .row.in{opacity:.38}
 .rows.focus .row.in.cur{opacity:1}
 .vs .them.in.dimmed{opacity:.4}
-@media (prefers-reduced-motion:reduce){[data-step],.draw{transition:none!important}}
+@media (prefers-reduced-motion:reduce){[data-step],.draw,.hl{transition:none!important}}
 .mascot{position:absolute;right:70px;top:50%;width:500px;transform:translateY(-50%)}
 .mascot svg{display:block;width:100%;height:auto;overflow:visible}
 .busbob{animation:bob .9s ease-in-out infinite}
@@ -109,7 +112,7 @@ h2 em{font-style:normal;color:var(--accent)}
 .shot.missing img{visibility:hidden}
 .shot.missing .fname{display:grid;place-items:center;position:absolute;inset:0;text-align:center;font-size:24px;line-height:1.6;color:#8a7356}
 .say{flex:1;padding-top:6px}
-.tapchip{display:inline-block;font-size:26px;font-weight:900;color:#fff;background:var(--accent);border-radius:40px;padding:10px 22px;margin-bottom:22px}
+.tapchip{display:inline-block;font-size:26px;font-weight:900;color:var(--ink);background:var(--butter);border-radius:40px;padding:10px 22px;margin-bottom:22px}
 .say p{margin:0;font-size:28px;font-weight:700;line-height:1.55}
 .mk{position:absolute;left:var(--x);top:var(--y)}
 .mk b{position:absolute;white-space:nowrap;font-size:20px;font-weight:900;color:#fff;background:var(--ink);border-radius:10px;padding:5px 12px}
@@ -125,6 +128,14 @@ h2 em{font-style:normal;color:var(--accent)}
 #cap.on{opacity:1}
 #playbtn{position:fixed;right:16px;bottom:12px;z-index:9;border:0;border-radius:30px;padding:10px 18px;background:var(--accent);color:#fff;font:800 16px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 body.auto #playbtn,body.auto .help{display:none}
+/* 이런 것도 있어요: 큰 사진 카드 3장 */
+.extra h2{margin-bottom:22px}
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.xcard{margin:0;border-radius:24px;overflow:hidden;background:#fff;border:3px solid var(--accent);box-shadow:0 10px 24px rgba(42,22,6,.09)}
+.xcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border-bottom:2px solid #e3eaf2}
+.xcard figcaption{padding:14px 20px 16px;background:var(--butter-soft)}
+.xcard b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:34px;line-height:1.15;color:var(--ink)}
+.xcard span{display:block;margin-top:4px;font-size:21px;font-weight:700;color:#4a5f78;white-space:nowrap}
 .help{position:fixed;left:16px;bottom:12px;color:#fff8ec;font:600 14px "Noto Sans KR",sans-serif;opacity:.45}
 @media print{.help{display:none}}
 </style>
@@ -169,7 +180,7 @@ body.auto #playbtn,body.auto .help{display:none}
 <!-- 2. 문제 · 20초 -->
 <section class="slide" data-sec="문제" data-t="20">
   <div class="kicker" data-step="1" data-fx="up">문제</div>
-  <h2 data-step="1" data-fx="up">차 없으면 <em>빵집 가기</em> 힘들어요</h2>
+  <h2 data-step="1" data-fx="up">뚜벅이의 빵지순례, <em>이런 게</em> 힘들어요</h2>
   <div class="rows">
     <div class="row" data-step="2" data-fx="left"><span class="ic">🚌</span><div>몇 번 버스를 타야 하지?</div></div>
     <div class="row" data-step="3" data-fx="left"><span class="ic">🚪</span><div>겨우 갔더니 오늘 쉬는 날</div></div>
@@ -180,11 +191,11 @@ body.auto #playbtn,body.auto .help{display:none}
 <!-- 3. 해결 · 15초 -->
 <section class="slide" data-sec="해결" data-t="15">
   <div class="kicker" data-step="1" data-fx="up">해결</div>
-  <h2 style="font-size:66px" data-step="1" data-fx="up">출발지만 넣으면 <em class="draw">갈 수 있는 빵집</em>이 나와요</h2>
+  <h2 style="font-size:66px" data-step="1" data-fx="up">출발지만 넣으면 <em class="hl">갈 수 있는 빵집</em>이 나와요</h2>
   <div class="cards">
     <div class="card main" data-step="2" data-fx="up"><span class="ic">🚏</span><b>실시간 버스</b><span>지금 오는 버스로<br>몇 시에 도착하는지</span></div>
     <div class="card" data-step="2" data-fx="up" style="--d:.15s"><span class="ic">🗺️</span><b>빵 지도</b><span>빵집 30곳과<br>영업시간·쉬는 날</span></div>
-    <div class="card" data-step="2" data-fx="up" style="--d:.3s"><span class="ic">⏰</span><b>갓 나온 빵</b><span>빵 나오는 시간에<br>맞춰 출발</span></div>
+    <div class="card" data-step="2" data-fx="up" style="--d:.3s"><span class="ic">⏰</span><b>갓 나온 빵</b><span>확인된 빵집은<br>빵 나오는 시간까지</span></div>
   </div>
 </section>
 
@@ -196,7 +207,6 @@ body.auto #playbtn,body.auto .help{display:none}
     <div class="qr" data-step="1" data-fx="pop"><svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="bbangbus.vercel.app QR"><path fill="#2a1606" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM18 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM18 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1z"/></svg></div>
     <div>
       <div class="url">bbangbus.vercel.app</div>
-      <div class="steps"><span data-step="2" data-fx="fade">출발 정류장 입력</span><i data-step="2" data-fx="fade" style="--d:.2s">→</i><span data-step="2" data-fx="fade" style="--d:.35s">갈 수 있는 빵집</span><i data-step="2" data-fx="fade" style="--d:.55s">→</i><span data-step="2" data-fx="fade" style="--d:.7s">빵 지도</span></div>
     </div>
   </div>
 </section>
@@ -252,24 +262,35 @@ body.auto #playbtn,body.auto .help{display:none}
   </div>
 </section>
 
-<!-- 시연 4/4 · 사진 자리: demo-shots/04_같은버스로이어가기.jpg (1280×720 화면 캡처) -->
+<!-- 시연 4/4 · 사진 자리: demo-shots/04_갓나온빵시간표.jpg (1280×720 화면 캡처) -->
 <section class="slide demo" data-sec="시연 4" data-t="14">
   <div class="kicker" data-step="1" data-fx="up">시연 4 / 4</div>
-  <h2 data-step="1" data-fx="up">같은 버스로 이어 가기</h2>
+  <h2 data-step="1" data-fx="up">⏰ 갓 나온 빵 시간표</h2>
   <div class="demorow">
     <div class="shot" data-step="1" data-fx="up">
-      <img src="demo-shots/04_같은버스로이어가기.jpg" alt="시연 4단계 화면: 같은 버스로 이어 가기" onerror="this.parentNode.classList.add('missing')">
-      <span class="fname">사진 자리<br><b>demo-shots/04_같은버스로이어가기.jpg</b></span>
-      <div class="mk look" data-step="2" data-fx="pop" style="--x:30.6%;--y:22.4%;--w:50.3%;--h:25.8%"><b>같은 버스로 이어 가기</b></div>
+      <img src="demo-shots/04_갓나온빵시간표.jpg" alt="시연 4단계 화면: 갓 나온 빵 시간표" onerror="this.parentNode.classList.add('missing')">
+      <span class="fname">사진 자리<br><b>demo-shots/04_갓나온빵시간표.jpg</b></span>
+      <div class="mk look" data-step="2" data-fx="pop" style="--x:19%;--y:44.2%;--w:62.5%;--h:32.4%"><b>곧 나오는 빵</b></div>
     </div>
     <div class="say" data-step="1" data-fx="up" style="--d:.15s">
       <div class="tapchip">👀 여기를 보여 주기</div>
-      <p>한 번 탄 버스로<br>다음 빵집까지 이어 가요.<br>빵지순례 코스 완성!</p>
+      <p>빵 나오는 시간을<br>확인한 빵집은<br>시간표로 모아 뒀어요.<br>곧 나오면 &lsquo;20분 뒤&rsquo;!</p>
     </div>
   </div>
 </section>
 
 <!-- 5. AI 활용 · 20초 -->
+<!-- 시연 뒤: 이런 것도 있어요 (빵 고르기 · 빵 테스트 · 내 빵 수첩) -->
+<section class="slide extra" data-sec="이런 것도" data-t="10">
+  <div class="kicker" data-step="1" data-fx="up">이런 것도 있어요</div>
+  <h2 data-step="1" data-fx="up">고르고, 테스트하고, 모으고</h2>
+  <div class="xgrid">
+    <figure class="xcard" data-step="1" data-fx="up" style="--d:.2s"><img src="demo-shots/05_빵고르기.jpg" alt="빵 고르기 화면"><figcaption><b>🥐 빵 고르기</b><span>먹고 싶은 빵으로 빵집 찾기</span></figcaption></figure>
+    <figure class="xcard" data-step="2" data-fx="up"><img src="demo-shots/06_빵테스트.jpg" alt="빵 테스트 화면"><figcaption><b>✨ 빵 테스트</b><span>질문 6개로 나에게 맞는 빵 노선</span></figcaption></figure>
+    <figure class="xcard" data-step="3" data-fx="up"><img src="demo-shots/07_내빵수첩.jpg" alt="내 빵 수첩 화면"><figcaption><b>📒 내 빵 수첩</b><span>다녀온 빵집에 도장 모으기</span></figcaption></figure>
+  </div>
+</section>
+
 <section class="slide" data-sec="AI 활용" data-t="20">
   <div class="kicker" data-step="1" data-fx="up">AI 활용</div>
   <h2 data-step="1" data-fx="up">AI와 함께 만들었어요</h2>
@@ -292,9 +313,8 @@ body.auto #playbtn,body.auto .help{display:none}
 
 <!-- 7. 마무리 · 5초 -->
 <section class="slide end" data-sec="마무리" data-t="5">
-  <h2 data-step="1" data-fx="up">오늘, <em>빵지순례</em> 떠나 보세요</h2>
+  <h2 data-step="1" data-fx="up">오늘, <em class="hl">빵지순례</em> 떠나 보세요</h2>
   <div class="link">
-    <div class="qr" data-step="2" data-fx="pop"><svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="bbangbus.vercel.app QR"><path fill="#2a1606" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM18 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM18 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1z"/></svg></div>
     <div>
       <div class="url" data-step="2" data-fx="fade">bbangbus.vercel.app</div>
       <div class="thanks" data-step="2" data-fx="fade" style="--d:.25s">감사합니다 🍞</div>
@@ -324,7 +344,7 @@ function next(){if(k<maxStep(S[i])){k++;paint()}else if(i<S.length-1)go(i+1)}
 function prev(){if(k>1){k--;paint()}else if(i>0)go(i-1,"end")}
 function show(n){go(n)}
 /* 음성과 함께 재생: [장 번호(0부터), 움직임 번호, 음성 파일, 자막, 길이(초)] — 대본 번호와 1:1 */
-const CUES=[[0, 1, "01-1.wav", "안녕하세요. 버스 한 번으로 가는 제주 동네 빵집을 안내하는,", 6], [0, 2, "01-2.wav", "빵버스입니다.", 1.8], [1, 1, "02-1.wav", "차 없이 빵집 가기, 생각보다 힘들어요.", 4.2], [1, 2, "02-2.wav", "먼저, 몇 번 버스를 타야 할지 몰라요.", 4], [1, 3, "02-3.wav", "겨우 찾아갔더니 쉬는 날이기도 하고요.", 3.4], [1, 4, "02-4.wav", "인기 빵은 벌써 다 팔렸어요.", 3.1], [2, 1, "03-1.wav", "그래서 출발지만 넣으면, 갈 수 있는 빵집을 보여 주는 빵버스를 만들었어요.", 6.9], [2, 2, "03-2.wav", "실시간 버스, 빵 지도, 갓 나온 빵 시간표, 세 가지예요.", 6.6], [3, 1, "04-1.wav", "어떻게 쓰는지 화면으로 보여 드릴게요.", 3.4], [3, 2, "04-2.wav", "순서는 이렇게 세 단계예요.", 2.9], [4, 1, "05-1.wav", "지금 출발 화면에서, 출발 정류장에 제주시청을 넣어 볼게요.", 5.7], [4, 2, "05-2.wav", "그리고 찾기만 누르면 돼요.", 2.7], [5, 1, "06-1.wav", "지금 오는 버스로 갈 수 있는 빵집과 도착 시각이 바로 나와요.", 5], [5, 2, "06-2.wav", "빵집 이름을 눌러 볼게요.", 2.5], [6, 1, "07-1.wav", "아래로 내리면 영업시간, 쉬는 날, 줄 서는 정도까지 미리 볼 수 있어요.", 6.8], [6, 2, "07-2.wav", "고른 빵집은 지도에 이렇게 표시돼요.", 3.5], [7, 1, "08-1.wav", "마지막으로, 같은 버스로 이어 가기예요.", 3.9], [7, 2, "08-2.wav", "한 번 탄 버스로 다음 빵집까지 이어 갈 수 있어요.", 4.4], [8, 1, "09-1.wav", "빵버스는 에이아이와 함께 만들었어요.", 3.7], [8, 2, "09-2.wav", "클로드와 대화하며 기획서와 웹사이트를 만들었고요.", 4.5], [8, 3, "09-3.wav", "에이아이 티 나는 문장은 자연스러운 우리말로 다듬었어요.", 4.7], [8, 4, "09-4.wav", "공공데이터로 제주 빵집 칠백칠십 곳과 실시간 버스 정보를 연결했어요.", 6.5], [9, 1, "10-1.wav", "지도 앱은 목적지를 정해야 길을 알려 줘요.", 3.8], [9, 2, "10-2.wav", "빵버스는 지금 갈 수 있는 빵집을 먼저 보여 주고, 도착할 때 문을 여는지도 알려 줘요.", 7.4], [10, 1, "11-1.wav", "오늘, 빵지순례 떠나 보세요.", 3.3], [10, 2, "11-2.wav", "큐알 코드로 바로 써 보실 수 있어요. 감사합니다.", 5]];
+const CUES=[[0, 1, "01-1.wav", "안녕하세요. 버스 한 번으로 가는 제주 동네 빵집을 안내하는,", 6.0], [0, 2, "01-2.wav", "빵버스입니다.", 2.1], [1, 1, "02-1.wav", "차 없이 빵집 가기, 생각보다 힘들어요.", 3.9], [1, 2, "02-2.wav", "먼저, 몇 번 버스를 타야 할지 몰라요.", 3.8], [1, 3, "02-3.wav", "겨우 찾아갔더니 쉬는 날이기도 하고요.", 3.4], [1, 4, "02-4.wav", "인기 빵은 벌써 다 팔렸어요.", 3.3], [2, 1, "03-1.wav", "그래서 출발지만 넣으면, 갈 수 있는 빵집을 보여 주는 빵버스를 만들었어요.", 6.2], [2, 2, "03-2.wav", "실시간 버스, 빵 지도, 갓 나온 빵 시간표, 세 가지예요.", 5.9], [3, 1, "04-1.wav", "어떻게 쓰는지 화면으로 보여 드릴게요.", 3.5], [4, 1, "05-1.wav", "지금 출발 화면에서, 출발 정류장에 제주시청을 넣어 볼게요.", 5.3], [4, 2, "05-2.wav", "그리고 찾기만 누르면 돼요.", 2.7], [5, 1, "06-1.wav", "지금 오는 버스로 갈 수 있는 빵집과 도착 시각이 바로 나와요.", 5.1], [5, 2, "06-2.wav", "빵집 이름을 눌러 볼게요.", 2.7], [6, 1, "07-1.wav", "아래로 내리면 영업시간, 쉬는 날, 줄 서는 정도까지 미리 볼 수 있어요.", 6.5], [6, 2, "07-2.wav", "고른 빵집은 지도에 이렇게 표시돼요.", 3.5], [7, 1, "08-1.wav", "빵 나오는 시간을 확인한 빵집은 시간표로 모아 두었어요.", 4.6], [7, 2, "08-2.wav", "곧 나오는 빵은 이렇게 표시돼서, 시간 맞춰 출발하면 돼요.", 5.2], [8, 1, "09-1.wav", "이 밖에도, 먹고 싶은 빵으로 빵집을 찾을 수 있고요,", 4.6], [8, 2, "09-2.wav", "나에게 맞는 빵 노선을 알려 주는 테스트도 있어요.", 4.2], [8, 3, "09-3.wav", "다녀온 빵집에는 도장을 찍어 모을 수 있어요.", 4.1], [9, 1, "10-1.wav", "빵버스는 에이아이와 함께 만들었어요.", 3.6], [9, 2, "10-2.wav", "클로드와 대화하며 기획서와 웹사이트를 만들었고요.", 4.7], [9, 3, "10-3.wav", "에이아이 티 나는 문장은 자연스러운 우리말로 다듬었어요.", 4.9], [9, 4, "10-4.wav", "공공데이터로 제주 빵집 칠백칠십 곳과 실시간 버스 정보를 연결했어요.", 6.3], [10, 1, "11-1.wav", "지도 앱은 목적지를 정해야 길을 알려 줘요.", 3.9], [10, 2, "11-2.wav", "빵버스는 지금 갈 수 있는 빵집을 먼저 보여 주고, 도착할 때 문을 여는지도 알려 줘요.", 6.8], [11, 1, "12-1.wav", "오늘, 빵지순례 떠나 보세요.", 3.3], [11, 2, "12-2.wav", "화면의 주소로 바로 써 보실 수 있어요. 감사합니다.", 5.8]];
 const cap=document.getElementById("cap"),wait=ms=>new Promise(r=>setTimeout(r,ms));
 let auto=null;
 function speak(f,sec){return new Promise(res=>{const a=auto.a;let done=false;const end=()=>{if(!done){done=true;res()}};

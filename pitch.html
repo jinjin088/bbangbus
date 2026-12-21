@@ -26,6 +26,7 @@ h2 em{font-style:normal;color:var(--accent)}
 /* 공통 바닥: 진행 막대와 쪽수 */
 .bar{position:absolute;left:0;bottom:0;height:10px;background:var(--accent);transition:width .3s}
 .num{position:absolute;right:34px;bottom:24px;font-size:22px;font-weight:700;opacity:.5}
+.foot{position:absolute;left:34px;bottom:26px;font-size:17px;font-weight:500;opacity:.38;letter-spacing:.2px}
 
 /* 1. 표지 */
 .cover{justify-content:center}
@@ -33,6 +34,8 @@ h2 em{font-style:normal;color:var(--accent)}
 .cover .sub{font-size:58px;font-family:"Do Hyeon",sans-serif;margin:6px 0 34px}
 .cover .line{font-size:36px;font-weight:700}
 .cover .team{position:absolute;left:90px;bottom:60px;font-size:24px;opacity:.6;font-weight:700}
+.cover .foot{display:none} /* 표지에는 같은 글이 크게 있어서 숨겨요 */
+body.auto .foot{display:none} /* 자막이 나올 때는 겹치지 않게 숨겨요 */
 .cover .friends{position:absolute;right:70px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,190px);gap:6px}
 .friends img{width:190px;height:190px;object-fit:contain;mix-blend-mode:multiply}
 
@@ -168,13 +171,12 @@ body.auto #playbtn,body.auto .help{display:none}
       </g>
       <rect x="226" y="92" width="70" height="72" rx="14" fill="#dbe9f5"/>
       <rect x="310" y="92" width="52" height="88" rx="14" fill="#dbe9f5"/>
-      <text x="230" y="188" font-family="Do Hyeon" font-size="26" fill="#8a5a24">빵버스</text>
       <circle cx="366" cy="218" r="7" fill="#fff3b0"/>
       <circle cx="110" cy="244" r="26" fill="#2a1606"/><circle cx="110" cy="244" r="10" fill="#d9d9d9"/>
       <circle cx="310" cy="244" r="26" fill="#2a1606"/><circle cx="310" cy="244" r="10" fill="#d9d9d9"/>
     </g>
   </svg></div>
-  <div class="team" data-step="2" data-fx="fade" style="--d:.45s">제주 콘텐츠 AI 부트캠프 초중급 3기</div>
+  <div class="team" data-step="2" data-fx="fade" style="--d:.45s">제주 콘텐츠 AI 부트캠프 초중급 3기 · 김현진</div>
 </section>
 
 <!-- 2. 문제 · 20초 -->
@@ -331,7 +333,7 @@ body.auto #playbtn,body.auto .help{display:none}
 const S=[...document.querySelectorAll(".slide")],stage=document.getElementById("stage");
 const maxStep=s=>Math.max(0,...[...s.querySelectorAll("[data-step]")].map(e=>+e.dataset.step));
 let i=Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),S.length-1),k=0;
-S.forEach((s,n)=>{s.insertAdjacentHTML("beforeend",`<div class="num">${n+1} / ${S.length}</div><div class="bar" style="width:${(n+1)/S.length*100}%"></div>`)});
+S.forEach((s,n)=>{s.insertAdjacentHTML("beforeend",`<div class="foot">제주 콘텐츠 AI 부트캠프 초중급 3기</div><div class="num">${n+1} / ${S.length}</div><div class="bar" style="width:${(n+1)/S.length*100}%"></div>`)});
 /* k번째 움직임까지 보이게 */
 function paint(){const s=S[i];
   s.querySelectorAll("[data-step]").forEach(e=>{const n=+e.dataset.step;e.classList.toggle("in",n<=k);e.classList.toggle("cur",n===k);

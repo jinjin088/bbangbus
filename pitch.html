@@ -120,6 +120,11 @@ h2 em{font-style:normal;color:var(--accent)}
 .mk.look b{left:-5px;top:-40px}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(91,127,166,.55)}100%{box-shadow:0 0 0 22px rgba(91,127,166,0)}}
 @media (prefers-reduced-motion:reduce){.mk.tap i{animation:none}}
+/* 음성과 함께 재생 */
+#cap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);max-width:1100px;width:max-content;padding:12px 28px;border-radius:16px;background:rgba(42,22,6,.82);color:#fff;font:700 28px/1.45 "Noto Sans KR",sans-serif;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5;word-break:keep-all}
+#cap.on{opacity:1}
+#playbtn{position:fixed;right:16px;bottom:12px;z-index:9;border:0;border-radius:30px;padding:10px 18px;background:var(--accent);color:#fff;font:800 16px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+body.auto #playbtn,body.auto .help{display:none}
 .help{position:fixed;left:16px;bottom:12px;color:#fff8ec;font:600 14px "Noto Sans KR",sans-serif;opacity:.45}
 @media print{.help{display:none}}
 </style>
@@ -297,18 +302,10 @@ h2 em{font-style:normal;color:var(--accent)}
   </div>
 </section>
 
-<!-- 예비: 인터넷이 안 될 때만 · 같은 폴더에 demo.mp4를 넣으면 재생돼요 -->
-<section class="slide" data-sec="예비 · 시연 영상" data-t="0">
-  <div class="kicker">예비</div>
-  <h2 style="margin-bottom:26px">시연 영상</h2>
-  <div class="video">
-    <video id="demo" src="demo.mp4" controls preload="metadata" onerror="this.remove()"></video>
-    <p>인터넷이 안 될 때 이 화면에서<br>녹화 영상(demo.mp4)을 틀어요</p>
-  </div>
-</section>
-
+<div id="cap" aria-live="polite"></div>
 </div>
 <div class="help">← → 넘기기 · F 전체화면</div>
+<button id="playbtn" type="button">▶ 음성과 함께 재생</button>
 
 <script>
 const S=[...document.querySelectorAll(".slide")],stage=document.getElementById("stage");
@@ -322,19 +319,42 @@ function paint(){const s=S[i];
 function go(n,step){i=Math.min(Math.max(n,0),S.length-1);S.forEach((s,m)=>s.classList.toggle("on",m===i));
   const s=S[i];k=0;paint();void s.offsetWidth;          /* 처음 상태로 돌린 뒤 */
   k=step==="end"?maxStep(s):Math.min(1,maxStep(s));paint(); /* 장에 들어오면 1번이 바로 나와요 */
-  history.replaceState(null,"","#"+(i+1));
-  const v=document.getElementById("demo");if(v&&!s.contains(v))v.pause()}
+  history.replaceState(null,"","#"+(i+1));}
 function next(){if(k<maxStep(S[i])){k++;paint()}else if(i<S.length-1)go(i+1)}
 function prev(){if(k>1){k--;paint()}else if(i>0)go(i-1,"end")}
 function show(n){go(n)}
+/* 음성과 함께 재생: [장 번호(0부터), 움직임 번호, 음성 파일, 자막, 길이(초)] — 대본 번호와 1:1 */
+const CUES=[[0, 1, "01-1.wav", "안녕하세요, 빵버스입니다.", 3.2], [0, 2, "01-2.wav", "부제는 뚜벅이의 빵지순례예요.", 2.9], [0, 3, "01-3.wav", "버스 한 번으로 가는 제주 동네 빵집을 안내해요.", 4.3], [1, 1, "02-1.wav", "차 없이 빵집 가기, 생각보다 힘들어요.", 4.2], [1, 2, "02-2.wav", "먼저, 몇 번 버스를 타야 할지 몰라요.", 4], [1, 3, "02-3.wav", "겨우 찾아갔더니 쉬는 날이기도 하고요.", 3.4], [1, 4, "02-4.wav", "인기 빵은 벌써 다 팔렸어요.", 3.1], [2, 1, "03-1.wav", "그래서 출발지만 넣으면, 갈 수 있는 빵집을 보여 주는 빵버스를 만들었어요.", 6.9], [2, 2, "03-2.wav", "실시간 버스, 빵 지도, 갓 나온 빵 시간표, 세 가지예요.", 6.6], [3, 1, "04-1.wav", "어떻게 쓰는지 화면으로 보여 드릴게요.", 3.4], [3, 2, "04-2.wav", "순서는 이렇게 세 단계예요.", 2.9], [4, 1, "05-1.wav", "지금 출발 화면에서, 출발 정류장에 제주시청을 넣어 볼게요.", 5.7], [4, 2, "05-2.wav", "그리고 찾기만 누르면 돼요.", 2.7], [5, 1, "06-1.wav", "지금 오는 버스로 갈 수 있는 빵집이 바로 나와요. 몇 번 버스가 몇 분 뒤에 오는지, 도착할 때 문을 여는지도 보여 줘요.", 10.2], [5, 2, "06-2.wav", "빵집 이름을 눌러 볼게요.", 2.5], [6, 1, "07-1.wav", "아래로 내리면 영업시간, 쉬는 날, 줄 서는 정도까지 미리 볼 수 있어요.", 6.8], [6, 2, "07-2.wav", "고른 빵집은 지도에 이렇게 표시돼요.", 3.5], [7, 1, "08-1.wav", "마지막으로, 같은 버스로 이어 가기예요.", 3.9], [7, 2, "08-2.wav", "한 번 탄 버스로 다음 빵집까지 갈 수 있어서, 버스 한 번으로 빵지순례 코스가 완성돼요.", 8], [8, 1, "09-1.wav", "빵버스는 에이아이와 함께 만들었어요.", 3.7], [8, 2, "09-2.wav", "클로드와 대화하며 기획서와 웹사이트를 만들었고요.", 4.5], [8, 3, "09-3.wav", "에이아이 티 나는 문장은 자연스러운 우리말로 다듬었어요.", 4.7], [8, 4, "09-4.wav", "공공데이터로 제주 빵집 칠백칠십 곳과 실시간 버스 정보를 연결했어요.", 6.5], [9, 1, "10-1.wav", "지도 앱은 목적지를 정해야 길을 알려 줘요.", 3.8], [9, 2, "10-2.wav", "빵버스는 지금 갈 수 있는 빵집을 먼저 보여 주고, 도착할 때 문을 여는지도 알려 줘요.", 7.4], [10, 1, "11-1.wav", "오늘, 빵지순례 떠나 보세요.", 3.3], [10, 2, "11-2.wav", "큐알 코드로 바로 써 보실 수 있어요. 감사합니다.", 5]];
+const cap=document.getElementById("cap"),wait=ms=>new Promise(r=>setTimeout(r,ms));
+let auto=null;
+function speak(f,sec){return new Promise(res=>{const a=auto.a;let done=false;const end=()=>{if(!done){done=true;res()}};
+  a.onended=end;a.onerror=()=>setTimeout(end,sec*1000);a.src="voice/"+f;a.play().catch(()=>setTimeout(end,sec*1000))})}
+async function playAll(){
+  if(auto)return stopAll();
+  const me=auto={a:new Audio()};document.body.classList.add("auto");
+  go(0);await wait(500);
+  for(const [sl,st,f,t,sec] of CUES){
+    if(auto!==me)return;
+    if(sl!==i){cap.classList.remove("on");go(sl);await wait(350)}           /* 다음 장: 들어가면 1번 움직임이 바로 나와요 */
+    if(st!==k){k=st;paint();await wait(100)}     /* 같은 장: 번호 순서대로 하나씩 */
+    showCap(t,sec,me);
+    await speak(f,sec);if(auto!==me)return;
+    await wait(200)}
+  await wait(800);stopAll();window.autoDone=true}
+/* 자막: 두 문장이면 한 문장씩, 글자 수 비율로 넘겨요 */
+function showCap(t,sec,me){const parts=t.split(/(?<=[.?!])\s+/),all=t.replace(/\s/g,"").length;let at=0;
+  parts.forEach((x,j)=>{setTimeout(()=>{if(auto===me){cap.textContent=x;cap.classList.add("on")}},at*1000);at+=sec*x.replace(/\s/g,"").length/all})}
+function stopAll(){if(!auto)return;auto.a.pause();auto=null;document.body.classList.remove("auto");cap.classList.remove("on")}
+document.getElementById("playbtn").addEventListener("click",e=>{e.stopPropagation();playAll()});
 function fit(){const z=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${z})`}
 addEventListener("resize",fit);fit();go(i);
 addEventListener("keydown",e=>{
+  if(auto){if(e.key!=="f"&&e.key!=="F"){e.preventDefault();stopAll();return}}
   if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();next()}
   else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();prev()}
   else if(e.key==="Home")go(0);else if(e.key==="End")go(S.length-1,"end");
   else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
-addEventListener("click",e=>{if(e.target.closest("video"))return;e.clientX>innerWidth/2?next():prev()});
+addEventListener("click",e=>{if(auto)return stopAll();e.clientX>innerWidth/2?next():prev()});
 </script>
 </body>
 </html>

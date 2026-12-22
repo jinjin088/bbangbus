@@ -64,6 +64,7 @@
 | `CHAT_PARK` / `CHAT_DRINK` / `CHAT_FAME` | 챗봇이 답하는 주차, 음료, 인기 정보 (조사 메모를 짧게 옮긴 것) |
 | `CHAT_TREND` | 요즘 유행 디저트 (2026년 12월 기준, 출처 포함). 유행이 바뀌면 `when`과 `src`도 함께 고쳐요 |
 | `TREND_NOW` / `TREND_PAST` / `TREND_STEADY` / `TREND_FLOW` / `TREND_SRC` | `#trend` 화면 자료 (2026-12-22 인터넷 조사). `c`가 있으면 "🔎 확인 필요"로 표시돼요. 가게에 확인되면 `c`를 지워요. 조사 내용은 `유행빵_파는곳.md`에 있어요 |
+| `TREND_ART` | `#trend` 화면의 캐릭터 그림 4개 (SVG). 이름이 `TREND_NOW`의 `n`과 같아야 보여요 |
 | `TEL` | 전화하기 버튼에 쓰는 가게 번호 18곳. 확인이 안 된 번호와 010 번호는 넣지 않아요 |
 | `FARE`, `BREAD_FILTERS`, `BREAD_SYN`, `EMO` | 요금, 빵 고르기 버튼, 같은 빵의 다른 이름, 빵 이모지 |
 

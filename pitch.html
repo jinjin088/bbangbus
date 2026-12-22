@@ -129,6 +129,10 @@ em.hl{color:var(--ink);padding:0 .08em;background:linear-gradient(var(--butter),
 .mk.look b{left:-5px;top:-40px}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(91,127,166,.55)}100%{box-shadow:0 0 0 22px rgba(91,127,166,0)}}
 @media (prefers-reduced-motion:reduce){.mk.tap i{animation:none}}
+.shot img.over{position:absolute;inset:0;background:#fff}
+.sb+.sb{margin-top:34px}.sb .tapchip{margin-bottom:14px}.sb p{white-space:nowrap}
+.tight .sb+.sb{margin-top:22px}.tight .tapchip{font-size:25px;padding:8px 20px;margin-bottom:8px}.tight .sb p{font-size:27px;line-height:1.45}
+.xgrid.two{grid-template-columns:repeat(2,1fr);gap:40px}.xgrid.two .xcard img{aspect-ratio:16/9.6}
 /* 음성과 함께 재생 */
 #cap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);max-width:1100px;width:max-content;padding:12px 28px;border-radius:16px;background:rgba(42,22,6,.82);color:#fff;font:700 28px/1.45 "Noto Sans KR",sans-serif;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5;word-break:keep-all}
 #cap.on{opacity:1}
@@ -221,88 +225,87 @@ body.auto #playbtn,body.auto .help{display:none}
   </div>
 </section>
 
-<!-- 시연 1/4 · 사진 자리: demo-shots/01_출발정류장입력.jpg (1280×720 화면 캡처) -->
+<!-- 시연 1/5 -->
 <section class="slide demo" data-sec="시연 1" data-t="14">
-  <div class="kicker" data-step="1" data-fx="up">시연 1 / 4</div>
-  <h2 data-step="1" data-fx="up">출발 정류장만 넣어요</h2>
+  <div class="kicker" data-step="1" data-fx="up">시연 1 / 5</div>
+  <h2 data-step="1" data-fx="up">홈 화면</h2>
   <div class="demorow">
     <div class="shot" data-step="1" data-fx="up">
-      <img src="demo-shots/01_출발정류장입력.jpg" alt="시연 1단계 화면: 출발 정류장만 넣어요" onerror="this.parentNode.classList.add('missing')">
-      <span class="fname">사진 자리<br><b>demo-shots/01_출발정류장입력.jpg</b></span>
-      <div class="mk tap" data-step="2" data-fx="pop" style="--x:74.6%;--y:72.9%"><i></i><b>찾기</b></div>
+      <img src="demo-shots/08_홈지도.jpg" alt="홈 화면의 제주 빵집 지도"><div class="mk look" data-step="1" data-fx="pop" style="--x:47.2%;--y:27.2%;--w:42.7%;--h:55.6%"><b>빵집 지도</b></div><img src="demo-shots/09_기사님질문.jpg" alt="빵버스 기사님에게 메뉴를 물어본 화면" class="over" data-step="2" data-fx="fade"><div class="mk look" data-step="2" data-fx="pop" style="--x:11.5%;--y:65%;--w:46%;--h:22%"><b>파는 빵집</b></div>
     </div>
-    <div class="say" data-step="1" data-fx="up" style="--d:.15s">
-      <div class="tapchip">👆 ‘찾기’ 누르기</div>
-      <p>지금 출발 화면에서<br>“제주시청”을 입력해요.</p>
+    <div class="say">
+      <div class="sb" data-step="1" data-fx="up"><div class="tapchip">🗺️ 빵집 지도</div><p>빵집 30곳의 위치를<br>한눈에 봐요.</p></div><div class="sb" data-step="2" data-fx="up"><div class="tapchip">💬 기사님에게 물어보기</div><p>“명란바게트 맛있는 집”<br>파는 빵집을 찾아 줘요.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 시연 2/4 · 사진 자리: demo-shots/02_갈수있는빵집.jpg (1280×720 화면 캡처) -->
+<!-- 시연 2/5 -->
 <section class="slide demo" data-sec="시연 2" data-t="14">
-  <div class="kicker" data-step="1" data-fx="up">시연 2 / 4</div>
-  <h2 data-step="1" data-fx="up">지금 갈 수 있는 빵집</h2>
+  <div class="kicker" data-step="1" data-fx="up">시연 2 / 5</div>
+  <h2 data-step="1" data-fx="up">빵 지도</h2>
   <div class="demorow">
     <div class="shot" data-step="1" data-fx="up">
-      <img src="demo-shots/02_갈수있는빵집.jpg" alt="시연 2단계 화면: 지금 갈 수 있는 빵집" onerror="this.parentNode.classList.add('missing')">
-      <span class="fname">사진 자리<br><b>demo-shots/02_갈수있는빵집.jpg</b></span>
-      <div class="mk tap" data-step="2" data-fx="pop" style="--x:16.9%;--y:28.4%"><i></i><b>빵집 이름</b></div>
+      <img src="demo-shots/03_빵집상세.jpg" alt="빵 지도에서 고른 빵집"><div class="mk tap" data-step="2" data-fx="pop" style="--x:54.3%;--y:30.3%"><i></i><b>고른 빵집</b></div>
     </div>
-    <div class="say" data-step="1" data-fx="up" style="--d:.15s">
-      <div class="tapchip">👆 빵집 이름 누르기</div>
-      <p>버스 번호, 내릴 정류장,<br>도착 시각과 영업 여부가<br>한눈에 보여요.</p>
+    <div class="say">
+      <div class="sb" data-step="1" data-fx="up"><div class="tapchip">🗺️ 빵 지도</div><p>지도에서 빵집을 골라요.</p></div><div class="sb" data-step="2" data-fx="up"><div class="tapchip">👆 빵집 누르기</div><p>위치와 영업시간,<br>쉬는 날까지 나와요.</p></div><div class="mine" data-step="3" data-fx="pop">📝 빵집 30곳,<br>하나하나 직접 조사</div>
     </div>
   </div>
 </section>
 
-<!-- 시연 3/4 · 사진 자리: demo-shots/03_빵집상세.jpg (1280×720 화면 캡처) -->
+<!-- 시연 3/5 -->
 <section class="slide demo" data-sec="시연 3" data-t="14">
-  <div class="kicker" data-step="1" data-fx="up">시연 3 / 4</div>
-  <h2 data-step="1" data-fx="up">지도에서 위치 확인</h2>
+  <div class="kicker" data-step="1" data-fx="up">시연 3 / 5</div>
+  <h2 data-step="1" data-fx="up">지금 출발</h2>
   <div class="demorow">
     <div class="shot" data-step="1" data-fx="up">
-      <img src="demo-shots/03_빵집상세.jpg" alt="시연 3단계 화면: 지도에서 위치 확인" onerror="this.parentNode.classList.add('missing')">
-      <span class="fname">사진 자리<br><b>demo-shots/03_빵집상세.jpg</b></span>
-      <div class="mk tap" data-step="2" data-fx="pop" style="--x:54.3%;--y:30.3%"><i></i><b>고른 빵집</b></div>
+      <img src="demo-shots/01_출발정류장입력.jpg" alt="출발 정류장에 제주시청을 넣은 화면"><div class="mk tap" data-step="1" data-fx="pop" style="--x:74.6%;--y:72.9%"><i></i><b>찾기</b></div><img src="demo-shots/02_갈수있는빵집.jpg" alt="지금 갈 수 있는 빵집 목록" class="over" data-step="2" data-fx="fade"><div class="mk look" data-step="2" data-fx="pop" style="--x:9.2%;--y:24.2%;--w:81.6%;--h:27.6%"><b>버스·타는 곳·도착 시각</b></div>
     </div>
-    <div class="say" data-step="1" data-fx="up" style="--d:.15s">
-      <div class="tapchip">👇 아래로 내리기</div>
-      <p>고른 빵집이<br>지도에 나와요.<br>아래에는 영업시간,<br>쉬는 날, 오픈런 정보.</p>
-      <div class="mine" data-step="3" data-fx="pop">📝 빵집 30곳,<br>하나하나 직접 조사</div>
+    <div class="say">
+      <div class="sb" data-step="1" data-fx="up"><div class="tapchip">👆 ‘찾기’ 누르기</div><p>출발 정류장에<br>“제주시청”을 넣어요.</p></div><div class="sb" data-step="2" data-fx="up"><div class="tapchip">🚌 갈 수 있는 빵집</div><p>타는 곳, 내릴 정류장,<br>도착 시각이 나와요.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 시연 4/4 · 사진 자리: demo-shots/04_갓나온빵시간표.jpg (1280×720 화면 캡처) -->
+<!-- 시연 4/5 -->
 <section class="slide demo" data-sec="시연 4" data-t="14">
-  <div class="kicker" data-step="1" data-fx="up">시연 4 / 4</div>
-  <h2 data-step="1" data-fx="up">⏰ 갓 나온 빵 시간표</h2>
+  <div class="kicker" data-step="1" data-fx="up">시연 4 / 5</div>
+  <h2 data-step="1" data-fx="up">빵 고르기</h2>
   <div class="demorow">
     <div class="shot" data-step="1" data-fx="up">
-      <img src="demo-shots/04_갓나온빵시간표.jpg" alt="시연 4단계 화면: 갓 나온 빵 시간표" onerror="this.parentNode.classList.add('missing')">
-      <span class="fname">사진 자리<br><b>demo-shots/04_갓나온빵시간표.jpg</b></span>
-      <div class="mk look" data-step="2" data-fx="pop" style="--x:19%;--y:44.2%;--w:62.5%;--h:32.4%"><b>곧 나오는 빵</b></div>
+      <img src="demo-shots/10_빵고르기.jpg" alt="먹고 싶은 빵을 고르는 화면"><div class="mk look" data-step="1" data-fx="pop" style="--x:6.6%;--y:37.8%;--w:86.6%;--h:23.6%"><b>먹고 싶은 빵</b></div><img src="demo-shots/15_다른빵찾기.jpg" alt="명란바게트를 직접 검색한 화면" class="over" data-step="2" data-fx="fade"><div class="mk look" data-step="2" data-fx="pop" style="--x:6.8%;--y:26.8%;--w:86.3%;--h:12.4%"><b>직접 입력</b></div><img src="demo-shots/04_갓나온빵시간표.jpg" alt="갓 나온 빵 시간표" class="over" data-step="3" data-fx="fade"><div class="mk look" data-step="3" data-fx="pop" style="--x:19%;--y:44.2%;--w:62.5%;--h:32.4%"><b>빵 나오는 시간</b></div>
     </div>
-    <div class="say" data-step="1" data-fx="up" style="--d:.15s">
-      <div class="tapchip">👀 여기를 보여 주기</div>
-      <p>빵 나오는 시간을<br>확인한 빵집은<br>시간표로 모아 뒀어요.<br>곧 나오면 &lsquo;20분 뒤&rsquo;!</p>
+    <div class="say tight">
+      <div class="sb" data-step="1" data-fx="up"><div class="tapchip">🥐 빵 고르기</div><p>먹고 싶은 빵을 골라요.</p></div><div class="sb" data-step="2" data-fx="up"><div class="tapchip">✏️ 다른 빵 직접 찾기</div><p>목록에 없는 빵은<br>이름을 써서 찾아요.</p></div><div class="sb" data-step="3" data-fx="up"><div class="tapchip">⏰ 갓 나온 빵 시간표</div><p>빵 나오는 시간에<br>맞춰 갈 수 있어요.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 5. AI 활용 · 20초 -->
-<!-- 시연 뒤: 이런 것도 있어요 (빵 고르기 · 빵 테스트 · 내 빵 수첩) -->
+<!-- 시연 5/5 -->
+<section class="slide demo" data-sec="시연 5" data-t="14">
+  <div class="kicker" data-step="1" data-fx="up">시연 5 / 5</div>
+  <h2 data-step="1" data-fx="up">빵 테스트</h2>
+  <div class="demorow">
+    <div class="shot" data-step="1" data-fx="up">
+      <img src="demo-shots/11_빵테스트질문.jpg" alt="빵 테스트 첫 질문"><img src="demo-shots/12_빵테스트결과.jpg" alt="빵 테스트 결과" class="over" data-step="2" data-fx="fade">
+    </div>
+    <div class="say">
+      <div class="sb" data-step="1" data-fx="up"><div class="tapchip">✨ 질문 6개</div><p>출발지, 시간, 입맛을<br>골라요.</p></div><div class="sb" data-step="2" data-fx="up"><div class="tapchip">🎫 내 빵 노선</div><p>나에게 맞는 빵집과<br>버스를 추천해요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 시연 뒤: 이런 것도 있어요 (요즘 뜨는 빵 · 내 빵 수첩) -->
 <section class="slide extra" data-sec="이런 것도" data-t="10">
   <div class="kicker" data-step="1" data-fx="up">이런 것도 있어요</div>
-  <h2 data-step="1" data-fx="up">고르고, 테스트하고, 모으고</h2>
-  <div class="xgrid">
-    <figure class="xcard" data-step="1" data-fx="up" style="--d:.2s"><img src="demo-shots/05_빵고르기.jpg" alt="빵 고르기 화면"><figcaption><b>🥐 빵 고르기</b><span>먹고 싶은 빵으로 빵집 찾기</span></figcaption></figure>
-    <figure class="xcard" data-step="2" data-fx="up"><img src="demo-shots/06_빵테스트.jpg" alt="빵 테스트 화면"><figcaption><b>✨ 빵 테스트</b><span>질문 6개로 나에게 맞는 빵 노선</span></figcaption></figure>
-    <figure class="xcard" data-step="3" data-fx="up"><img src="demo-shots/07_내빵수첩.jpg" alt="내 빵 수첩 화면"><figcaption><b>📒 내 빵 수첩</b><span>다녀온 빵집에 도장 모으기</span></figcaption></figure>
+  <h2 data-step="1" data-fx="up">유행 빵 찾고, 도장 모으고</h2>
+  <div class="xgrid two">
+    <figure class="xcard" data-step="1" data-fx="up" style="--d:.2s"><img src="demo-shots/13_요즘뜨는빵.jpg" alt="요즘 뜨는 빵 화면"><figcaption><b>🔥 요즘 뜨는 빵</b><span>유행하는 디저트를 제주에서 파는 곳</span></figcaption></figure>
+    <figure class="xcard" data-step="2" data-fx="up"><img src="demo-shots/14_내빵수첩.jpg" alt="내 빵 수첩 화면"><figcaption><b>📒 내 빵 수첩</b><span>다녀온 빵집에 도장 모으기</span></figcaption></figure>
   </div>
-  <div class="xnew" data-step="3" data-fx="up"><b>새 기능</b><span>💬 기사님에게 메뉴 물어보기</span><span>🔥 요즘 뜨는 빵</span><span>📞 전화하기</span></div>
 </section>
 
+<!-- AI 활용 -->
 <section class="slide" data-sec="AI 활용" data-t="20">
   <div class="kicker" data-step="1" data-fx="up">AI 활용</div>
   <h2 data-step="1" data-fx="up">AI와 함께 만들었어요</h2>
@@ -337,7 +340,7 @@ body.auto #playbtn,body.auto .help{display:none}
 <div id="cap" aria-live="polite"></div>
 </div>
 <div class="help">← → 넘기기 · F 전체화면</div>
-<button id="playbtn" type="button">▶ 음성과 함께 재생</button>
+<button id="playbtn" type="button" hidden>▶ 음성과 함께 재생</button>
 
 <script>
 const S=[...document.querySelectorAll(".slide")],stage=document.getElementById("stage");

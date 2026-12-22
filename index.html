@@ -103,6 +103,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bus li>span:nth-child(2){order:3;flex:1 1 100%;min-width:0;line-height:1.5}
 .bus li small{color:var(--soft)}
 .bus li a{color:inherit}
+.bus .board{display:block}
+.bus .board a{font-size:.9em;white-space:nowrap}
 .bus li small b{white-space:nowrap}
 .lmap{position:relative;isolation:isolate;height:min(62vh,480px);border-radius:18px;overflow:hidden;border:2px solid var(--line);background:#e8eef0;margin-bottom:8px}
 .lmap .leaflet-div-icon{background:none;border:0}
@@ -612,11 +614,7 @@ body[data-view=test] .sc-test{height:clamp(94px,18vw,150px)}
 </div>
 <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
 <a class="tile" href="#trend"><b>요즘 뜨는 빵</b><span>과일 찹쌀떡부터 슈톨렌까지, 유행하는 디저트와 제주에서 파는 곳을 봐요.</span></a>
-<a class="tile" href="#map"><b>빵 지도</b><span>제주 지도 위 동네 빵집 30곳을 눌러 정보와 버스를 확인해요.</span></a>
-<a class="tile" href="#dex"><b>빵 고르기</b><span>먹고 싶은 빵을 골라 동네 빵집을 찾고, 갓 나온 빵 시간표도 봐요.</span></a>
-<a class="tile" href="#now"><b>지금 출발하면?</b><span>지금 열려 있는지, 오늘 쉬는지, 언제 출발하면 되는지 알려 드려요.</span></a>
 <a class="tile" href="#my"><b>📒 내 빵 수첩</b><span>찜한 빵집과 다녀온 빵집 도장을 모아요. 30곳 도장을 다 모아 보세요!</span></a>
-<a class="tile" href="#fan"><b>빵순이 등급 테스트</b><span>질문 8개로 알아보는 나의 빵순이 등급. 빵 구경꾼부터 빵신(神)까지!</span></a>
 </div>
 </section>
 
@@ -721,7 +719,7 @@ body[data-view=test] .sc-test{height:clamp(94px,18vw,150px)}
 </div>
 </div>
 </main>
-<footer><nav class="footlinks" aria-label="더 보기"><a href="#my">내 빵 수첩</a><a href="#about">빵버스 소개</a><a href="#guide">이용 안내</a><a href="#fan">빵순이 등급 테스트</a></nav><section class="footnote" aria-labelledby="footnoteTitle"><h2 id="footnoteTitle">참고해 주세요</h2>
+<footer><nav class="footlinks" aria-label="더 보기"><a href="#about">빵버스 소개</a><a href="#guide">이용 안내</a></nav><section class="footnote" aria-labelledby="footnoteTitle"><h2 id="footnoteTitle">참고해 주세요</h2>
 <ul>
 <li>버스 도착 시간은 제주버스정보시스템의 실시간 정보예요.</li>
 <li>타는 시간은 실시간 값이 아니에요. 노선 거리를 평균 속도(정류장 정차를 포함해 분당 약 300m)로 나눈 대략값이라, 출퇴근 시간에는 더 걸릴 수 있어요.</li>
@@ -935,9 +933,9 @@ const rids=[...new Set([...arr.map(a=>a.ROUTE_ID),...routes.map(r=>r.rid)])],lis
 await Promise.all(rids.map(async id=>{lists[id]=await routeStops(id)}));
 const out={},add=(name,o)=>(out[name]=out[name]||[]).push(o);
 for(const a of arr){const L=lists[a.ROUTE_ID]||[],i=L.findIndex(s=>s.STATION_ID==a.ARRV_STATION_ID);if(i<0)continue;
-for(const [name,stops] of shops){const b=bestDrop(L,i,stops);if(b)add(name,{live:1,from:a.ARRV_STATION_ID,num:a.ROUTE_NUM,min:+a.PREDICT_TRAV_TM||0,remain:a.REMAIN_STATION,low:a.LOW_PLATE_TP==="Y",...b})}}
+for(const [name,stops] of shops){const b=bestDrop(L,i,stops);if(b)add(name,{live:1,from:a.ARRV_STATION_ID,next:(L[i+1]||{}).STATION_NM,num:a.ROUTE_NUM,min:+a.PREDICT_TRAV_TM||0,remain:a.REMAIN_STATION,low:a.LOW_PLATE_TP==="Y",...b})}}
 for(const r of routes){const L=lists[r.rid]||[],i=L.findIndex(s=>s.STATION_ID==r.from);if(i<0)continue;
-for(const [name,stops] of shops){if((out[name]||[]).some(x=>x.live&&x.num===r.num))continue;const b=bestDrop(L,i,stops);if(b)add(name,{live:0,from:r.from,num:r.num,min:null,...b})}}
+for(const [name,stops] of shops){if((out[name]||[]).some(x=>x.live&&x.num===r.num))continue;const b=bestDrop(L,i,stops);if(b)add(name,{live:0,from:r.from,next:(L[i+1]||{}).STATION_NM,num:r.num,min:null,...b})}}
 for(const k in out){const live=out[k].filter(x=>x.live),l=live.length?live:out[k],fewest=Math.min(...l.map(x=>x.stops)),limit=Math.max(fewest*2,fewest+10),seen=new Set();
 /* 지금 오는 버스가 있으면 그것만, 없을 때만 시간 정보 없는 노선을 보여 줘요. 빙 돌아가는 버스는 빼요(가장 짧은 노선보다 정류장이 2배 넘게·10개 넘게 많으면 제외) */
 const tot=x=>x.live?x.min+x.ride+walkMin(x.walk):9999+x.ride;
@@ -945,8 +943,10 @@ out[k]=l.filter(x=>x.stops<=limit).sort((x,y)=>tot(x)-tot(y)).filter(x=>{const k
 return out}
 const busTime=()=>`${hhmm(nowMin())} 기준 · 출발: ${esc(busFrom.name)} · 제주버스정보시스템 실시간 정보예요. 타는 시간은 노선 거리로 계산한 대략값이에요.`;
 const pickerHTML=(p,ph)=>`<form id="${p}Form" role="search"><label for="${p}Q" class="sr">출발 정류장 이름</label><input id="${p}Q" type="search" placeholder="${ph}" autocomplete="off" enterkeyhint="search" value="${esc(busFrom?busFrom.q:"")}"><button class="go" type="submit">찾기</button><button type="button" id="${p}Gps">📍 내 위치</button></form><div id="${p}Pick" class="chips"></div><div id="${p}Out" aria-live="polite"></div>`;
-/* 정류장 번호 → 이름 (여러 정류장에서 한꺼번에 찾을 때 어디서 타는지 보여 줘요) */
-const stName=id=>{const x=busStations&&busStations.find(s=>s[0]===id);return x?x[1].replace(/\s*\([^)]*\)\s*$/,""):""};
+/* 타는 곳: 길 양쪽에 같은 이름의 정류장이 있어서, 방향(이름의 '방면' 또는 다음 정류장)과 지도 위치를 같이 알려 줘요 */
+const boardLine=o=>{const x=busStations&&busStations.find(s=>s[0]==o.from);if(!x)return "";
+const [la,lo]=x[2]>100?[x[3],x[2]]:[x[2],x[3]];const nm=x[1].replace(/\s*\(가상정류소\)/,"");
+return `<span class="board">🚏 타는 곳: <b>${esc(nm)}</b>${/방면|방향|가상정류소/.test(x[1])||!o.next?"":` · 다음 정류장이 <b>${esc(o.next)}</b>인 쪽`} <a href="https://map.kakao.com/link/map/${encodeURIComponent(nm.replace(/,/g," "))},${la},${lo}" target="_blank" rel="noopener">지도 보기</a></span>`};
 async function busStationsLoad(){if(!busStations)busStations=await bj("stations");return busStations}
 /* 사람들이 흔히 부르는 이름 → 실제 정류장 이름 */
 const STOP_ALIAS={"제주공항":"제주국제공항","공항":"제주국제공항","제주터미널":"제주버스터미널","시외버스터미널":"제주버스터미널","버스터미널":"제주버스터미널","제주시외버스터미널":"제주버스터미널","서귀포터미널":"서귀포버스터미널","서귀포시외버스터미널":"서귀포버스터미널","도청":"제주도청","제주대":"제주대학교","한라대":"제주한라대학교"};
@@ -990,8 +990,7 @@ if(!BUS_API||!$("busForm"))return;
 const out=$("busOut");
 const show=async()=>{const my=++busRun;out.innerHTML=`<p class="note">${esc(busFrom.name)}에 오는 버스를 찾는 중이에요…</p>`;
 try{const r=await busOptions(busFrom.ids,[[d.n,STOP[d.n]]]);if(my!==busRun)return;const list=(r[d.n]||[]).slice(0,6),cur=nowMin();
-const mf=new Set(list.map(x=>stName(x.from))).size>1;
-out.innerHTML=(list.length?`<ul>${list.map(x=>`<li><span class="num">${esc(x.num)}</span><span>${mf&&stName(x.from)?`<b>${esc(stName(x.from))}</b>에서 타서 `:""}약 ${x.ride}분 타고(${x.stops}정류장) <b>${esc(x.to)}</b>에서 내려요<br><small>${x.live?`지금 ${x.remain}정류장 전 · 걸어서 약 ${walkMin(x.walk)}분 · <b>${hhmm(cur+x.min+x.ride+walkMin(x.walk))} 도착</b>${x.low?" · 저상버스":""}`:`지금 오고 있는 차 정보가 없어요(종점 출발 등) · 걸어서 약 ${walkMin(x.walk)}분`}</small></span><span class="eta">${!x.live?"시간 미정":x.min<=1?"곧 도착":x.min+"분 뒤"}</span></li>`).join("")}</ul>`
+out.innerHTML=(list.length?`<ul>${list.map(x=>`<li><span class="num">${esc(x.num)}</span><span>${boardLine(x)}약 ${x.ride}분 타고(${x.stops}정류장) <b>${esc(x.to)}</b>에서 내려요<br><small>${x.live?`지금 ${x.remain}정류장 전 · 걸어서 약 ${walkMin(x.walk)}분 · <b>${hhmm(cur+x.min+x.ride+walkMin(x.walk))} 도착</b>${x.low?" · 저상버스":""}`:`지금 오고 있는 차 정보가 없어요(종점 출발 등) · 걸어서 약 ${walkMin(x.walk)}분`}</small></span><span class="eta">${!x.live?"시간 미정":x.min<=1?"곧 도착":x.min+"분 뒤"}</span></li>`).join("")}</ul>`
 :`<p class="note"><b>지금 ${esc(busFrom.name)}에서 ${esc(d.n)}까지 갈아타지 않고 가는 버스가 오고 있지 않아요.</b> 갈아타야 하거나, 막차가 끝났을 수 있어요. 위의 카카오맵 버스 길찾기로 갈아타는 길을 확인해 보세요.</p>`)
 +`<p class="note">${busTime()} <button type="button" id="busRe">새로고침</button></p>`;
 $("busRe").onclick=show}
@@ -1018,8 +1017,7 @@ const show=async()=>{const my=++nowRun;$("nowEx").hidden=true;out.innerHTML=`<p 
 try{const r=await busOptions(busFrom.ids,SH.filter(s=>STOP[s.n]).map(s=>[s.n,STOP[s.n]]));if(my!==nowRun)return;
 const cur=nowMin(),day=new Date().getDay();
 const rows=SH.map((s,i)=>{const o=(r[s.n]||[])[0];if(!o)return null;const arr=cur+(o.live?o.min:0)+o.ride+walkMin(o.walk);return {s,i,o,arr,st:openAt(s.h,day,arr)}}).filter(Boolean).sort((a,b)=>(b.o.live-a.o.live)||a.st.rank-b.st.rank||a.arr-b.arr);
-const multiFrom=new Set(rows.map(r=>stName(r.o.from))).size>1;
-out.innerHTML=(rows.length?`<p class="note" style="margin-top:12px">갈아타지 않고 갈 수 있는 빵집 <b>${rows.length}곳</b> · 지금 오는 버스로 빨리 도착하는 순서예요. 빵집 이름을 누르면 지도에서 볼 수 있어요.</p><ul>${rows.map(({s,i,o,arr,st})=>`<li><span class="num"><a href="#map" data-i="${i}">${esc(s.n)}</a></span><span>🚌 ${multiFrom&&stName(o.from)?`<b>${esc(stName(o.from))}</b>에서 `:""}<b>${esc(o.num)}번</b> ${!o.live?"오는 시간 정보 없음":o.min<=1?"곧 와요":o.min+"분 뒤"} <br>약 ${o.ride}분(${o.stops}정류장) 타고 <b>${esc(o.to)}</b>에서 내려 걸어서 ${walkMin(o.walk)}분<br><small>${st.ok?"✅":st.rank===1?"⏳":"⚠️"} ${o.live?"":"바로 탄다면 "}${st.txt}</small></span><span class="eta">${o.live?hhmm(arr)+" 도착":"시간 미정"}</span></li>`).join("")}</ul>`
+out.innerHTML=(rows.length?`<p class="note" style="margin-top:12px">갈아타지 않고 갈 수 있는 빵집 <b>${rows.length}곳</b> · 지금 오는 버스로 빨리 도착하는 순서예요. 빵집 이름을 누르면 지도에서 볼 수 있어요.</p><ul>${rows.map(({s,i,o,arr,st})=>`<li><span class="num"><a href="#map" data-i="${i}">${esc(s.n)}</a></span><span>🚌 <b>${esc(o.num)}번</b> ${!o.live?"오는 시간 정보 없음":o.min<=1?"곧 와요":o.min+"분 뒤"}${boardLine(o)||"<br>"}약 ${o.ride}분(${o.stops}정류장) 타고 <b>${esc(o.to)}</b>에서 내려 걸어서 ${walkMin(o.walk)}분<br><small>${st.ok?"✅":st.rank===1?"⏳":"⚠️"} ${o.live?"":"바로 탄다면 "}${st.txt}</small></span><span class="eta">${o.live?hhmm(arr)+" 도착":"시간 미정"}</span></li>`).join("")}</ul>`
 :`<p class="note"><b>지금 ${esc(busFrom.name)}에서 갈아타지 않고 갈 수 있는 빵집이 없어요.</b> 막차가 끝났거나 노선이 닿지 않는 곳이에요. 다른 정류장으로 해 보세요.</p>`)
 +courseHTML(r)+`<p class="note">${SH.length-rows.length}곳은 지금 바로 가는 버스가 없어요(갈아타야 하거나 버스가 운행 중이 아니에요). ${busTime()} <button type="button" id="nowRe">새로고침</button></p>`;
 $("nowRe").onclick=show;

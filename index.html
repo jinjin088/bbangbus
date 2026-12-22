@@ -357,6 +357,10 @@ footer{font-size:14px}
 .chat ol a{font-weight:700;color:var(--ink)}
 .chat .chips{margin-top:8px}
 .chat .chips button{min-height:36px;font-size:13px}
+.chat h2{word-break:keep-all}
+.chat .card{list-style:none;padding:0;margin:6px 0}
+.chat .card li{margin:5px 0}
+.chat .msg p a{color:var(--ink);font-weight:700}
 .chat .chatnote{font-size:12px;color:var(--soft);margin:6px 0 0}
 .chat .chatbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .chat .chatbar button{border:0;background:none;color:var(--soft);font-size:13px;text-decoration:underline;min-height:36px}
@@ -537,9 +541,9 @@ body[data-view=test] .interior-landscape{background:linear-gradient(180deg,#fbd9
 </div>
 <div class="panel find chat">
 <div class="chatbar"><h2>🚌 빵버스 기사님에게 물어보기</h2><button type="button" id="chatReset">처음부터</button></div>
-<p class="lead" style="margin:4px 0 0">출발 정류장과 먹고 싶은 빵을 말해 주세요. 기사님이 실시간 버스와 영업시간을 확인해서 골라 드려요.</p>
+<p class="lead" style="margin:4px 0 0">먹고 싶은 메뉴나 출발 정류장을 말해 주세요. 조사한 빵집 30곳의 메뉴와 실시간 버스를 확인해서 골라 드려요.</p>
 <div class="chatlog" id="chatLog" aria-live="polite"></div>
-<form id="chatForm"><label for="chatQ" class="sr">기사님에게 물어보기</label><input id="chatQ" type="text" placeholder="예: 시청에서 달콤한 빵" autocomplete="off" enterkeyhint="send"><button class="go" type="submit">물어보기</button></form>
+<form id="chatForm"><label for="chatQ" class="sr">기사님에게 물어보기</label><input id="chatQ" type="text" placeholder="예: 명란바게트" autocomplete="off" enterkeyhint="send"><button class="go" type="submit">물어보기</button></form>
 <div class="chips" id="chatTry"></div>
 </div>
 <div class="panel find">
@@ -968,15 +972,92 @@ const CHAT_TAGW=[["선물",["선물","집들이","들고 가","포장"]],["건�
 const CHAT_TAG={"RNR":"식사 제주","준클라시코":"건강","제주쌀빵":"건강 선물","빵귿":"웨이팅","픽업 카페":"웨이팅","베이커리 우빵":"제주","아우어 베이커리":"디저트","아베베 베이커리":"선물 제주 웨이팅 부모님","소소림":"건강","남양당":"제주 부모님","봉주르마담":"디저트","시스터 필드":"선물 디저트","도도베이커리":"선물 제주 부모님","보엠":"식사 선물","본조르노베이커리":"식사","스콘가게 끌림":"선물 혼자","베이커블":"혼자","행복밀":"부모님","진진제과":"부모님","다미안":"부모님"};
 const CHAT_DAY=[["일요일",0],["월요일",1],["화요일",2],["수요일",3],["목요일",4],["금요일",5],["토요일",6],["주말",6],["내일",-1]];
 const CHAT_START=[["제주시청","제주시청"],["제주국제공항","공항"],["제주버스터미널","버스터미널"],["서귀포버스터미널","서귀포터미널"]];
+/* 메뉴·가게 정보로 답하기: 조사한 메뉴, 대표 빵, 갓 나온 빵 시간표에서만 찾아요. 없는 메뉴는 없다고 말해요.
+   MENU_WORDS: 한 줄이 같은 말 묶음이에요. 첫 번째가 대표 이름 */
+const MENU_WORDS=[["명란"],["딸기","스트로베리"],["초코","초콜릿","초콜렛","쇼콜라","브라우니"],["말차","녹차"],["앙버터"],["땅콩"],["인절미"],["흑임자"],["쑥"],["팥"],["밤"],["크림치즈"],["치즈","까망베르","에멘탈","고르곤졸라","리코타"],["마늘","갈릭","마농"],["감자","지슬"],["고구마"],["옥수수"],["호박"],["당근"],["버섯"],["대파"],["쪽파"],["양파"],["시금치"],["토마토"],["바질"],["올리브"],["새우"],["소시지","소세지","핫도그"],["베이컨"],["잠봉"],["불닭"],["카레"],["얼그레이"],["모카"],["시나몬"],["꿀","허니"],["요거트"],["한라봉"],["청귤"],["감귤","귤"],["레몬"],["사과","애플"],["무화과"],["블루베리"],["라즈베리"],["멜론"],["과일","후르츠"],["피스타치오"],["호두"],["피칸"],["아몬드"],["오메기"],["우유"],["생크림"],["달걀","계란","에그모닝"],["먹물"],["통밀"],["호밀"],["현미"],["쌀"],["두바이"],["두쫀쿠","두바이쫀득쿠키"],["쫀득"],["머랭"],["파블로바"],["슈톨렌"],
+["소금빵","시오빵"],["크루아상","크로와상","크로아상","크로상"],["뺑오쇼콜라","빵오쇼콜라","뺑오"],["크로찌"],["크루키"],["스콘"],["에그타르트","에타"],["타르트"],["바게트","바게뜨"],["치아바타"],["포카치아"],["사워도우"],["깜빠뉴","캄파뉴"],["브리오슈"],["프레첼","프레즐"],["맘모스","모스"],["크림빵"],["단팥빵"],["밤식빵"],["식빵"],["보리빵"],["찐빵"],["호빵"],["베이글"],["꽈배기"],["도넛","도너츠"],["고로케"],["샌드위치"],["샌드"],["모찌"],["찹쌀떡"],["버터떡"],["떡"],["롤케이크","롤케익","롤"],["케이크","케익"],["쿠키"],["파이"],["소보로","소보루","곰보빵"],["페스츄리","페이스트리"],["파운드"],["까눌레","카눌레"],["마카롱"],["푸딩"],["몽블랑"],["휘낭시에"],["마들렌"],["와플"],["티라미수"],["빙수"],["아이스크림"]];
+const CHAT_NEAR={"두쫀쿠":["두바이","쫀득"],"파블로바":["머랭"],"티라미수":["케이크"]};
+/* 주차·음료·붐비는 이유는 INFO의 조사 메모를 짧게 옮긴 것이에요 */
+const CHAT_PARK={"왓어브레드":"매장 안에 주차할 수 있어요","세빵스":"주차할 수 있어요","소소림":"주차할 수 있어요","남양당":"주차할 수 있어요","진진제과":"주차할 수 있어요","시스터 필드":"건물 뒤편 주차장, 매장에 말하면 1시간 무료","백한철꽈배기식빵":"소방서 건너편 무료주차장","아우어 베이커리":"옆에 무료주차장이 있어요 (지하주차장은 좁아요)","포부":"맞은편 무료 공영주차장","스콘가게 끌림":"가게 앞 무료 공영주차장","베이커블":"매장 앞 4~5대","아왜낭목제빵소":"간이주차 가능","RNR":"가게 앞은 좁아서 공영주차장을 권해요"};
+const CHAT_DRINK={"제주쌀빵":"음료가 다양한 베이커리 카페","스콘가게 끌림":"아이스크림 라떼와 말차라떼가 있는 디저트 카페","수와래베이커리":"빵과 음료가 있는 카페","소소림":"아늑한 쌀 디저트 카페","보래드베이커스":"바다가 보이는 베이커리 카페"};
+const CHAT_FAME={"RNR":"줄이 길고 빵이 빨리 떨어진다는 후기가 많아요","베이커블":"일찍 안 가면 타르트를 사기 힘들어요","빵귿":"문 열 때 줄이 있다는 소개가 많아요","픽업 카페":"오픈런을 해도 오래 기다렸다는 후기가 있어요","백한철꽈배기식빵":"이른 시간부터 줄을 선다는 기사가 있어요","수와래베이커리":"조금씩 만들어서 빨리 품절돼요","아왜낭목제빵소":"아침 일찍 올레꾼이 몰려요","봉주르마담":"방송 '천하제빵'에 나왔어요","시스터 필드":"일찍 안 가면 빵이 없다는 후기가 있어요","보엠":"블루리본 빵집이에요","준클라시코":"블루리본 빵집이에요"};
+const CHAT_ATTR={park:["주차",s=>CHAT_PARK[s.n]&&"🚗 "+CHAT_PARK[s.n]],drink:["커피·음료",s=>CHAT_DRINK[s.n]&&"☕ "+CHAT_DRINK[s.n]],
+seat:["앉을 자리",s=>{const v=(INFO[s.n]||{}).seat||"";return /^있음/.test(v)&&"🪑 앉을 자리 "+v}],
+pet:["반려동물",s=>/반려동물/.test((INFO[s.n]||{}).seat||"")&&"🐶 야외 테이블에 반려동물과 갈 수 있어요"],
+deliv:["배달",s=>/배달/.test(((INFO[s.n]||{}).seat||"")+((INFO[s.n]||{}).intro||""))&&"🛵 배달도 돼요"],
+fame:["인기 많은 곳",s=>CHAT_FAME[s.n]&&"🏃 "+CHAT_FAME[s.n]]};
+const CHAT_ATTR_Q=[["park",["주차","차타고","차로","자가용"]],["drink",["커피","음료","카페","라떼"]],["seat",["앉","먹고갈","매장에서먹","자리있","좌석"]],["pet",["강아지","반려","애견","개랑"]],["deliv",["배달"]],["fame",["유명","인기","핫한","핫플","줄서는","제일맛있","가장맛있"]]];
+/* 요즘 유행: 2026-12-22에 확인한 순위와 기사. 유행은 빨리 바뀌니 날짜를 꼭 같이 보여 줘요 */
+const CHAT_TREND={when:"2026년 12월",top:["과일 찹쌀떡","머랭롤","칸쵸 호빵","슈톨렌"],have:[["보엠","슈톨렌","12월 순위 4위"],["보래드베이커스","두바이","올해 초부터 유행한 두바이 디저트"],["동글베이커리","쫀득빵","12월 순위에 새로 들어온 쫀득빵"],["빵귿","쑥모찌","요즘 인기인 모찌 식감"]],
+src:[["디저트레이더 12월 순위","https://dessertradar.com/trend/2026-12"],["국민일보 12/3 기사","https://www.kmib.co.kr/article/20261202501927"]]};
+const chatWon=v=>typeof v==="number"?v.toLocaleString("ko-KR")+"원":"";
+const priceOf=v=>typeof v==="number"?v:typeof v==="string"&&/^\d/.test(v)?+v.split("~")[0].replace(/,/g,""):null;
+const menuKey=t=>t.replace(/\s/g,"").replace(/찹쌀/g,"찹살");/* '쌀빵'을 찾을 때 찹쌀이 섞이지 않게 */
+let menuCache=null;
+/* 빵집마다 메뉴 목록: 조사한 메뉴(가격) + 대표 빵 + 갓 나온 빵 시간표(나오는 시각) */
+function menuList(s){
+if(!menuCache)menuCache=new Map(SH.map(x=>{const L=[],add=(n,p,t)=>{n=n.trim();const k=menuKey(n);if(!n)return;const same=L.find(e=>e.k===k);if(same){if(t&&!same.t)same.t=t;return}L.push({n,k,p,t})};
+((INFO[x.n]||{}).m||[]).forEach(m=>add(m[0],m[1]));
+(x.b||"").split(",").forEach(n=>add(n));
+FRESH.filter(f=>f[1]===x.n&&!/나와요|시작해요/.test(f[2])).forEach(f=>f[2].replace(/\([^)]*\d[^)]*\)|\(오픈 때\)| 등$/g,"").replace(/^[^:]*: /,"").replace(/^(\S+) \d+종 \((.*)\)$/,(_,k,v)=>v.split("·").map(x=>x+" "+k).join("·")).split(/[·,]/).forEach(n=>add(n,undefined,f[0])));
+return [x.n,L]}));
+return menuCache.get(s.n)||[]}
+const hitCount=(e,st)=>st.menu?st.menu.g.filter(ws=>ws.some(w=>e.k.includes(menuKey(w)))).length:0;
+function menuHits(s,st){
+if(!st.menu&&!st.max)return [];
+const need=st.menu?st.menu.near?1:st.menu.g.length:0;
+return menuList(s).map(e=>({...e,c:hitCount(e,st)})).filter(e=>e.c>=need&&(!st.max||priceOf(e.p)&&priceOf(e.p)<=st.max)).sort((a,b)=>b.c-a.c||(st.max?priceOf(b.p)-priceOf(a.p):0))}
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return esc(w)+(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?a:b)};
+const menuTxt=e=>esc(e.n)+(chatWon(e.p)?` <b>${chatWon(e.p)}</b>`:typeof e.p==="string"&&/^\d/.test(e.p)?` <b>${esc(e.p)}원</b>`:"")+(e.t?` (${e.t}쯤 나와요)`:"");
+const shopTxt=(s,st)=>{const h=menuHits(s,st);return h.length?h.slice(0,3).map(menuTxt).join(", "):esc(s.b||"대표 빵 조사 중")};
+const attrTxt=(s,st)=>st.attr?esc(CHAT_ATTR[st.attr][1](s)||""):"";
+/* 문장에서 메뉴 이름을 뽑아요. '딸기머랭롤' → 딸기 + 머랭 + 롤 */
+function chatMenu(q,shopName){
+let qs=q.replace(/\s/g,"");if(shopName)qs=qs.replace(shopName.replace(/\s/g,"")," ");
+let left=qs;const found=[];
+MENU_WORDS.flatMap(ws=>ws.map(w=>[w,ws])).sort((a,b)=>b[0].length-a[0].length).forEach(([w,ws])=>{
+if(w==="밤"&&!/밤(빵|팥|맛|이?들어|크림|도넛|케이크|쌀|바게트)/.test(qs))return;
+if(w==="꿀"&&/꿀(맛|팁)/.test(qs))return;
+if(w==="모스"&&/모스크/.test(left))return;
+const at=left.indexOf(w);if(at<0||found.some(f=>f.ws===ws))return;
+found.push({w,ws,at});left=left.slice(0,at)+"_".repeat(w.length)+left.slice(at+w.length)});
+/* 목록에 없는 메뉴 이름 (예: 마라빵) */
+const skip=/^(그|이|저|무슨|어떤|맛있는|유명한|유행하는|인기있는|인기|새로운|달콤한|달달한|짭짤한|고소한|담백한|촉촉한|건강한|든든한|제주|동네|싼|비싼|좋은|다른|아무|추천|요즘|오늘|갓나온|선물용|식사|간식|디저트)$/;
+q.split(/\s+/).forEach(t=>{const m=t.match(/^([가-힣A-Za-z]{2,}?)(빵|쿠키|케이크|롤|떡|파이|샌드|도넛)(?=$|이|가|은|는|을|를|도|집|있|파|맛|추)/);
+if(m&&!skip.test(m[1])&&!MENU_WORDS.flat().some(w=>m[1].includes(w)||(m[1]+m[2]).includes(w)&&w.length>1&&w!==m[2])&&!SH.some(s=>s.n.replace(/\s/g,"").includes(m[1]))){
+const i=found.findIndex(f=>f.w===m[2]);if(i>=0)found.splice(i,1);found.push({w:m[1]+m[2],ws:[m[1]+m[2]],at:qs.indexOf(m[1])})}});
+if(!found.length)return null;
+found.sort((a,b)=>a.at-b.at);
+const a=found[0].at,last=found[found.length-1],z=last.at+last.w.length,joined=found.reduce((n,f)=>n+f.w.length,0)===z-a;
+return {label:joined?qs.slice(a,z):found.map(f=>f.w).join(" "),g:found.map(f=>f.ws)}}
+/* 가게 하나를 물어보면 조사한 정보를 모아서 보여 줘요 */
+function chatShopCard(s,i,st){const I=INFO[s.n]||{},h=s.h,rows=[];
+rows.push(h?`🕐 ${esc(h.o)}~${esc(h.c)}${h.ot?" · "+(/휴|쉬|영업/.test(h.ot)?esc(h.ot):esc(h.ot)+" 휴무"):h.off?"":" · 쉬는 날 확인 중"}`:"🕐 영업시간 확인 중");
+const hits=menuHits(s,st),m=hits.length?hits:menuList(s);if(m.length)rows.push("🥐 "+m.slice(0,5).map(menuTxt).join(", "));
+if(st.menu&&!hits.length)rows.push(`조사한 메뉴에는 ${josa(st.menu.label,"이","가")} 없어요`);
+if(I.bk&&!/확인 안 됨/.test(I.bk))rows.push("⏰ "+esc(I.bk));if(I.seat)rows.push("🪑 "+esc(I.seat));rows.push(CHAT_PARK[s.n]?"🚗 "+esc(CHAT_PARK[s.n]):"🚗 주차 정보 확인 중");
+return `<p><b>${chatLink(s,i)}</b> 정보예요.</p><ul class="card">${rows.map(r=>`<li>${r}</li>`).join("")}</ul>`}
+const naverQ=t=>`<a href="https://search.naver.com/search.naver?query=${encodeURIComponent("제주 "+t)}" target="_blank" rel="noopener">네이버에서 '제주 ${esc(t)}' 찾아보기</a>`;
+/* 조사하지 않은 메뉴: 없다고 말하고, 대표 빵을 확인한 공공데이터 빵집과 네이버 검색을 알려 줘요 */
+function chatNoMenu(menu){const pub=Object.entries(PUB_INFO).filter(([,v])=>v.bread.some(b=>menu.g.every(ws=>ws.some(w=>menuKey(b).includes(menuKey(w))))));
+const hot=CHAT_TREND.top.find(t=>menu.label.replace(/\s/g,"").includes(t.replace(/\s/g,"")));
+return `<p>조사한 빵집 30곳의 메뉴에는 <b>${josa(menu.label,"이","가")}</b> 없어요.${hot?` ${josa(hot,"은","는")} ${CHAT_TREND.when}에 유행하는 디저트예요.`:""}</p>`
++(pub.length?`<p>직접 조사한 곳은 아니지만, 이런 곳이 있어요.</p><ul class="card">${pub.slice(0,3).map(([n,v])=>`<li><b>${esc(n)}</b> · ${esc(v.bread.join(", "))} <small>(<a href="${esc(v.src)}" target="_blank" rel="noopener">${esc(v.srcName)}</a>)</small></li>`).join("")}</ul>`:"")
++`<p class="chatnote">새로 생긴 메뉴일 수 있어요. ${naverQ(menu.label)}</p>`}
+function chatTrend(){const T=CHAT_TREND,li=T.have.map(([n,w,why])=>{const i=SH.findIndex(s=>s.n===n),e=i>=0&&menuList(SH[i]).find(x=>x.k.includes(w));return e?`<li>${chatLink(SH[i],i)} · ${menuTxt(e)}<br><small>${esc(why)}</small></li>`:""}).join("");
+return `<p><b>${T.when}</b>에 많이 찾는 디저트는 <b>${T.top.join(", ")}</b> 순이에요.</p>${li?`<p>조사한 30곳에서 비슷하게 즐길 수 있는 메뉴예요.</p><ol>${li}</ol>`:""}<p class="chatnote">유행은 빨리 바뀌어요. 출처: ${T.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(", ")}</p>`}
 let chatSt={},chatRun=0;
+const CHAT_SHOP=[["알앤알","RNR"],["우빵","베이커리 우빵"],["아베베","아베베 베이커리"],["아우어","아우어 베이커리"],["도도베","도도베이커리"],["동글베","동글베이커리"],["프랩","프랩베이커리"],["픽업카페","픽업 카페"],["진진","진진제과"],["보래드","보래드베이커스"],["백한철","백한철꽈배기식빵"],["수와래","수와래베이커리"],["아왜낭","아왜낭목제빵소"],["끌림","스콘가게 끌림"],["시스터필드","시스터 필드"],["본조르노","본조르노베이커리"]];
 const has=(q,ws)=>ws.some(w=>q.includes(w));
 /* ① 질문 이해: 문장에서 조건을 뽑아요 */
 function chatParse(raw){
 const q=raw.replace(/\s+/g," ").trim(),qs=q.replace(/\s/g,""),o={};
 if(has(qs,["처음부터","다시시작","초기화"]))o.reset=1;
 for(const [w,key] of CHAT_ALIAS)if(qs.includes(w)){o.from=key;break}
-if(!o.from){const m=q.match(/([가-힣A-Za-z0-9]{2,})\s*(?:정류장|정류소)?\s*(?:에서|출발|부터)/);if(m)o.from=m[1].replace(/(정류장|정류소)$/,"")}
-const shop=SH.findIndex(s=>qs.includes(s.n.replace(/\s/g,"")));if(shop>=0)o.shop=shop;
+if(!o.from){const m=q.match(/([가-힣A-Za-z0-9]{2,})\s*(?:정류장|정류소)?\s*(?:에서|출발|부터)/);if(m&&!/(집|곳|가게|빵|원|중|거기|여기)$/.test(m[1])&&!SH.some(s=>s.n.replace(/\s/g,"").includes(m[1])))o.from=m[1].replace(/(정류장|정류소)$/,"")}
+let shop=SH.findIndex(s=>qs.includes(s.n.replace(/\s/g,"")));
+if(shop<0){const a=CHAT_SHOP.find(([w])=>qs.includes(w));if(a)shop=SH.findIndex(s=>s.n===a[1])}
+if(shop>=0)o.shop=shop;
 for(const [label,ws,sw] of CHAT_BREAD)if(has(qs,ws.map(w=>w.replace(/\s/g,"")))){o.bread=[label,sw];break}
 for(const [f,ws] of CHAT_TASTE)if(has(qs,ws.map(w=>w.replace(/\s/g,"")))){o.taste=f;break}
 const tg=CHAT_TAGW.filter(([t,ws])=>has(qs,ws.map(w=>w.replace(/\s/g,"")))).map(x=>x[0]);if(tg.length)o.tags=tg;
@@ -990,6 +1071,13 @@ else if(has(qs,["늦게","야식"])||/밤(?!식빵)/.test(qs))o.time="late";
 else if(has(qs,["지금","당장","바로"]))o.time="now";
 for(const [w,d] of CHAT_DAY)if(qs.includes(w)){o.day=d<0?(new Date().getDay()+1)%7:d;break}
 AREA_KEYS.forEach((ks,i)=>{if(ks.some(k=>qs.includes(k)&&!(o.from||"").includes(k)))o.area=i});
+/* 메뉴·가격·가게 정보·유행 */
+const menu=chatMenu(q,o.shop!=null?SH[o.shop].n:"");if(menu){o.menu=menu;delete o.bread;if(o.time==="late"&&menu.g.some(ws=>ws[0].startsWith("밤"))&&!has(qs,["늦게","야식"]))delete o.time}
+const mw=qs.match(/(\d[\d,]*)(천|만)?원/),kw=[["만원",10000],["오천원",5000],["삼천원",3000],["이천원",2000]].find(([w])=>qs.includes(w));
+if(mw)o.max=+mw[1].replace(/,/g,"")*(mw[2]==="만"?10000:mw[2]==="천"?1000:1);else if(kw)o.max=kw[1];else if(has(qs,["저렴","싼빵","싼곳","싼집","가성비","제일싼"]))o.max=3000;
+const at=CHAT_ATTR_Q.find(([k,ws])=>has(o.shop!=null?qs.replace(SH[o.shop].n.replace(/\s/g,""),""):qs,ws));if(at)o.attr=at[0];
+if(has(qs,["유행","트렌드","요즘뜨는","신상","요즘핫","요즘인기"])){o.trend=1;delete o.attr}
+if(!Object.keys(o).length){if(/안녕|하이|반가/.test(qs))o.hi=1;else if(/고마|감사|땡큐/.test(qs))o.thx=1;else if(/뭐할수|뭘할수|도와|어떻게써|사용법|누구/.test(qs))o.help=1;else if(/추천|아무거나|뭐먹|맛있는|빵집/.test(qs))o.any=1}
 return o}
 /* ② 출발 정류장 찾기: 제주 버스 정류장 4,300여 곳에서 이름으로 찾아요 */
 async function chatStation(key){
@@ -999,18 +1087,23 @@ if(!hit.length){const g=new Map();all.forEach(s=>{const b=base(s[1]);if(b.includ
 const best=[...g.keys()].sort((a,b)=>a.length-b.length)[0];if(best)hit=g.get(best)}
 if(!hit.length)return null;
 return {name:hit[0][1].replace(/\s*\([^)]*\)\s*$/,"").replace(/\d+$/,"")||hit[0][1],ids:hit.slice(0,8).map(s=>s[0])}}
-function chatAdd(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=(cls==="bot"?`<div class="who"><img src="assets/pins/bus.svg" alt="">빵버스 기사님</div>`:"")+html;$("chatLog").append(d);$("chatLog").scrollTop=$("chatLog").scrollHeight;return d}
+/* 답이 길어도 질문부터 읽을 수 있게 맞춰요 */
+function chatShow(d){const L=$("chatLog"),p=d.previousElementSibling,t=p&&p.classList.contains("me")?p:d;L.scrollTop+=t.getBoundingClientRect().top-L.getBoundingClientRect().top-4}
+function chatAdd(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=(cls==="bot"?`<div class="who"><img src="assets/pins/bus.svg" alt="">빵버스 기사님</div>`:"")+html;$("chatLog").append(d);chatShow(d);return d}
 function chatHeard(st){const t=[];
 if(st.from)t.push("출발: "+(st.fromName||st.from));if(st.shop!=null)t.push("빵집: "+SH[st.shop].n);if(st.bread)t.push("빵: "+st.bread[0]);
 if(st.taste!=null)t.push("맛: "+TASTE[st.taste]);if(st.area!=null)t.push("지역: "+AREAS[st.area][0]);(st.tags||[]).forEach(x=>t.push("#"+x));
 if(st.nowait)t.push("줄 서기 싫음");if(st.course)t.push("코스");if(st.openrun)t.push("오픈런");if(st.rain)t.push("덜 걷기");if(st.time)t.push({now:"지금",evening:"퇴근길 18:30",morning:"아침",late:"늦게까지"}[st.time]);
 if(st.day!=null)t.push(DAY[st.day]+"요일");
+if(st.menu)t.push("메뉴: "+st.menu.label);if(st.max)t.push(chatWon(st.max)+" 이하");if(st.attr)t.push(CHAT_ATTR[st.attr][0]);
 return t.length?`<div class="heard">${t.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
 /* 조건에 맞는 빵집 고르기 */
 function chatPick(st){
 const day=st.day??new Date().getDay();
 return SH.map((s,i)=>({s,i})).filter(({s,i})=>{
 if(st.shop!=null)return i===st.shop;
+if((st.menu||st.max)&&!menuHits(s,st).length)return false;
+if(st.attr&&!CHAT_ATTR[st.attr][1](s))return false;
 if(st.bread&&!st.bread[1].some(w=>s.b.includes(w)))return false;
 if(st.taste!=null&&s.f!==st.taste)return false;
 if(st.area!=null&&s.a!==st.area)return false;
@@ -1040,25 +1133,41 @@ chatAdd("me",esc(text));
 const o=chatParse(text);
 if(o.reset){chatReset();return}
 const understood=Object.keys(o).length>0;
-if(!understood){chatAdd("bot",`<p>아직 그 말은 잘 몰라요. <b>출발 정류장</b>과 <b>먹고 싶은 빵</b>을 같이 말해 주시면 찾아 드려요.</p><div class="chips"><button type="button" data-q="시청에서 지금 갈 수 있는 달콤한 빵">시청에서 달콤한 빵</button><button type="button" data-q="공항에서 소금빵">공항에서 소금빵</button></div>`);chatWire($("chatLog").lastChild);return}
+const tryChips=`<div class="chips">${["명란바게트 맛있는 집","요즘 유행하는 빵","3천원 이하 소금빵","주차되는 빵집"].map(t=>`<button type="button" data-q="${t}">${t}</button>`).join("")}</div>`;
+if(o.trend&&!o.menu){chatAdd("bot",chatTrend());chatWire($("chatLog").lastChild);return}
+if(o.hi||o.thx||o.help){chatAdd("bot",`<p>${o.thx?"도움이 됐다니 기뻐요! 맛있는 빵 드세요. 🥐":o.hi?"안녕하세요! 오늘은 어떤 빵이 먹고 싶으세요?":"메뉴 이름, 가격, 주차, 영업시간, 버스로 가는 길을 물어보시면 조사한 빵집 30곳에서 찾아 드려요."}</p>${o.thx?"":tryChips}`);chatWire($("chatLog").lastChild);return}
+if(!understood){chatAdd("bot",`<p>그 말은 아직 잘 몰라요. <b>메뉴 이름</b>이나 <b>출발 정류장</b>을 넣어서 물어봐 주세요. 이렇게 물어보시면 돼요.</p>${tryChips}`);chatWire($("chatLog").lastChild);return}
 /* 새로 말한 조건은 바꾸고, 말하지 않은 조건은 앞 대화 그대로 기억해요 */
 if(o.from&&Object.keys(o).length>1)chatSt={};
-const pickKeys=["shop","bread","taste","area","tags"];
-if(pickKeys.some(k=>k in o))pickKeys.forEach(k=>{if(!(k in o))delete chatSt[k]});
+const pickKeys=["shop","bread","taste","area","tags","menu","max","attr","any"];
+if(!/그\s?중|거기서/.test(text)&&pickKeys.some(k=>k in o))pickKeys.forEach(k=>{if(!(k in o))delete chatSt[k]});
 if(o.from){delete chatSt.fromIds;delete chatSt.fromName}
 Object.assign(chatSt,o);
 chatAnswer(chatAdd("bot",""))}
 async function chatAnswer(box){
 const my=++chatRun,st=chatSt;
 const steps=[["질문 이해",1],["출발 정류장 찾기",0],["실시간 버스 조회",0],["영업시간 확인",0]];
-const draw=(body="")=>{box.innerHTML=`<div class="who"><img src="assets/pins/bus.svg" alt="">빵버스 기사님</div>${chatHeard(st)}<ul class="steps">${steps.map(([t,k])=>`<li class="${k===1?"ok":k===2?"no":""}">${t}</li>`).join("")}</ul>${body}`;chatWire(box);$("chatLog").scrollTop=$("chatLog").scrollHeight};
-let cands=chatPick(st);
+const draw=(body="")=>{box.innerHTML=`<div class="who"><img src="assets/pins/bus.svg" alt="">빵버스 기사님</div>${chatHeard(st)}<ul class="steps">${steps.map(([t,k])=>`<li class="${k===1?"ok":k===2?"no":""}">${t}</li>`).join("")}</ul>${body}`;chatWire(box);chatShow(box)};
+let cands=chatPick(st),pre="";
+/* 찾는 메뉴가 없으면: 다른 조건 때문인지 먼저 보고, 정말 없으면 비슷한 메뉴를 보여 줘요 */
+if(st.menu&&st.shop==null&&(!cands.length||st.menu.near)){
+const only=chatPick({menu:{...st.menu,near:0}});
+if(only.length&&!st.menu.near){steps[1][1]=steps[2][1]=steps[3][1]=2;draw(`<p>${josa(st.menu.label,"은","는")} 아래 빵집에 있는데, 함께 말한 조건에는 맞지 않아요.</p><ol>${only.slice(0,3).map(({s,i})=>`<li>${chatLink(s,i)} · ${shopTxt(s,{menu:st.menu})}</li>`).join("")}</ol>`);return}
+if(!st.menu.near){const g=[...st.menu.g];st.menu.g.forEach(ws=>(CHAT_NEAR[ws[0]]||[]).forEach(w=>g.push([w])));st.menu={...st.menu,g,near:1};pre=chatNoMenu({...st.menu,g:st.menu.g.slice(0,g.length)});cands=chatPick(st);
+if(!cands.length){steps[1][1]=steps[2][1]=steps[3][1]=2;const m=st.menu;delete chatSt.menu;draw(chatNoMenu(m));return}}}
 if(!cands.length){steps[1][1]=steps[2][1]=steps[3][1]=2;draw(`<p>조사한 빵집 30곳 중에는 이 조건에 맞는 곳이 없어요. 조건을 하나 줄여서 다시 물어봐 주세요. (예: 빵 종류만 말하기)</p>`);return}
 /* 출발지를 모르면 먼저 물어봐요 */
 if(!st.from){steps[1][1]=steps[2][1]=2;steps[3][1]=1;
 const day=st.day??new Date().getDay(),cur=nowMin();
-const list=cands.slice().sort((a,b)=>openAt(a.s.h,day,cur).rank-openAt(b.s.h,day,cur).rank).slice(0,3);
-draw(`<p>조사한 30곳 중 맞는 곳이 <b>${cands.length}곳</b> 있어요.</p><ol>${list.map(({s,i})=>`<li>${chatLink(s,i)} · ${esc(s.b||"대표 빵 조사 중")}<br><small>${esc(openAt(s.h,day,cur).txt)}</small></li>`).join("")}</ol><p><b>어디서 출발해요?</b> 정류장을 알려 주시면 지금 오는 버스로 갈 수 있는지 확인해 드려요.</p>${chatFromChips()}`);return}
+if(st.shop!=null){const {s,i}=cands[0];draw(`${chatShopCard(s,i,st)}<p><b>어디서 출발해요?</b> 정류장을 알려 주시면 버스로 가는 길을 찾아 드려요.</p>${chatFromChips()}`);return}
+/* 비슷한 메뉴는 드문 재료가 맞는 곳부터 (두바이 초콜릿 → 초코보다 두바이 먼저) */
+const rare=st.menu?st.menu.g.map(ws=>1/(1+SH.filter(s=>menuList(s).some(e=>ws.some(w=>e.k.includes(menuKey(w))))).length)):[];
+const mix=st.any?new Map(cands.map(x=>[x.i,Math.random()])):null;
+const score=x=>st.menu?Math.max(0,...menuHits(x.s,st).map(e=>st.menu.g.reduce((n,ws,j)=>n+(ws.some(w=>e.k.includes(menuKey(w)))?rare[j]:0),0))):mix?mix.get(x.i)-10*openAt(x.s.h,day,cur).rank:0,near=st.menu&&st.menu.near;
+const list=cands.slice().sort((a,b)=>score(b)-score(a)||openAt(a.s.h,day,cur).rank-openAt(b.s.h,day,cur).rank).slice(0,near?3:st.menu||st.attr?5:3);
+const openTxt=h=>openAt(h,day,cur).txt.replace("도착할 때 영업 중",day===new Date().getDay()?"지금 영업 중":"영업해요").replace("도착하면 ","");
+const lead2=near?`<p>대신 비슷한 메뉴가 있는 곳이에요.</p>`:st.attr==="fame"?`<p>인기 순위를 매긴 자료는 없어요. 대신 <b>줄을 서거나 블루리본, 방송으로 알려진 곳</b>을 후기와 기사에서 찾았어요. 모두 ${cands.length}곳이에요.</p>`:st.any?`<p>오늘은 이런 빵집 어때요? 물어볼 때마다 다르게 골라 드려요.</p>`:`<p>조사한 30곳 중 맞는 곳이 <b>${cands.length}곳</b> 있어요.${cands.length>list.length?` 그중 ${list.length}곳이에요.`:""}</p>`;
+draw(`${pre}${lead2}<ol>${list.map(({s,i})=>`<li>${chatLink(s,i)} · ${shopTxt(s,st)}<br><small>${st.attr?attrTxt(s,st)+"<br>":""}${esc(openTxt(s.h))}</small></li>`).join("")}</ol>${st.menu||st.max?`<p class="chatnote">메뉴와 가격은 조사한 때 기준이라 바뀌었을 수 있어요.</p>`:st.attr==="park"||st.attr==="drink"?`<p class="chatnote">조사한 때 기준이에요. 정보가 없는 빵집은 뺐어요.</p>`:""}<p><b>어디서 출발해요?</b> 정류장을 알려 주시면 지금 오는 버스로 갈 수 있는지 확인해 드려요.</p>${chatFromChips()}`);return}
 draw(`<p class="chatnote">정류장을 찾는 중이에요…</p>`);
 try{
 if(!st.fromIds){const f=await chatStation(st.from);if(my!==chatRun)return;
@@ -1079,17 +1188,17 @@ if(!rows.length){draw(`<p><b>지금 ${esc(st.fromName)}에서 갈아타지 않�
 if(st.course){const ch=courseHTML(r);draw(ch?`<p>${esc(st.fromName)}에서 버스 한 대로 빵집 여러 곳을 들르는 코스예요.</p>${ch}`:`<p>${esc(st.fromName)}에서 같은 버스로 빵집 두 곳 이상 가는 코스가 없어요. 다른 정류장으로 물어봐 주세요.</p>`);return}
 const top=rows.slice(0,3),good=rows.filter(x=>x.st.ok).length;
 const line=x=>{const o=x.o,bus=later?`${hhmm(dep)}쯤 <b>${esc(o.num)}번</b>`:`<b>${esc(o.num)}번</b> ${!o.live?"(오는 시간 정보 없음)":o.min<=1?"곧 와요":o.min+"분 뒤"}`;
-return `<li>${chatLink(x.s,x.i)} · ${esc(x.s.b||"대표 빵 조사 중")}<br><small>🚌 ${bus} → 약 ${o.ride}분 타고 <b>${esc(o.to)}</b>에서 내려 걸어서 ${walkMin(o.walk)}분 → <b>${hhmm(x.arr)} 도착</b><br>${esc(x.st.txt)}${runHint(x.s,x.o)}</small></li>`};
+return `<li>${chatLink(x.s,x.i)} · ${shopTxt(x.s,st)}<br><small>${st.attr?attrTxt(x.s,st)+"<br>":""}🚌 ${bus} → 약 ${o.ride}분 타고 <b>${esc(o.to)}</b>에서 내려 걸어서 ${walkMin(o.walk)}분 → <b>${hhmm(x.arr)} 도착</b><br>${esc(x.st.txt)}${runHint(x.s,x.o)}</small></li>`};
 const lead=top[0].st.rank===1&&!top[0].st.ok?`${esc(st.fromName)}에서 갈 수 있는 곳을 골랐어요. <b>영업시간은 확인 중이거나 아직 문 열기 전이니</b> 가기 전에 지도에서 확인해 주세요.`:top[0].st.ok?(st.shop!=null?`${esc(st.fromName)}에서 ${esc(top[0].s.n)}까지 이렇게 가요.`:`${esc(st.fromName)}에서 갈아타지 않고 갈 수 있는 곳이 <b>${rows.length}곳</b>이에요. ${good>3?"그중 ":""}빨리 도착하는 곳부터 골랐어요.`)
 :`${esc(st.fromName)}에서 버스로 갈 수는 있는데, <b>도착할 때 문을 연 곳이 없어요.</b> 다른 시간이나 조건으로 물어봐 주세요.`;
-draw(`<p>${lead}</p><ol>${top.map(line).join("")}</ol><p class="chatnote">${later?`${hhmm(dep)} 출발 기준으로 계산했어요. 버스 시간표는 그때 다시 확인해 주세요.`:`${hhmm(now)} 실시간 버스 기준이에요.`} 타는 시간은 노선 거리로 계산한 대략값이고, 갈아타는 길은 계산하지 않아요. 빵집 이름을 누르면 지도에서 볼 수 있어요.</p>`)}
+draw(`${pre||(st.menu&&st.menu.near?`<p>${josa(st.menu.label,"은","는")} 조사한 메뉴에 없어서, 비슷한 메뉴로 찾았어요.</p>`:"")}<p>${lead}</p><ol>${top.map(line).join("")}</ol><p class="chatnote">${later?`${hhmm(dep)} 출발 기준으로 계산했어요. 버스 시간표는 그때 다시 확인해 주세요.`:`${hhmm(now)} 실시간 버스 기준이에요.`} 타는 시간은 노선 거리로 계산한 대략값이고, 갈아타는 길은 계산하지 않아요. 빵집 이름을 누르면 지도에서 볼 수 있어요.</p>`)}
 catch(e){if(my===chatRun)draw(`<p>버스 정보를 불러오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.</p>`)}}
 function chatReset(){chatSt={};chatRun++;$("chatLog").innerHTML="";
-chatAdd("bot",`<p>안녕하세요, 빵버스 기사님이에요! 🚌 <b>어디서 출발하는지</b>, <b>어떤 빵이 먹고 싶은지</b> 말해 주세요. 지금 오는 버스로 갈 수 있는 빵집을 찾아 드릴게요.</p>`)}
+chatAdd("bot",`<p>안녕하세요, 빵버스 기사님이에요! 🚌 <b>먹고 싶은 메뉴</b>를 물어보거나 <b>어디서 출발하는지</b> 말해 주세요. 메뉴가 있는 빵집과 지금 오는 버스를 찾아 드릴게요.</p>`)}
 function wireChat(){if(!$("chatForm"))return;
 $("chatForm").onsubmit=e=>{e.preventDefault();chatAsk($("chatQ").value)};
 $("chatReset").onclick=chatReset;
-const tries=["시청에서 지금 갈 수 있는 달콤한 빵","공항에서 소금빵","터미널에서 빵지순례 코스","비 오는 날 동문시장에서 가까운 빵집","퇴근길 노형오거리에서 크림빵","서귀포 선물용 빵집"];
+const tries=["명란바게트 맛있는 집","요즘 유행하는 빵","시청에서 지금 갈 수 있는 달콤한 빵","공항에서 소금빵","주차되는 빵집","터미널에서 빵지순례 코스","비 오는 날 동문시장에서 가까운 빵집","퇴근길 노형오거리에서 크림빵","서귀포 선물용 빵집"];
 $("chatTry").innerHTML=tries.map(t=>`<button type="button" data-q="${t}">${t}</button>`).join("");
 $("chatTry").querySelectorAll("button").forEach(b=>b.onclick=()=>chatAsk(b.dataset.q));
 chatReset()}
@@ -1341,14 +1450,19 @@ function renderBreadResults(){
     location.hash="map";
   });
 }
+/* 기사님 챗봇과 같은 방법으로 찾아요. 똑같은 메뉴가 없으면 비슷한 메뉴를 보여 줘요 */
+function breadFind(q){const list=breadSearch(q),menu=chatMenu(q,""),add=st=>SH.forEach((shop,index)=>{const h=menuHits(shop,st);if(h.length&&!list.some(x=>x.index===index))list.push({shop,index,hit:h.map(e=>e.n)})});
+if(menu)add({menu});
+if(list.length||!menu)return {list,near:0};
+const g=[...menu.g];menu.g.forEach(ws=>(CHAT_NEAR[ws[0]]||[]).forEach(w=>g.push([w])));add({menu:{...menu,g,near:1}});return {list,near:1}}
 function renderOtherBread(){
-  const box=$("breadResults"),list=otherBread?breadSearch(otherBread):null;
+  const box=$("breadResults"),R2=otherBread?breadFind(otherBread):null,list=R2&&R2.list;
   box.innerHTML=`<h3>다른 빵 직접 찾기</h3>
-    <form class="other-bread" role="search"><label for="otherBreadQ" class="sr">찾고 싶은 빵 이름</label><input id="otherBreadQ" type="search" placeholder="예: 휘낭시에, 꽈배기, 포카치아" value="${esc(otherBread)}" autocomplete="off" enterkeyhint="search"><button class="go" type="submit">찾기</button></form>
-    ${list===null?'<p class="note">빵집 30곳의 대표 메뉴와 메뉴판에서 찾아 드려요.</p>':list.length?`<p class="note">"${esc(otherBread)}" 있는 빵집 ${list.length}곳</p><ul class="bread-result-list">${list.map(({shop,index,hit})=>`<li>
+    <form class="other-bread" role="search"><label for="otherBreadQ" class="sr">찾고 싶은 빵 이름</label><input id="otherBreadQ" type="search" list="breadNames" placeholder="예: 명란, 딸기, 꽈배기" value="${esc(otherBread)}" autocomplete="off" enterkeyhint="search"><datalist id="breadNames">${[...new Set(SH.flatMap(s=>menuList(s).map(e=>e.n)))].sort().map(n=>`<option value="${esc(n)}">`).join("")}</datalist><button class="go" type="submit">찾기</button></form>
+    ${list===null?'<p class="note">빵 이름이나 재료를 자유롭게 넣어 보세요. 빵집 30곳의 메뉴에서 찾아 드려요.</p>':list.length?`<p class="note">${R2.near?`조사한 메뉴에 "${esc(otherBread)}" 이름은 없어요. 비슷한 메뉴가 있는 빵집 ${list.length}곳이에요.`:`"${esc(otherBread)}" 있는 빵집 ${list.length}곳`}</p><ul class="bread-result-list">${list.map(({shop,index,hit})=>`<li>
       <div><strong>${esc(shop.n)}</strong><span>${AREAS[shop.a][0]} · ${esc(hit.length?hit.slice(0,3).join(", "):"소개 글에 나와요")}</span></div>
       <button type="button" class="ghost" data-index="${index}" aria-label="${esc(shop.n)} 빵집 보러 가기">빵집 보러 가기</button>
-    </li>`).join("")}</ul>`:`<p>"${esc(otherBread)}" 메뉴가 있는 빵집을 찾지 못했어요. 이름을 짧게 넣어 보세요. (예: 크림치즈 → 크림)</p>`}`;
+    </li>`).join("")}</ul>`:`<p>"${esc(otherBread)}" 메뉴는 조사한 빵집 30곳에 없어요. ${naverQ(otherBread)}</p>`}`;
   const f=box.querySelector("form"),inp=box.querySelector("input");
   f.onsubmit=e=>{e.preventDefault();otherBread=inp.value.trim().slice(0,20);renderOtherBread();const i2=$("otherBreadQ");if(i2)i2.focus()};
   box.querySelectorAll("[data-index]").forEach(b=>b.onclick=()=>{sel=Number(b.dataset.index);location.hash="map"});

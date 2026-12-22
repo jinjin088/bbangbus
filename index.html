@@ -532,6 +532,10 @@ body[data-view=test] .sc-test{height:clamp(94px,18vw,150px)}
 .tt-src{margin:-2px 0 4px 74px;font-size:12px;color:#8a5a1c}
 .tt-src a{color:#19867b}
 /* 요즘 뜨는 빵 */
+.td-item>.td-chk{font-size:14px;color:#8a4b00}
+.td-rest summary{min-height:44px;display:flex;align-items:center;margin-top:6px;font-size:15px;font-weight:700;color:#0b5c53;cursor:pointer}
+.td-rest[open] summary{display:none}
+.td-rest .td-shops{margin-top:10px!important}
 .td-more{border-top:1px solid var(--line);margin-top:24px;padding-top:6px}
 .td-more+.td-more{margin-top:12px}
 .td-more summary{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:700;cursor:pointer}
@@ -1091,7 +1095,7 @@ const naverQ=t=>`<a href="https://search.naver.com/search.naver?query=${encodeUR
 /* 조사하지 않은 메뉴: 없다고 말하고, 대표 빵을 확인한 공공데이터 빵집과 네이버 검색을 알려 줘요 */
 function chatNoMenu(menu){const pub=Object.entries(PUB_INFO).filter(([,v])=>v.bread.some(b=>menu.g.every(ws=>ws.some(w=>menuKey(b).includes(menuKey(w))))));
 const hot=CHAT_TREND.top.find(t=>menu.label.replace(/\s/g,"").includes(t.replace(/\s/g,"")));
-return `<p>조사한 빵집 30곳의 메뉴에는 <b>${josa(menu.label,"이","가")}</b> 없어요.${hot?` ${josa(hot,"은","는")} ${CHAT_TREND.when}에 유행하는 디저트예요.`:""}</p>`
+return `<p>조사한 빵집 30곳의 메뉴에는 <b>${josa(menu.label,"이","가")}</b> 없어요.${hot?` ${josa(hot,"은","는")} ${CHAT_TREND.when}에 유행하는 디저트예요. 파는 곳은 <a href="#trend">요즘 뜨는 빵</a>에서 볼 수 있어요.`:""}</p>`
 +(pub.length?`<p>직접 조사한 곳은 아니지만, 이런 곳이 있어요.</p><ul class="card">${pub.slice(0,3).map(([n,v])=>`<li><b>${esc(n)}</b> · ${esc(v.bread.join(", "))} <small>(<a href="${esc(v.src)}" target="_blank" rel="noopener">${esc(v.srcName)}</a>)</small></li>`).join("")}</ul>`:"")
 +`<p class="chatnote">새로 생긴 메뉴일 수 있어요. ${naverQ(menu.label)}</p>`}
 function chatTrend(){const T=CHAT_TREND,li=T.have.map(([n,w,why])=>{const i=SH.findIndex(s=>s.n===n),e=i>=0&&menuList(SH[i]).find(x=>x.k.includes(w));return e?`<li>${chatLink(SH[i],i)} · ${menuTxt(e)}<br><small>${esc(why)}</small></li>`:""}).join("");
@@ -1761,10 +1765,22 @@ $("menu").addEventListener("scroll",menuHint,{passive:true});addEventListener("r
 /* 요즘 뜨는 빵 화면. 가게: s=이름, w=INFO 메뉴에서 찾을 낱말(가격 자동), m=직접 적은 메뉴, p=위치, c=확인할 내용. 조사한 30곳이면 빵 지도로, 아니면 네이버 지도로 가요 */
 const TREND_NOW=[
 {n:"과일 찹쌀떡",r:"검색 1위",d:"쫄깃한 찹쌀떡 안에 과일을 넣은 디저트예요. '과일모찌'라고도 해요.",shops:[
-{s:"수제홍과일모찌 연동본점",m:"과일모찌",p:"제주시 연동14길 14",c:"가격과 닫는 시간"},
-{s:"수제홍과일모찌 애월하귀점",m:"과일모찌",p:"제주시 애월읍 하귀리",c:"주소와 가격"},
+{s:"수제홍과일모찌 이도본점",m:"과일모찌 · 발로나초코 딸기모찌",p:"제주시 구남동1길 46 1층 · 18:30까지",c:"가격"},
+{s:"수제홍과일모찌 애월하귀점",m:"과일모찌",p:"제주시 애월읍 · 19:00까지",c:"가격"},
+{s:"제주 곱들락 과일모찌",m:"과일모찌",p:"제주시 도련일동 · 18:00까지",c:"가격"},
 {s:"할머니떡집",q:"서귀포 매일올레시장 할머니떡집",m:"감귤 모찌 5,000원 · 딸기 모찌 8,000원",p:"서귀포 매일올레시장",c:"가격과 화요일 영업시간"}]},
-{n:"머랭롤",r:"검색 2위",d:"얇게 구운 머랭에 생크림과 과일을 넣어 돌돌 만 디저트예요.",none:"파는 제주 빵집은 아직 못 찾았어요. 편의점 CU가 12월 17일부터 4,900원에 차례로 내놓고 있어요. 제주 점포에도 있는지는 가기 전에 확인해 주세요."},
+{n:"머랭롤",r:"검색 2위",d:"얇게 구운 머랭에 생크림과 과일을 넣어 돌돌 만 디저트예요.",c:"11곳 모두 지금도 파는지와 가격",shops:[
+{s:"더랩바이올브렌스",q:"제주 더랩바이올브렌스",m:"머랭롤",p:"제주시 신형로 14 1층"},
+{s:"동화과자점",q:"제주 동화과자점",m:"머랭롤",p:"제주시 한림읍 한림로 359"},
+{s:"딜레탕트 베이크",q:"제주 딜레탕트 베이크",m:"머랭롤",p:"제주시 원노형남2길 19 1층"},
+{s:"만첩",q:"제주 만첩",m:"머랭롤",p:"제주시 관덕로3길 9-1 3층"},
+{s:"베티스베이크샵",q:"제주 베티스베이크샵",m:"머랭롤",p:"제주시 인다6길 32 1층"},
+{s:"브레들리제주",q:"제주 브레들리제주",m:"머랭롤 · 머랭산도",p:"제주시 한경면 녹차분재로 525 1층"},
+{s:"아일랜드봉봉 동문시장점",q:"제주 아일랜드봉봉 동문시장점",m:"머랭롤 · 두쫀쿠 · 과일모찌",p:"제주시 관덕로14길 16"},
+{s:"커브커피스토어",q:"제주 커브커피스토어",m:"머랭롤",p:"제주시 벌랑6길 6"},
+{s:"케이크 드롭",q:"제주 케이크 드롭",m:"머랭롤 · 머랭산도",p:"제주시 애월읍 금성5길 39"},
+{s:"트라이브",q:"제주 트라이브",m:"머랭롤",p:"제주시 애월읍 애월로 11 1층"},
+{s:"팬시어커파",q:"제주 팬시어커파",m:"머랭롤",p:"제주시 구남동6길 11"}]},
 {n:"칸쵸 호빵",r:"검색 3위",d:"과자 칸쵸의 캐릭터를 담은 겨울 호빵이에요.",none:"공장에서 만드는 제품이라 동네 빵집에서는 팔지 않아요."},
 {n:"슈톨렌",r:"검색 4위",d:"말린 과일과 견과류를 넣고 슈거파우더를 덮은 독일 크리스마스 빵이에요.",shops:[
 {s:"보엠",w:"슈톨렌",c:"올해 판매 여부와 가격"},
@@ -1774,18 +1790,18 @@ const TREND_PAST=[
 {n:"버터떡",r:"3월 유행",d:"겉은 바삭하고 속은 쫀득한, 버터 향이 나는 떡이에요.",shops:[{s:"토마틀",q:"제주 토마틀",m:"버터떡",p:"제주시 조천읍 선흘리",c:"지금도 파는지"}]}];
 const TREND_STEADY=[{s:"아왜낭목제빵소",w:"플레인소금빵"},{s:"픽업 카페",w:"명란마요소금빵"},{s:"소소림",w:"쌀베이글"},{s:"수와래베이커리",w:"통밀식빵"}];
 const TREND_FLOW=[["연초","두쫀쿠"],["3월","버터떡"],["4월","우베 디저트"],["하반기","피자설기"],["11~12월","머랭롤"]];
-const TREND_SRC=[["디저트레이더 12월 순위","https://dessertradar.com/trend/2026-12"],["지디넷코리아","https://zdnet.co.kr/view/?no=20261218164551"],["국민일보","https://www.kmib.co.kr/article/20261202501927"],["브릿지경제 (머랭롤)","https://viva100.com/article/20261213500170"],["비짓제주 (수제홍과일모찌)","https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000021046"],["테이블링 (애월하귀점)","https://www.tabling.co.kr/place/677cd72b66de5f0698924b21"],["다이닝코드 (할머니떡집)","https://www.diningcode.com/profile.php?rid=F4xHZp6lTePW"],["우먼센스 (시스터 필드)","https://www.womansense.co.kr/news/articleView.html?idxno=61493"],["트립닷컴 (토마틀)","https://kr.trip.com/moments/detail/jeju-island-297-142776727/"]];
+const TREND_SRC=[["디저트레이더 12월 순위","https://dessertradar.com/trend/2026-12"],["지디넷코리아","https://zdnet.co.kr/view/?no=20261218164551"],["국민일보","https://www.kmib.co.kr/article/20261202501927"],["브릿지경제 (머랭롤)","https://viva100.com/article/20261213500170"],["네이버 지도 (제주시 과일모찌 3곳)","https://map.naver.com/p/search/"+encodeURIComponent("제주 수제홍과일모찌")],["다이닝코드 (할머니떡집)","https://www.diningcode.com/profile.php?rid=F4xHZp6lTePW"],["우먼센스 (시스터 필드)","https://www.womansense.co.kr/news/articleView.html?idxno=61493"],["트립닷컴 (토마틀)","https://kr.trip.com/moments/detail/jeju-island-297-142776727/"]];
 function trendShop(x){const i=SH.findIndex(s=>s.n===x.s),e=i>=0&&x.w&&menuList(SH[i]).find(m=>m.k.includes(menuKey(x.w)));
 const pr=e?(typeof e.p==="number"?chatWon(e.p):e.p||""):"",menu=e?e.n+(pr?" "+pr:""):x.m;if(!menu)return "";
 const where=i>=0?AREAS[SH[i].a][0]+(SH[i].w?" "+SH[i].w:""):x.p;
 const at=i>=0?`href="#map" data-i="${i}"`:`href="https://map.naver.com/p/search/${encodeURIComponent(x.q||x.s)}" target="_blank" rel="noopener"`;
 return `<li><a ${at}><b>${esc(x.s)}</b><span>${esc(menu)}</span><small>${esc(where)}</small>${x.c?`<em>🔎 확인 필요: ${esc(x.c)}</em>`:""}<i>${i>=0?"버스로 가는 길 보기":"네이버 지도에서 보기"}</i></a></li>`}
-function drawTrend(){const card=t=>`<div class="td-item"><h4>${esc(t.n)} <small>${esc(t.r)}</small></h4><p>${esc(t.d)}</p>${t.shops?`<ul class="td-shops">${t.shops.map(trendShop).join("")}</ul>`:`<p class="note">${esc(t.none)}</p>`}</div>`;
+function drawTrend(){const card=t=>`<div class="td-item"><h4>${esc(t.n)} <small>${esc(t.r)}</small></h4><p>${esc(t.d)}</p>${t.c?`<p class="td-chk">🔎 확인 필요: ${esc(t.c)}</p>`:""}${t.shops?`<ul class="td-shops">${t.shops.slice(0,4).map(trendShop).join("")}</ul>${t.shops.length>4?`<details class="td-rest"><summary>${t.shops.length-4}곳 더 보기</summary><ul class="td-shops">${t.shops.slice(4).map(trendShop).join("")}</ul></details>`:""}`:`<p class="note">${esc(t.none)}</p>`}</div>`;
 $("tdWhen").textContent=CHAT_TREND.when;
 $("tdNow").innerHTML=TREND_NOW.map(card).join("");$("tdPast").innerHTML=TREND_PAST.map(card).join("");
 $("tdSteady").innerHTML=TREND_STEADY.map(trendShop).join("");
 $("tdFlow").innerHTML=TREND_FLOW.map(([a,b])=>`<li><small>${a}</small><b>${b}</b></li>`).join("");
-$("tdSrc").innerHTML="순위는 떡과 케이크도 함께 센 검색 순위예요.<br>"+TREND_SRC.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ");
+$("tdSrc").innerHTML="순위는 떡과 케이크도 함께 센 검색 순위예요. 머랭롤 가게는 제보받은 판매처 목록(11월 29일~12월 7일 등록)에서 옮겼어요.<br>"+TREND_SRC.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ");
 $("v-trend").querySelectorAll("a[data-i]").forEach(a=>a.onclick=()=>{sel=+a.dataset.i;mapF=0})}
 drawTrend();
 function start(data){if(data&&data.S&&typeof data.S.step==="number"&&Array.isArray(data.S.a))S=data.S;if(data&&typeof data.sel==="number"&&data.sel>=0&&data.sel<SH.length)sel=data.sel;route()}

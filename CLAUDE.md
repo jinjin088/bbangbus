@@ -11,8 +11,8 @@
 ## 사이트 주소
 - **Vercel (메인):** https://bbangbus.vercel.app. `main`에 push하면 자동으로 배포돼요.
 - **GitHub Pages:** https://jinjin088.github.io/bbangbus/. 이것도 `main`에 push하면 자동으로 배포돼요.
-- **발표자료:** `pitch.html` (발표 슬라이드, 영상 `빵버스_발표영상.mp4`, 대본 `발표대본.md`·`직접발표_대본.md`), 예전 자료 `slides.html`
-- **소개 영상:** `intro.html`
+- **발표자료:** `pitch.html` (발표 슬라이드, 영상 `빵버스_발표영상.mp4`). `assets/pins/`, `demo-shots/`, `voice/`는 사이트와 슬라이드가 불러다 쓰니 지우지 않아요.
+- **GitHub에 없는 파일 (2026-12-22부터 사용자 컴퓨터에만 있음):** `slides.html`, `intro.html`, `assets/bread-stickers.jpg`, `발표대본.md`, `직접발표_대본.md`, `AI참고자료.md`, `빵집정보_확인표.md`, `tools/samebus.py`, `빵버스 내 노선 빵 테스트 기획서.pdf`. 다시 올리지 않아요. 필요하면 커밋 `d8428ce`에서 볼 수 있어요.
 
 ## 사용자와 일하는 방식
 - 한국어로, 한 단계씩, 초보자도 알기 쉽게 설명해요.

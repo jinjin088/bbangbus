@@ -6,8 +6,8 @@
 ## 웹으로 보기
 
 - 웹사이트: https://bbangbus.vercel.app (같은 사이트: https://jinjin088.github.io/bbangbus/)
-- 발표자료: https://jinjin088.github.io/bbangbus/slides.html
-- 소개 영상: https://jinjin088.github.io/bbangbus/intro.html
+- 발표자료: https://jinjin088.github.io/bbangbus/pitch.html
+- 발표 영상: https://jinjin088.github.io/bbangbus/%EB%B9%B5%EB%B2%84%EC%8A%A4_%EB%B0%9C%ED%91%9C%EC%98%81%EC%83%81.mp4
 
 ## 파일
 
@@ -16,12 +16,11 @@
 | `index.html` | 빵버스 웹사이트 (홈 빵집 찾기, 빵 지도, 지금 출발하면?, 내 빵 노선 테스트, 빵순이 등급 테스트, 빵 고르기·갓 나온 빵 시간표, 내 빵 수첩·승차권, 소개, 이용 안내) |
 | `CLAUDE.md` | Claude가 작업을 이어 갈 때 읽는 프로젝트 안내 (규칙·구조) |
 | `개발기록.md` | 지금까지의 개발 기록과 남은 일 |
-| `빵집정보_확인표.md` | 빵집 30곳 조사 내용과 출처 |
 | `worker/` | 실시간 버스 중계 서버(Cloudflare Worker) 코드와 올리는 법 |
-| `tools/samebus.py` | '같은 버스로 이어 가기' 데이터 다시 계산하기 |
-| `slides.html` | 발표자료 (← → 키로 넘기기, F 전체화면) |
-| `intro.html` | 주제 소개 슬라이드 영상 (자동 재생, 8장면) |
-| `assets/bread-stickers.jpg` | 빵 스티커 10종 (발표자료용) |
+| `pitch.html` | 발표자료 (← → 키로 넘기기, F 전체화면, 음성과 함께 재생) |
+| `빵버스_발표영상.mp4` | 발표 영상 |
+| `assets/pins/` | 사이트에 쓰는 빵 캐릭터와 버스 그림 |
+| `demo-shots/`, `voice/` | 발표자료에 쓰는 화면 사진과 음성 |
 | `빵버스_기획서.docx` / `.pdf` | 제출용 기획서 |
 
 ## 알려 둘 점

@@ -136,10 +136,13 @@ em.hl{color:var(--ink);padding:0 .08em;background:linear-gradient(var(--butter),
 body.auto .cards{max-height:350px}body.auto .vs{max-height:350px}body.auto .cover .team{bottom:104px}body.auto .rows.focus{gap:12px;margin-top:-18px} /* 자막이 글을 가리지 않게 올려요 */
 body.auto #playbtn,body.auto .help{display:none}
 /* 이런 것도 있어요: 큰 사진 카드 3장 */
-.extra h2{margin-bottom:22px}
+.slide.extra h2{font-size:56px;margin-bottom:14px}body.auto .extra .xnew{margin-top:12px}body.auto .extra .xgrid{margin-top:-6px}
+.xnew{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:16px;font-size:21px;font-weight:700;color:var(--ink)}
+.xnew b{background:var(--accent);color:#fff;border-radius:30px;padding:6px 16px}
+.xnew span{background:#fff;border:2px solid #eadcc8;border-radius:30px;padding:5px 16px}
 .xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
 .xcard{margin:0;border-radius:24px;overflow:hidden;background:#fff;border:3px solid var(--accent);box-shadow:0 10px 24px rgba(42,22,6,.09)}
-.xcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border-bottom:2px solid #e3eaf2}
+.xcard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:left top;border-bottom:2px solid #e3eaf2}
 .xcard figcaption{padding:14px 20px 16px;background:var(--butter-soft)}
 .xcard b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:34px;line-height:1.15;color:var(--ink)}
 .xcard span{display:block;margin-top:4px;font-size:21px;font-weight:700;color:#4a5f78;white-space:nowrap}
@@ -226,7 +229,7 @@ body.auto #playbtn,body.auto .help{display:none}
     <div class="shot" data-step="1" data-fx="up">
       <img src="demo-shots/01_출발정류장입력.jpg" alt="시연 1단계 화면: 출발 정류장만 넣어요" onerror="this.parentNode.classList.add('missing')">
       <span class="fname">사진 자리<br><b>demo-shots/01_출발정류장입력.jpg</b></span>
-      <div class="mk tap" data-step="2" data-fx="pop" style="--x:67.5%;--y:55.9%"><i></i><b>찾기</b></div>
+      <div class="mk tap" data-step="2" data-fx="pop" style="--x:74.6%;--y:72.9%"><i></i><b>찾기</b></div>
     </div>
     <div class="say" data-step="1" data-fx="up" style="--d:.15s">
       <div class="tapchip">👆 ‘찾기’ 누르기</div>
@@ -243,11 +246,11 @@ body.auto #playbtn,body.auto .help{display:none}
     <div class="shot" data-step="1" data-fx="up">
       <img src="demo-shots/02_갈수있는빵집.jpg" alt="시연 2단계 화면: 지금 갈 수 있는 빵집" onerror="this.parentNode.classList.add('missing')">
       <span class="fname">사진 자리<br><b>demo-shots/02_갈수있는빵집.jpg</b></span>
-      <div class="mk tap" data-step="2" data-fx="pop" style="--x:26.1%;--y:30.3%"><i></i><b>빵집 이름</b></div>
+      <div class="mk tap" data-step="2" data-fx="pop" style="--x:13.1%;--y:28.4%"><i></i><b>빵집 이름</b></div>
     </div>
     <div class="say" data-step="1" data-fx="up" style="--d:.15s">
       <div class="tapchip">👆 빵집 이름 누르기</div>
-      <p>버스 번호, 몇 분 뒤,<br>도착 시각과 영업 여부가<br>한눈에 보여요.</p>
+      <p>버스 번호, 내릴 정류장,<br>도착 시각과 영업 여부가<br>한눈에 보여요.</p>
     </div>
   </div>
 </section>
@@ -260,7 +263,7 @@ body.auto #playbtn,body.auto .help{display:none}
     <div class="shot" data-step="1" data-fx="up">
       <img src="demo-shots/03_빵집상세.jpg" alt="시연 3단계 화면: 지도에서 위치 확인" onerror="this.parentNode.classList.add('missing')">
       <span class="fname">사진 자리<br><b>demo-shots/03_빵집상세.jpg</b></span>
-      <div class="mk tap" data-step="2" data-fx="pop" style="--x:53.2%;--y:55.5%"><i></i><b>고른 빵집</b></div>
+      <div class="mk tap" data-step="2" data-fx="pop" style="--x:53.5%;--y:29.4%"><i></i><b>고른 빵집</b></div>
     </div>
     <div class="say" data-step="1" data-fx="up" style="--d:.15s">
       <div class="tapchip">👇 아래로 내리기</div>
@@ -297,6 +300,7 @@ body.auto #playbtn,body.auto .help{display:none}
     <figure class="xcard" data-step="2" data-fx="up"><img src="demo-shots/06_빵테스트.jpg" alt="빵 테스트 화면"><figcaption><b>✨ 빵 테스트</b><span>질문 6개로 나에게 맞는 빵 노선</span></figcaption></figure>
     <figure class="xcard" data-step="3" data-fx="up"><img src="demo-shots/07_내빵수첩.jpg" alt="내 빵 수첩 화면"><figcaption><b>📒 내 빵 수첩</b><span>다녀온 빵집에 도장 모으기</span></figcaption></figure>
   </div>
+  <div class="xnew" data-step="3" data-fx="up"><b>새 기능</b><span>💬 기사님에게 메뉴 물어보기</span><span>🔥 요즘 뜨는 빵</span><span>📞 전화하기</span></div>
 </section>
 
 <section class="slide" data-sec="AI 활용" data-t="20">
